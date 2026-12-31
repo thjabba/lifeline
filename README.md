@@ -10,11 +10,19 @@ It is built on [S95Sedan's native PC port](https://github.com/S95Sedan/lifeline)
 
 **Video, in English** (2 min 26 s, press play):
 
-https://github.com/user-attachments/assets/581da813-05fe-43e6-b831-f23e1cd97eae
+
+
+https://github.com/user-attachments/assets/748e5b28-9509-47ae-9bb4-cc6edebb1748
+
+
 
 **Video, in Italian** (2 min 33 s):
 
-https://github.com/user-attachments/assets/db74d379-190f-4140-9f15-3bb4e56de0e8
+
+
+https://github.com/user-attachments/assets/5880c8ab-1a21-4179-b082-414f2316ebf0
+
+
 
 ## What changes
 
