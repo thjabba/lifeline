@@ -6,9 +6,19 @@ This mod lets you **talk to Rio freely**. Say anything: she answers in character
 
 It is built on [S95Sedan's native PC port](https://github.com/S95Sedan/lifeline), which made all of this possible.
 
-<!-- VIDEO-EN -->
 
-<!-- VIDEO-IT -->
+
+https://github.com/user-attachments/assets/581da813-05fe-43e6-b831-f23e1cd97eae
+
+
+
+In Italian:
+
+
+
+https://github.com/user-attachments/assets/db74d379-190f-4140-9f15-3bb4e56de0e8
+
+
 
 ## What changes
 
