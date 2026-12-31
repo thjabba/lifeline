@@ -2,7 +2,7 @@
 
 To install and play, see the [main page](../README.md). This is for people who want to change it.
 
-Comments, function names and internal documents are in **Italian**, the language the mod was written in. Coding agents have no trouble with that; if you don't read Italian, one is a good guide to this code.
+Comments, function names and internal documents are in **Italian**, the language the mod was written in. Coding agents have no trouble with that; if you don't read Italian, one can guide you through it.
 
 ## What is where
 
@@ -18,7 +18,7 @@ Comments, function names and internal documents are in **Italian**, the language
 | `rio-data.pack`, `datapack.py` | Data derived from the game, locked with the contents of your own disc, and the code that opens it. |
 | [`../project/`](../project) | The port, with the mod's changes in C++. New files are mostly in `shared/src/app/` (`rio_libera`, `rio_language`, `rooms`, `usable`, `diary`), `shared/src/speech/italian_*` and `lifeline-windows/src/platform/rio_service.cpp`. |
 
-After installing, `<game>/rio/` is a complete, unlocked working copy. Edit it there and restart the game.
+After installing, `<game>/rio/` is a complete, unlocked working copy. Edit it there and restart the game. Installing again overwrites `cervello`, `cervello_en` and the unlocked data, so keep your changes somewhere else too.
 
 ## How a sentence travels
 
@@ -47,14 +47,10 @@ A smaller model has to do three things:
 - answer the closed question about orders reliably. **This matters most**: a wrong "yes" makes Rio do something nobody asked for. The thresholds are in `domanda_ordini.py`;
 - write short, spoken lines as JSON (the schema is in `cervello.py`).
 
-We tried Gemma 4 12B early on. It ran in about 13 GB together with the game, but on the same early test it started 9 orders nobody had asked for, against 4 for the 31B. That makes it a natural starting point for fine-tuning.
+We tried Gemma 4 12B early on. It ran in about 13 GB together with the game, but on the same early test it started 9 orders nobody had asked for, against 4 for the 31B. Its small size still makes it a natural starting point for fine-tuning.
 
 To distill, use the current setup as the teacher: `servizio.py` can run without the game. Vary rooms, story progress and questions, and record prompts and answers.
 
 ## Adding a language
 
-1. Read `lingue/en/GUIDA.md`.
-2. Copy `strumenti/` into `<game>/rio/`, and create `lingue/xx/` next to `lingue/en/`.
-3. `python strumenti/lingua.py estrai xx` writes the tables to translate, `manca xx` lists what is still missing, and `genera xx` builds `cervello_xx/` and `stanze_xx/`.
-4. Add a FastConformer model for the language, and its rules for spoken orders: `spoken_en.cpp` is the example.
-5. Teach the game the new language, starting from `rio_language.cpp`. For now it knows only Italian and English.
+See [Add a language](../docs/ADD_A_LANGUAGE.md).

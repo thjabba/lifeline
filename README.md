@@ -6,19 +6,15 @@ This mod lets you **talk to Rio freely**. Say anything: she answers in character
 
 It is built on [S95Sedan's native PC port](https://github.com/S95Sedan/lifeline), which made all of this possible.
 
+**[Install](#install)** · **[Troubleshooting](#troubleshooting)** · **[Add your language](docs/ADD_A_LANGUAGE.md)** · **[What's next](#whats-next)**
 
+**Video, in English** (2 min 26 s, press play):
 
 https://github.com/user-attachments/assets/581da813-05fe-43e6-b831-f23e1cd97eae
 
-
-
-In Italian:
-
-
+**Video, in Italian** (2 min 33 s):
 
 https://github.com/user-attachments/assets/db74d379-190f-4140-9f15-3bb4e56de0e8
-
-
 
 ## What changes
 
@@ -30,12 +26,19 @@ https://github.com/user-attachments/assets/db74d379-190f-4140-9f15-3bb4e56de0e8
 - **Modern speech recognition.** NVIDIA FastConformer replaces the 2004 recognizer, in English and Italian. It runs on the CPU.
 - **Orders in your own words.** "Go to the desk" still works at once. "Have a look at that desk" works too.
 - **Subtitles**, which the original game never had, in English and Italian. The whole story mode is translated into Italian.
+- **Keyboard or controller.** Any gamepad works: hold **RB** and talk.
 - **The game itself is untouched.** Puzzles, fights and story are the originals. Turn off **Free Rio** and you get the original voice commands back.
 
-| | |
-|:---:|:---:|
-| <img src="docs/rio/anywhere.jpg" alt="Rio by the lockers: At home. I'd take a long shower, drink a real coffee, and sleep for a week."><br>*"If you could be anywhere else right now, where would you be?"* | <img src="docs/rio/memory.jpg" alt="Marco, the cook. See? I actually listen to you, operator."><br>*"Do you remember my name and my job?"* |
-| <img src="docs/rio/see.jpg" alt="There are some magazines, a blue glowing paper, and a few cups."><br>*"What do you see around you?"* | <img src="docs/rio/job.jpg" alt="This year I'm into oil painting."><br>*"What do you do when you're not working?"* |
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/rio/anywhere.jpg" alt="At home. I'd take a long shower, drink a real coffee, and sleep for a week."><br><i>"If you could be anywhere else right now, where would you be?"</i></td>
+<td width="50%" align="center"><img src="docs/rio/job.jpg" alt="This year I'm into oil painting."><br><i>"My name is Marco and I'm a cook. What do you do when you're not working?"</i></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/rio/memory.jpg" alt="Marco, the cook. See? I actually listen to you, operator."><br><i>"Do you remember my name and my job?"</i></td>
+<td width="50%" align="center"><img src="docs/rio/see.jpg" alt="There are some magazines, a blue glowing paper, and a few cups."><br><i>"What do you see around you?"</i></td>
+</tr>
+</table>
 
 The answers in these screenshots are real and unedited. The questions were typed in for the capture. In the English video, Rio's answers are translations of ones she gave in Italian, because it was made before the English version was finished.
 
@@ -52,14 +55,15 @@ The model is [Gemma 4 31B](https://huggingface.co/unsloth/gemma-4-31B-it-qat-GGU
 
 ## What you need
 
-| | |
+| Part | What you need |
 |---|---|
-| **The game** | Your own disc image of **Lifeline, USA (SLUS-20848)**. No game is included here, and please don't ask for one. |
-| **Graphics card** | **NVIDIA with 24 GB of memory**, about 22 GB of it free. Tested only on an RTX 4090. |
-| **PC** | Windows 10 or 11, 64-bit, 32 GB of memory, about 30 GB of disk space |
-| **Microphone** | Any |
+| **The game** | Your own disc image of **Lifeline, USA (SLUS-20848)**, as a single **`.iso`** file of 3,777,593,344 bytes. Other formats (BIN/CUE, CHD) must be converted to ISO first; other editions of the game don't work. No game is included here, and please don't ask for one. |
+| **Graphics card** | **NVIDIA with 24 GB of memory**, about 22 GB of it free, and **driver 580 or newer**. Tested only on an RTX 4090. |
+| **PC** | Windows 10 or 11, 64-bit, 32 GB of memory |
+| **Disk** | **35 GB free** while installing, about 25 GB afterwards |
+| **To play** | A microphone, and a keyboard or a controller |
 
-**That graphics card is a lot, and we know it.** The next step is a distilled model that needs far less, and anyone is welcome to build it: see [Make it lighter](#make-it-lighter).
+**That graphics card is a lot, and we know it.** The next step is a smaller, distilled model for less powerful PCs, and anyone is welcome to build it: see [What's next](#whats-next).
 
 With a smaller card you can still install everything: the game, the subtitles and the new speech recognition work, but Rio won't answer freely.
 
@@ -67,15 +71,22 @@ With a smaller card you can still install everything: the game, the subtitles an
 
 Everything goes into one folder that you choose. Nothing is installed in Windows: no registry entries, no shortcuts, no services. **To remove it, delete the folder.**
 
-1. On this page, click **Code**, then **Download ZIP**, and extract it.
-2. Open the **`mod`** folder and double-click **`Install.cmd`**.
-3. Pick your disc image, then an empty folder.
-4. Wait. It converts your disc, then downloads about 18 GB, most of it the language model. If it stops, run it again: it picks up where it left off.
-5. Start **`lifeline.exe`** in the folder you chose. Hold **T** (or **RB** on a controller) and talk.
+1. On this page, click **Code**, then **Download ZIP**. **Extract the whole ZIP**: it doesn't work from inside it.
+2. Open the **`mod`** folder and double-click **`Install.cmd`**. If Windows shows a blue warning, click **More info**, then **Run anyway**: nothing here is signed.
+3. Pick your disc image, then where to put the game.
+4. Wait. Converting the disc takes 5 to 15 minutes, then it downloads about 18 GB, most of it the language model. If it stops, run it again and pick the same folder: it picks up where it left off.
+5. When you read **"Done. Start ..."**, open **`lifeline.exe`** in the folder it names.
+6. Start a game. Rio needs up to a minute to get ready, and the game tells you when she is. Then hold **T** (or **RB** on a controller), say *"What do you see around you?"* and let go.
 
-Windows may warn you about an unknown program, because nothing here is signed. The installer is a readable script, [`mod/install.py`](mod/install.py), and it checks the fingerprint of every file it downloads.
+The installer is a readable script, [`mod/install.py`](mod/install.py), and it checks the fingerprint of every file it downloads.
 
-The language is under **Options > Display > Text Language**: English or Italian. It switches subtitles, speech recognition and Rio together.
+**Language:** in the game, **Options > Display > Text Language**, English or Italian. It switches subtitles, speech recognition and Rio together.
+
+<img src="docs/rio/menu.jpg" alt="The Display menu, with Text Language set to English and Free Rio set to On" width="50%">
+
+**Updating:** download the new ZIP and run `Install.cmd` again on the same folder. Your saves stay, and what you already have is not downloaded twice.
+
+**Removing:** delete the game's folder. Your saves are inside it, in `user`: copy that first if you want to keep them.
 
 <details>
 <summary><b>Let a coding agent do it for you</b></summary>
@@ -87,25 +98,31 @@ Install the mod from https://github.com/thjabba/lifeline on this Windows PC.
 My disc image of Lifeline (USA, SLUS-20848) is at: C:\path\to\Lifeline.iso
 
 - Read README.md and mod/install.py first, and tell me what they will do.
-- Check that I have an NVIDIA card with 24 GB of memory and 30 GB of free disk space.
-- Clone the repository into this folder, then run mod/install.ps1 with
-  -Iso set to my disc image and -Folder set to a new "Lifeline" folder in here.
+- Check that I have an NVIDIA card with 24 GB of memory and 35 GB of free disk space.
+- Check that my NVIDIA driver is 580 or newer, and that the ISO is 3777593344 bytes.
+- Clone the repository into this folder, then run (use full paths):
+  powershell -NoProfile -ExecutionPolicy Bypass -File mod\install.ps1 -Iso "<my ISO>" -Folder "<this folder>\Lifeline"
+  It downloads about 18 GB, so run it in the background and check on it.
+  If it stops, run the same command again: it resumes.
 - Don't install anything system-wide and don't download the game from anywhere.
-- When it ends, run mod/install.ps1 -Game <that folder> -Check and tell me the result.
+- When it ends, run the same script with -Game "<this folder>\Lifeline" -Check
+  and tell me the result. "Everything is in place." means it worked.
 ```
+
+No agent? Paste this page into ChatGPT, Claude or another assistant, and it can guide you step by step.
 
 </details>
 
 <details>
 <summary><b>I already have S95Sedan's port installed</b></summary>
 
-From the `mod` folder, in PowerShell:
+Open PowerShell in the `mod` folder and run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File install.ps1 -Game "C:\path\to\Lifeline"
 ```
 
-It needs version 1.0.2 of the port. Your saves stay where they are, and the original program is kept as `lifeline.original.exe`. To go back, delete the `rio` folder and rename it to `lifeline.exe`.
+It needs version 1.0.2 of the port. Your saves stay where they are, and the original program is kept as `lifeline.original.exe`. To go back, delete `rio` and `lifeline.exe`, then rename `lifeline.original.exe` to `lifeline.exe`.
 
 </details>
 
@@ -116,14 +133,28 @@ Build the port as described in [its own guide](docs/PORT.md), then run `mod/inst
 
 </details>
 
-## Good to know
+## Controls
 
-| Key | |
-|---|---|
-| **T** / **RB** | Hold to talk |
-| **Tab** | Shows the names of the things around Rio |
-| **F8** | Writes a note in the log, handy for reporting a problem |
-| **P** / **Start** | Pause; it also shows your current objective |
+The whole game can be played with a **controller** or with the **keyboard**. You always talk to Rio by voice.
+
+| Action | Controller | Keyboard |
+|---|---|---|
+| **Talk to Rio** (hold, speak, release) | **RB / R1** | **T** |
+| Move in menus and panels | D-pad | Arrow keys |
+| Confirm / operate | A / Cross | Enter |
+| Back / close | B / Circle | Escape |
+| Pause, with your current objective | Start | P |
+| Map | LB / L1 | M |
+| Items | LT / L2 | I |
+| Keywords | RT / R2 | K |
+| Show the names of the things around Rio | | Tab |
+| Write a note in the log, to report a problem | | F8 |
+
+You can change them in **Options > Controls**, except Tab and F8.
+
+<img src="docs/rio/names.jpg" alt="Tab shows the names of the things around Rio: table, hallway, holding cells, vending machines" width="50%">
+
+## Good to know
 
 - **Close other heavy programs.** If the graphics card runs out of memory, Rio's answers arrive late or not at all.
 - **Rio's new lines are text only.** The original voice acting is untouched, and nobody's voice was cloned.
@@ -131,13 +162,37 @@ Build the port as described in [its own guide](docs/PORT.md), then run `mod/inst
 - **She gets things wrong sometimes**, like any language model.
 - **English has only been tested with a synthetic American voice** so far, and a strong foreign accent can confuse it. Feedback from real speakers is very welcome.
 
-## Make it lighter
+## Troubleshooting
 
-A 24 GB card is out of reach for most people, and Rio does not need everything a general 31B model knows. A smaller model, distilled or fine-tuned on her way of talking, should run on far more PCs.
+| Problem | What to do |
+|---|---|
+| **"The disc could not be converted"** | The image is not Lifeline USA (SLUS-20848), or it is damaged. Check that it is a single `.iso` of 3,777,593,344 bytes. |
+| **"The data pack does not open with this game"** | Same as above, or the game was converted with a different version of the port. Install again into an empty folder. |
+| **The installer stops while downloading** | Run it again with the same folder. It resumes. |
+| **"Free Rio won't start"**, or she never gets ready | Close other programs that use the graphics card, update the NVIDIA driver, then restart the PC: low memory is the usual cause. |
+| **Rio's answers are slow or missing** | Something else is using the graphics card. She needs about 22 GB of it. |
+| **She doesn't hear you, or hears something else** | Choose the microphone in **Options > Microphone** and watch the level. Hold the button before you start talking. |
+| **Something is missing after installing** | In the `mod` folder, run `powershell -ExecutionPolicy Bypass -File install.ps1 -Game "C:\path\to\Lifeline" -Check` |
 
-If you want to try, everything you need to start is in [`mod/`](mod/README.md): the character, the prompts, the checks on what she may do, and the switch for another model. Open an issue and tell us how it goes.
+Still stuck? [Open an issue](https://github.com/thjabba/lifeline/issues) and say what happened. The logs are in the game's folder: `user\rio.log` and `user\rio_log\modello.log`. Read them before you post them: `rio.log` contains what you said to Rio.
 
-Other ideas we would love to see: more languages, AMD cards, Linux and Steam Deck (the port already runs there, this mod does not yet).
+## What's next
+
+### A lighter model, for less powerful PCs
+
+**This is the most important step.** A 24 GB card is out of reach for most people, and Rio does not need everything a general 31B model knows. A smaller model, distilled or fine-tuned on her way of talking, should run on far more PCs.
+
+It is not done yet, and anyone can take it on. [`mod/README.md`](mod/README.md#trying-another-model) explains how to try another model, what it must be able to do, and how to use the current one as a teacher.
+
+### Your language
+
+English and Italian are ready. Speech models already exist for German, French, Spanish, Portuguese, Dutch, Polish, Ukrainian and others, and the tools that made the English version work for any language.
+
+**[Add a language](docs/ADD_A_LANGUAGE.md)** explains the work step by step, with a text to give to a coding agent. You need to speak the language well; you don't need to be a programmer.
+
+### Also welcome
+
+AMD cards, Linux and Steam Deck (the port already runs there, this mod does not yet), and anyone who tries the game with a real English voice. Open an issue and tell us how it goes.
 
 ## Credits and legal
 
@@ -145,6 +200,6 @@ Other ideas we would love to see: more languages, AMD cards, Linux and Steam Dec
 - **[ThJabba](https://github.com/thjabba)** designed, directed and tested the mod. The code was written with AI coding agents (Claude Code).
 - The code in [`mod/`](mod) is under the [MIT license](mod/LICENSE). That does not cover the data pack, which derives from the game.
 - **The data pack** (`mod/rio-data.pack`) holds subtitles, voice commands and room descriptions derived from the game. It is locked, and opens only with files converted from your own disc.
-- **Downloaded by the installer, under their own licenses:** Gemma 4 (Apache 2.0), llama.cpp (MIT), NVIDIA CUDA libraries (NVIDIA license), ONNX Runtime (MIT), Python (PSF), and the FastConformer models by NVIDIA for [English](https://huggingface.co/nvidia/stt_en_fastconformer_hybrid_large_pc) and [Italian](https://huggingface.co/nvidia/stt_it_fastconformer_hybrid_large_pc) (CC BY 4.0), exported to ONNX by [OpenVoiceOS](https://huggingface.co/OpenVoiceOS-Model-Exports).
+- **Downloaded by the installer, under their own licenses:** Gemma 4 (Apache 2.0), llama.cpp (MIT), NVIDIA CUDA libraries (NVIDIA license), ONNX Runtime (MIT), Microsoft's C++ runtime (Microsoft license), Python (PSF), and the FastConformer models by NVIDIA for [English](https://huggingface.co/nvidia/stt_en_fastconformer_hybrid_large_pc) and [Italian](https://huggingface.co/nvidia/stt_it_fastconformer_hybrid_large_pc) (CC BY 4.0), exported to ONNX by [OpenVoiceOS](https://huggingface.co/OpenVoiceOS-Model-Exports).
 
 This is a free, unofficial fan project. It is not affiliated with or endorsed by Sony Interactive Entertainment or anyone who made the game. Lifeline / Operator's Side, its characters and its artwork belong to their owners.

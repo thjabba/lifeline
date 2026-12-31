@@ -21,6 +21,10 @@ ISO_BYTES = 3777593344
 PORT = ('port-installer.exe', GITHUB + 'S95Sedan/lifeline/releases/download/v1.0.2/installer-v1.0.2-windows-x86_64.exe', 112808960, '4276dd37158c7265f035fac1dad412a8882516db7ec3c3322dd3208fbd4f2ff9')
 GAME = ('lifeline-rio.exe', GITHUB + 'thjabba/lifeline/releases/download/v0.1.0/lifeline-rio.exe', 7235584, 'd3c20d20e10bb02fcd3e51505d53e2ae9a8d76f5da541d2d4a4686d9774967a1')
 ORT = ('onnxruntime-win-x64-1.32.0.zip', GITHUB + 'microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-win-x64-1.32.0.zip', 96945131, 'aaa1d04fcf86bd31e84b90bc0cbde80e632bd0720dcc5d8ba05c4fe45c09d127')
+# Microsoft's C++ runtime, signed by Microsoft. A clean Windows may not have it; these copies stay in our folder.
+RUNTIME = ('msvc_runtime-14.51.36231-cp314-cp314-win_amd64.whl', 'https://files.pythonhosted.org/packages/57/99/0571bb13baed5596b7b941254a51ed1bb70fa81e6f8d2bac25b104a84aa3/msvc_runtime-14.51.36231-cp314-cp314-win_amd64.whl', 2110765, '55a017355394fa78f87dbab6967cf2131398671ca0a77f8c97dadfc6c6f3de38')
+RUNTIME_FILES = ('msvcp140.dll', 'msvcp140_1.dll', 'vcruntime140.dll', 'vcruntime140_1.dll')
+DRIVER = 580   # the oldest NVIDIA driver branch for CUDA 13
 LLAMA = [
     ('llama-b13678-bin-win-cuda-13.5-x64.zip', GITHUB + 'ggml-org/llama.cpp/releases/download/b13678/llama-b13678-bin-win-cuda-13.5-x64.zip', 241025822, '1bba3aa0785ee699e037322b0c493a4d0e78f8800d3698992e6132723f18dee7'),
     ('cudart-llama-bin-win-cuda-13.5-x64.zip', GITHUB + 'ggml-org/llama.cpp/releases/download/b13678/cudart-llama-bin-win-cuda-13.5-x64.zip', 426314199, 'c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba')]
@@ -101,8 +105,8 @@ def unzip(path, folder, only=None):
 
 def video_memory():
     try:
-        out = subprocess.run(['nvidia-smi', '--query-gpu=name,memory.total', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=20).stdout.strip().splitlines()
-        return [(x.rsplit(',', 1)[0], int(x.rsplit(',', 1)[1])) for x in out]
+        out = subprocess.run(['nvidia-smi', '--query-gpu=name,memory.total,driver_version', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=20).stdout.strip().splitlines()
+        return [(name.strip(), int(mb), int(driver.strip().split('.')[0])) for name, mb, driver in (x.rsplit(',', 2) for x in out)]
     except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
         return []
 
@@ -134,12 +138,18 @@ def convert(iso, folder, downloads):
     shutil.rmtree(work, ignore_errors=True)
 
 
-def check(folder):
+def check(folder, thorough=False):
     rio = os.path.join(folder, 'rio')
     need = ['lifeline.exe', 'onnxruntime.dll', 'data/resources.tsv', 'rio/python/python.exe', 'rio/cervello/servizio.py', 'rio/cervello_en/servizio.py', 'rio/stanze/stanze_attive.json',
             'rio/stanze_en/stanze_attive.json', 'rio/italian/voices.tsv', 'rio/english/voices.tsv', 'rio/intelligenza/motore/modelli.conf', 'rio/intelligenza/motore/llama/b13678/llama-server.exe']
+    need += list(RUNTIME_FILES) + ['rio/intelligenza/motore/llama/b13678/' + n for n in RUNTIME_FILES]
     missing = [n for n in need if not os.path.exists(os.path.join(folder, n))]
-    missing += ['rio/' + n for n, _, size, _ in VOICES + MODEL if not os.path.isfile(os.path.join(rio, n)) or os.path.getsize(os.path.join(rio, n)) != size]
+    for n, _, size, digest in VOICES + MODEL:
+        f = os.path.join(rio, n)
+        if not os.path.isfile(f) or os.path.getsize(f) != size:
+            missing.append('rio/' + n)
+        elif thorough and sha256(f) != digest:
+            missing.append('rio/' + n + ' (damaged: delete it and its .ok file, then install again)')
     return missing
 
 
@@ -150,25 +160,43 @@ def main():
     a = p.parse_args()
     folder = os.path.abspath(a.folder); rio = os.path.join(folder, 'rio'); downloads = os.path.join(rio, 'downloads')
     if a.check:
-        missing = check(folder)
+        print('Checking every file, about a minute...', flush=True)
+        missing = check(folder, True)
         print('Everything is in place.' if not missing else 'Missing: ' + ', '.join(missing))
         raise SystemExit(bool(missing))
 
     os.makedirs(downloads, exist_ok=True)
     os.environ['TMP'] = os.environ['TEMP'] = tempfile.tempdir = downloads
     cards = video_memory()
-    for name, mb in cards:
-        print('Graphics card: %s, %.0f GB' % (name, mb / 1024))
-    if not any(mb >= 23000 for _, mb in cards):
+    for name, mb, driver in cards:
+        print('Graphics card: %s, %.0f GB, driver %d' % (name, mb / 1024, driver))
+        if driver < DRIVER:
+            print('WARNING: this NVIDIA driver is too old for Rio. Update it to version %d or newer from nvidia.com.' % DRIVER)
+    if not any(mb >= 23000 for _, mb, _ in cards):
         print('WARNING: the language model needs an NVIDIA card with 24 GB of memory. The game itself, subtitles and speech recognition will work; Rio will not answer freely.')
     converted = os.path.isfile(os.path.join(folder, 'data', 'resources.tsv'))
-    free, want = shutil.disk_usage(folder).free, (0 if converted else 12) + (0 if a.skip_model or good(os.path.join(rio, MODEL[1][0]), *MODEL[1][2:]) else 18) + 3
-    if free < want * 10**9:
-        stop('not enough space: %d GB free, about %d needed.' % (free // 10**9, want))
+    def left(n, size):   # what a file still needs on disk, counting what an interrupted run already downloaded
+        n = os.path.join(rio, n)
+        return size - max([os.path.getsize(f) for f in (n, n + '.part') if os.path.isfile(f)] + [0])
+    free = shutil.disk_usage(folder).free
+    want = (0 if converted else 8e9) + (0 if a.skip_model else sum(max(0, left(n, size)) for n, _, size, _ in MODEL)) + (0 if os.path.isfile(os.path.join(rio, 'intelligenza/motore/llama/b13678/complete.txt')) else 3e9) + 1e9
+    if free < want:
+        stop('not enough space: %.0f GB free, about %.0f needed.' % (free / 1e9, want / 1e9))
+    for n in ('lifeline.exe', 'onnxruntime.dll'):   # a running game keeps its own files locked
+        n = os.path.join(folder, n)
+        if os.path.isfile(n):
+            try:
+                os.rename(n, n)
+                with open(n, 'r+b'):
+                    pass
+            except OSError:
+                stop('the game is running, or its folder is read-only. Close it and run this again.')
 
     if not converted:
         if not a.iso:
             stop('there is no converted game in this folder: add --iso with your disc image.')
+        if os.path.exists(os.path.join(folder, 'data')):
+            stop('%s has an incomplete "data" folder. Delete that folder and run this again.' % folder)
         convert(a.iso, folder, downloads)
 
     say('Opening the data pack with your disc\'s files')
@@ -184,14 +212,18 @@ def main():
     shutil.copyfile(new, exe)
     if not os.path.isfile(os.path.join(folder, 'onnxruntime.dll')):
         unzip(fetch(os.path.join(downloads, ORT[0]), *ORT[1:]), folder, {'onnxruntime.dll'})
+    engine = os.path.join(rio, 'intelligenza', 'motore', 'llama', 'b13678')
+    os.makedirs(engine, exist_ok=True)
+    if not all(os.path.isfile(os.path.join(d, n)) for d in (folder, engine) for n in RUNTIME_FILES):
+        runtime = fetch(os.path.join(downloads, RUNTIME[0]), *RUNTIME[1:])
+        for d in (folder, engine):
+            unzip(runtime, d, set(RUNTIME_FILES))
 
     say('Speech recognition (English and Italian)')
     for n, *rest in VOICES:
         fetch(os.path.join(rio, n), *rest)
 
     say('Language model engine (llama.cpp)')
-    engine = os.path.join(rio, 'intelligenza', 'motore', 'llama', 'b13678')
-    os.makedirs(engine, exist_ok=True)
     shutil.copyfile(os.path.join(HERE, 'modelli.conf'), os.path.join(rio, 'intelligenza', 'motore', 'modelli.conf'))
     if not os.path.isfile(os.path.join(engine, 'complete.txt')):
         for n, *rest in LLAMA:
@@ -215,7 +247,8 @@ def main():
     shutil.rmtree(downloads, ignore_errors=True)
     say('Done. Start ' + exe)
     print('Language: Options > Display > Text Language. Free talk can be turned off with "Free Rio".')
-    print('To remove everything, delete ' + folder)
+    print('First thing to try: hold T, say "What do you see around you?", then let go. Rio needs up to a minute to get ready after the game starts.')
+    print('To remove everything, saves included, delete ' + folder)
 
 
 if __name__ == '__main__':

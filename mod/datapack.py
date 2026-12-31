@@ -42,7 +42,7 @@ def open_pack(pack, data):
     salt, mark, body = raw[8:24], raw[24:56], raw[56:]
     key = disc_key(data, salt)
     if not hmac.compare_digest(mark, hmac.digest(key, body, 'sha256')):
-        raise SystemExit('The data pack does not open with this game. It needs the USA disc, SLUS-20848.')
+        raise SystemExit('The data pack does not open with this game. It needs the USA disc, SLUS-20848, converted with version 1.0.2 of the port.')
     return _xor(key, body)
 
 
