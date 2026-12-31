@@ -1,0 +1,486 @@
+# scena.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'stanze'
+===
+'stanze_en'
+>>>
+<<< 
+'percezione'
+===
+=
+>>>
+<<< 
+'noi_due'
+===
+=
+>>>
+<<< 
+'umore'
+===
+=
+>>>
+<<< 
+'richiami'
+===
+=
+>>>
+<<< 
+'tono'
+===
+=
+>>>
+<<< 
+'iniziativa'
+===
+=
+>>>
+<<< _attive
+'stanze_attive.json'
+===
+=
+>>>
+<<< 
+'tappe.json'
+===
+=
+>>>
+<<< dialoghi
+'gioco.json'
+===
+=
+>>>
+<<< _articolo
+'allo '
+===
+=
+>>>
+<<< _articolo
+'lo '
+===
+=
+>>>
+<<< _articolo
+'alla '
+===
+=
+>>>
+<<< _articolo
+'la '
+===
+=
+>>>
+<<< _articolo
+'alle '
+===
+=
+>>>
+<<< _articolo
+'le '
+===
+=
+>>>
+<<< _articolo
+'agli '
+===
+=
+>>>
+<<< _articolo
+'gli '
+===
+=
+>>>
+<<< _articolo
+'ai '
+===
+=
+>>>
+<<< _articolo
+'al '
+===
+=
+>>>
+<<< _articolo
+'il '
+===
+=
+>>>
+<<< _articolo
+'vai '
+===
+=
+>>>
+<<< _articolo
+'guarda '
+===
+=
+>>>
+<<< _completa
+'Go back'
+===
+=
+>>>
+<<< _completa
+'vai in mezzo alla stanza'
+===
+'go to the middle of the room'
+>>>
+<<< _completa
+'torna in mezzo alla stanza'
+===
+'go back to the middle of the room'
+>>>
+<<< _completa
+'uscita'
+===
+=
+>>>
+<<< _completa
+'salvataggio'
+===
+=
+>>>
+<<< _completa
+'look at'
+===
+=
+>>>
+<<< _completa
+'search'
+===
+=
+>>>
+<<< _completa
+'move'
+===
+=
+>>>
+<<< _completa
+'scena'
+===
+=
+>>>
+<<< _completa
+'porta'
+===
+=
+>>>
+<<< _completa
+r'([xz])([<>])(-?\d+)'
+===
+=
+>>>
+<<< _completa
+'Sei appena uscita da qui. Che cosa ci sia più avanti non lo sai.'
+===
+'You have just walked out of here. You don\'t know what is further ahead.'
+>>>
+<<< _completa
+'la divisa da cameriera, la pistola'
+===
+'your waitress uniform, the gun'
+>>>
+<<< _completa
+'scoperte'
+===
+=
+>>>
+<<< _completa
+'parole_lecite'
+===
+=
+>>>
+<<< _completa
+'percezione'
+===
+=
+>>>
+<<< _completa
+'parole'
+===
+=
+>>>
+<<< _nomi_cose
+'fs'
+===
+=
+>>>
+<<< _nomi_cose
+'mp'
+===
+=
+>>>
+<<< _nomi_cose
+'fp'
+===
+=
+>>>
+<<< _nomi_cose
+'il '
+===
+=
+>>>
+<<< _nomi_cose
+'la '
+===
+=
+>>>
+<<< _nomi_cose
+'le '
+===
+=
+>>>
+<<< _nomi_cose
+'ms'
+===
+=
+>>>
+<<< _nomi_cose
+r'(?i)(?:s[^aeiou]|z|gn|ps|x|y)'
+===
+=
+>>>
+<<< _nomi_cose
+'lo '
+===
+=
+>>>
+<<< _nomi_cose
+'gli '
+===
+=
+>>>
+<<< _parole_nomi
+'andiamo'
+===
+'let'
+>>>
+<<< _parole_nomi
+'esci'
+===
+'leave'
+>>>
+<<< _parole_nomi
+'usciamo'
+===
+'exit'
+>>>
+<<< _parole_nomi
+'torna'
+===
+'return'
+>>>
+<<< _parole_nomi
+'andare'
+===
+'walk'
+>>>
+<<< _parole_nomi
+'avvicinati'
+===
+'get'
+>>>
+<<< pacchetto
+'cervello.json'
+===
+=
+>>>
+<<< scegli
+'SCENA'
+===
+=
+>>>
+<<< presenti
+'Non sei sola: qui con te c\'è %s. %s'
+===
+'You are not alone. Here with you: %s. %s'
+>>>
+<<< presenti
+'%s sentire: le cose private tue e di lui non le dici, e delle persone non parli come se fossero oggetti.'
+===
+'%s hear you: do not say private things about yourself or about the operator, and do not talk about people as if they were objects.'
+>>>
+<<< presenti
+'Può'
+===
+'They can'
+>>>
+<<< presenti
+'Possono'
+===
+'They can all'
+>>>
+<<< presenti
+'Qualcuno può'
+===
+'Someone can'
+>>>
+<<< presenti
+'Non ti può sentire, ma delle persone non parli come se fossero oggetti.'
+===
+'They can\'t hear you, but do not talk about people as if they were objects.'
+>>>
+<<< presenti
+'Non ti possono sentire, ma delle persone non parli come se fossero oggetti.'
+===
+'They can\'t hear you, but do not talk about people as if they were objects.'
+>>>
+<<< 
+'una granata'
+===
+'a grenade'
+>>>
+<<< 
+'%d granate'
+===
+'%d grenades'
+>>>
+<<< 
+'un chip'
+===
+'a chip'
+>>>
+<<< 
+'%d chip'
+===
+'%d chips'
+>>>
+<<< 
+'il propulsore ad aria'
+===
+'the air thruster'
+>>>
+<<< 
+'il disco di Joseph'
+===
+'Joseph\'s disk'
+>>>
+<<< 
+'la chiave della sala mostre'
+===
+'the exhibit room key'
+>>>
+<<< 
+'il disco di Allen'
+===
+'Allen\'s disk'
+>>>
+<<< 
+'l\'appunto del direttore'
+===
+'the manager\'s note'
+>>>
+<<< 
+'la chiave dell\'ufficio del direttore'
+===
+'the key to the manager\'s office'
+>>>
+<<< 
+'il foglio per l\'ascensore'
+===
+'the elevator note'
+>>>
+<<< 
+'la chiave del ristorante'
+===
+'the restaurant key'
+>>>
+<<< 
+'un DVD'
+===
+'a DVD'
+>>>
+<<< 
+'la tessera del magazzino'
+===
+'the warehouse key card'
+>>>
+<<< 
+'un documento sulle telecamere'
+===
+'a document about the cameras'
+>>>
+<<< 
+'un foglietto pieno di formule'
+===
+'a slip of paper full of formulas'
+>>>
+<<< 
+'il tesserino di Jonathan'
+===
+'Jonathan\'s ID card'
+>>>
+<<< 
+'il tesserino di Gustav'
+===
+'Gustav\'s ID card'
+>>>
+<<< 
+'una bottiglia incendiaria'
+===
+'a Molotov cocktail'
+>>>
+<<< 
+'un pezzetto di magnesio'
+===
+'a piece of magnesium'
+>>>
+<<< 
+'una chiave delle saracinesche'
+===
+'a shutter key'
+>>>
+<<< 
+'il tesserino del medico'
+===
+'the doctor\'s ID card'
+>>>
+<<< 
+'gli appunti di Allen'
+===
+'Allen\'s notes'
+>>>
+<<< 
+'un foglio con dei versi'
+===
+'a sheet of paper with some verses on it'
+>>>
+<<< 
+'un altro foglio con dei versi'
+===
+'another sheet of paper with some verses on it'
+>>>
+<<< 
+'un foglietto con dei numeri'
+===
+'a slip of paper with some numbers on it'
+>>>
+<<< 
+'un foglietto di appunti'
+===
+'a slip of paper with some notes on it'
+>>>
+<<< 
+'il disco dell\'intervista'
+===
+'the interview disk'
+>>>
+<<< vestita
+r', (?:la pistola|il mitra)\b'
+===
+r', (?:the gun|the machine gun)\b'
+>>>
+<<< vestita
+'la pistola'
+===
+'the gun'
+>>>
+<<< vestita
+'il mitra'
+===
+'the machine gun'
+>>>
+<<< vestita
+r'\bchip\b'
+===
+r'\bchips?\b'
+>>>

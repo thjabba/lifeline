@@ -1,4 +1,5 @@
 #include "script/interface.hpp"
+#include <iostream>
 #include "assets/installed_paths.hpp"
 #include "ui/title_layout.hpp"
 #include "ui/input_prompts.hpp"
@@ -326,7 +327,10 @@ Bindings Interface::bindings(){
     }});
     result.emplace(993,Binding{2,0,[this](const Invocation& c){
         auto* instance=get(c.arguments[0]);if(!instance)return Reply{false,0.f};
-        if(!std::isfinite(c.arguments[1]) || c.arguments[1]<0 || c.arguments[1]>=24)throw std::runtime_error("Invalid interface callback worker");
+        if(!std::isfinite(c.arguments[1]) || c.arguments[1]<0 || c.arguments[1]>=24){
+            // entry_001.cb 0x65628 passes i7 without ever writing it. The PS2 just finds no such worker.
+            std::cout<<"AVVISO: opcode 993 con un lavoratore che non esiste ("<<c.arguments[1]<<"), "<<c.program.name()<<" byte 0x"<<std::hex<<c.address*4<<std::dec<<", ignorato"<<std::endl;return Reply{false,1.f};
+        }
         const unsigned worker=unsigned(std::trunc(c.arguments[1])),slot=unsigned(c.arguments[0]);
         if(worker>=24)throw std::runtime_error("Invalid interface callback worker");
         instance->player.on_event([this,worker,slot](unsigned kind,int value){

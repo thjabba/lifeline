@@ -93,7 +93,8 @@ AppConfig parse_app_config(std::istream& input) {
         } else if(key=="text_language"){
             if(value=="english")result.text_language=TextLanguage::english;
             else if(value=="japanese")result.text_language=TextLanguage::japanese;
-            else throw std::runtime_error("text_language must be english or japanese");
+            else if(value=="italian")result.text_language=TextLanguage::italian;
+            else throw std::runtime_error("text_language must be english, japanese or italian");
         } else if(key=="voice_language"){
             if(value=="english")result.voice_language=VoiceLanguage::english;
             else if(value=="japanese")result.voice_language=VoiceLanguage::japanese;
@@ -101,7 +102,14 @@ AppConfig parse_app_config(std::istream& input) {
         } else if(key=="command_language"){
             if(value=="english")result.command_language=CommandLanguage::english;
             else if(value=="japanese")result.command_language=CommandLanguage::japanese;
-            else throw std::runtime_error("command_language must be english or japanese");
+            else if(value=="italian")result.command_language=CommandLanguage::italian;
+            else throw std::runtime_error("command_language must be english, japanese or italian");
+        } else if(key=="rio_libera"){
+            if(value!="true"&&value!="false")throw std::runtime_error("rio_libera must be true or false");result.rio_libera=value=="true";
+        } else if(key=="rio_iniziativa"){
+            if(value!="true"&&value!="false")throw std::runtime_error("rio_iniziativa must be true or false");result.rio_iniziativa=value=="true";
+        } else if(key=="rio_nomi"){
+            if(value!="true"&&value!="false")throw std::runtime_error("rio_nomi must be true or false");result.rio_nomi=value=="true";
         } else if(key=="fmv_volume"||key=="dialogue_volume"||key=="music_volume"){
             unsigned volume=0;const auto parsed=std::from_chars(value.data(),value.data()+value.size(),volume);
             if(parsed.ec!=std::errc{}||parsed.ptr!=value.data()+value.size()||volume>100)throw std::runtime_error(key+" must be an integer between 0 and 100");
@@ -123,7 +131,10 @@ void write_app_config(const std::filesystem::path& path,const AppConfig& config)
         <<"\n\n# Display\nwindow_mode="<<(platform::profile().fullscreen_only?"fullscreen":config.mode==WindowMode::windowed?"windowed":config.mode==WindowMode::borderless?"borderless":"fullscreen")
         <<"\naspect_ratio="<<aspect_ratio_name(config.aspect_ratio)
         <<"\nwidth="<<config.width<<"\nheight="<<config.height<<"\nvsync="<<(config.vsync?"true":"false")
-        <<"\ntext_language="<<(config.text_language==TextLanguage::japanese?"japanese":"english")
+        <<"\ntext_language="<<(config.text_language==TextLanguage::japanese?"japanese":config.text_language==TextLanguage::italian?"italian":"english")
+        <<"\nrio_libera="<<(config.rio_libera?"true":"false")
+        <<(config.rio_iniziativa?"":"\nrio_iniziativa=false") // Only when chosen: older copies refuse a key they do not know.
+        <<(config.rio_nomi?"":"\nrio_nomi=false")
         <<"\n\n# Graphics\nrender_scale="<<config.render_scale<<"\ntexture_filter="<<(config.texture_filter==0?"authored":config.texture_filter==1?"nearest":"linear")
         <<"\ntexture_quality="<<(config.quality.texture_quality==0?"low":config.quality.texture_quality==1?"medium":config.quality.texture_quality==2?"high":"invalid")
         <<"\nshadow_quality="<<(config.quality.shadow_quality==0?"off":config.quality.shadow_quality==1?"low":config.quality.shadow_quality==2?"medium":config.quality.shadow_quality==3?"high":config.quality.shadow_quality==4?"ultra":"invalid")
@@ -131,7 +142,7 @@ void write_app_config(const std::filesystem::path& path,const AppConfig& config)
         <<"\nvisual_style="<<(config.quality.visual_style==0?"original":config.quality.visual_style==1?"faithful":config.quality.visual_style==2?"balanced":config.quality.visual_style==3?"modern":config.quality.visual_style==4?"enhanced":"invalid")
         <<"\n\n# Audio\nfmv_volume="<<config.audio.fmv<<"\ndialogue_volume="<<config.audio.dialogue<<"\nmusic_volume="<<config.audio.music
         <<"\nvoice_language="<<(config.voice_language==VoiceLanguage::japanese?"japanese":"english")
-        <<"\ncommand_language="<<(config.command_language==CommandLanguage::japanese?"japanese":"english")
+        <<"\ncommand_language="<<(config.command_language==CommandLanguage::japanese?"japanese":config.command_language==CommandLanguage::italian?"italian":"english")
         <<"\nplayback_device="<<(config.devices.playback.empty()?"default":config.devices.playback)
         <<"\nmicrophone_device="<<(config.devices.microphone.empty()?"default":config.devices.microphone)
         <<"\nmicrophone_gain="<<config.devices.microphone_gain<<'\n';

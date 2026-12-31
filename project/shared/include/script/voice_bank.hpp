@@ -30,11 +30,14 @@ class VoiceBank {
     std::optional<unsigned> current_;
     std::optional<unsigned> face_channel_;
     unsigned voice_=0;
+    std::uint64_t playback_=0;
     bool silent_=false;
     struct FaceKey {unsigned base=0,pose=0,ticks=0;float weight=0;};
     std::vector<FaceKey> face_keys_;
     unsigned face_blend_=0,face_key_=0,face_tick_=0,face_end_=0;
     std::optional<FacialExpression> face_;
+    unsigned mime_ticks_=0;
+    std::optional<unsigned> reply_channel_;
     bool select_face(std::span<const std::uint8_t> wav);
     void advance_face();
     bool playing(const Playback&)const;
@@ -45,6 +48,15 @@ public:
     void debug_set_face_tick(unsigned tick){face_tick_=tick;}
     unsigned debug_source_samples()const{return current_?channels_[*current_].source_bytes/2:0;}
 #endif
+    // A mouth without a recording, using the poses of the authored tracks.
+    struct MimeKey {unsigned base=0,pose=0,ticks=0;float weight=0;};
+    void mime(const std::vector<MimeKey>& keys,unsigned blend);
+    void mime_stop(){mime_ticks_=0;}
+    bool miming()const{return mime_ticks_!=0;}
+    // Plays one installed line outside the scripts; returns its playback
+    // number, or 0 when the current bank does not have it.
+    std::uint64_t reply(unsigned id);
+    void reply_stop();
     explicit VoiceBank(Resources& resources,bool silent=false);
     void enable_output(){stop();silent_=false;}
     void language(VoiceLanguage value){language_=value;}
@@ -61,6 +73,9 @@ public:
     unsigned active_channels()const;
     bool speaking()const;
     unsigned voice()const{return voice_;}
+    struct PlayingCue {unsigned id=0;std::uint64_t elapsed_ms=0,duration_ms=0,playback=0;};
+    // The audible cue and its consumed position, for synchronized subtitles.
+    std::optional<PlayingCue> playing_cue()const;
     const std::optional<FacialExpression>& facial_expression()const{return face_;}
 };
 }

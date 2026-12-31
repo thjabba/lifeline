@@ -4,7 +4,7 @@
 namespace lifeline {
 namespace {bool prompt_pad=false;SDL_GamepadType prompt_type=SDL_GAMEPAD_TYPE_UNKNOWN;SDL_JoystickID prompt_id=0;}
 InputBindings::InputBindings(){
-    constexpr SDL_Scancode keys[]{SDL_SCANCODE_UP,SDL_SCANCODE_DOWN,SDL_SCANCODE_LEFT,SDL_SCANCODE_RIGHT,SDL_SCANCODE_RETURN,SDL_SCANCODE_ESCAPE,SDL_SCANCODE_P,SDL_SCANCODE_T,SDL_SCANCODE_M,SDL_SCANCODE_I,SDL_SCANCODE_K};
+    constexpr SDL_Scancode keys[]{SDL_SCANCODE_UP,SDL_SCANCODE_DOWN,SDL_SCANCODE_LEFT,SDL_SCANCODE_RIGHT,SDL_SCANCODE_RETURN,SDL_SCANCODE_ESCAPE,SDL_SCANCODE_P,SDL_SCANCODE_T,SDL_SCANCODE_M,SDL_SCANCODE_I,SDL_SCANCODE_K,SDL_SCANCODE_TAB};
     constexpr int buttons[]{SDL_GAMEPAD_BUTTON_DPAD_UP,SDL_GAMEPAD_BUTTON_DPAD_DOWN,SDL_GAMEPAD_BUTTON_DPAD_LEFT,SDL_GAMEPAD_BUTTON_DPAD_RIGHT,SDL_GAMEPAD_BUTTON_SOUTH,SDL_GAMEPAD_BUTTON_EAST,SDL_GAMEPAD_BUTTON_START,SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER,SDL_GAMEPAD_BUTTON_LEFT_SHOULDER};
     for(unsigned i=0;i<input_action_count;++i)keyboard[i]={BindingKind::key,keys[i],0};
     for(unsigned i=0;i<std::size(buttons);++i)joystick[i]={BindingKind::pad_button,buttons[i],0};
@@ -17,7 +17,8 @@ bool is_button_press(const SDL_Event& e,SDL_JoystickID selected){
         (e.type==SDL_EVENT_GAMEPAD_BUTTON_DOWN&&selected&&e.gbutton.which==selected)||
         (e.type==SDL_EVENT_JOYSTICK_BUTTON_DOWN&&selected&&e.jbutton.which==selected);
 }
-const char* input_action_label(InputAction a){constexpr const char* labels[]{"Up","Down","Left","Right","Confirm / Operate","Back / Close","Pause","Push to talk","Map","Items","Keywords"};return labels[unsigned(a)];}
+namespace {bool italian_names=false;}
+const char* input_action_label(InputAction a){if(a==InputAction::names&&!italian_names)return "Names of things";constexpr const char* labels[]{"Up","Down","Left","Right","Confirm / Operate","Back / Close","Pause","Push to talk","Map","Items","Keywords","Nomi delle cose"};return labels[unsigned(a)];}
 bool valid_binding(const InputBinding& b,unsigned column){
     if(b.kind==BindingKind::none)return b.code==0&&b.direction==0;
     if(!column)return b.kind==BindingKind::key&&b.code>SDL_SCANCODE_UNKNOWN&&b.code<SDL_SCANCODE_COUNT&&!b.direction;
@@ -36,7 +37,26 @@ void InputBindings::assign(InputAction action,unsigned column,InputBinding bindi
     if(binding.kind!=BindingKind::none)for(unsigned i=0;i<list.size();++i)if(i!=index&&list[i]==binding)list[i]=previous;
     list[index]=binding;
 }
-std::string binding_label(const InputBinding& b){
+namespace {
+std::string displayed(std::string name){
+    if(!italian_names)return name;
+    constexpr std::pair<std::string_view,std::string_view> names[]{
+        {"Unbound","Nessuno"},{"Arrow keys","Frecce"},{"Up","Freccia su"},{"Down","Freccia sotto"},{"Left","Freccia sinistra"},{"Right","Freccia destra"},
+        {"Enter","Invio"},{"Return","Invio"},{"Escape","Esc"},{"Space","Spazio"},{"Delete","Canc"},{"Insert","Ins"},{"Home","Inizio"},{"End","Fine"},{"PageUp","Pag su"},
+        {"Left Shift","Maiusc sinistro"},{"Right Shift","Maiusc destro"},{"Left Ctrl","Ctrl sinistro"},{"Right Ctrl","Ctrl destro"},{"Left Alt","Alt sinistro"},{"Right Alt","Alt destro"},
+        {"D-pad","Croce"},{"D-pad Up","Croce su"},{"D-pad Down","Croce sotto"},{"D-pad Left","Croce sinistra"},{"D-pad Right","Croce destra"},
+        {"Left stick","Leva sinistra"},{"Right stick","Leva destra"}};
+    for(const auto& [english,italian]:names)if(name==english)return std::string(italian);
+    for(const auto& [english,italian]:{std::pair<std::string_view,std::string_view>{"Left stick ","Leva sinistra "},{"Right stick ","Leva destra "},{"Button ","Tasto "},{"Pad button ","Tasto "},{"Axis ","Asse "},{"Key ","Tasto "}})
+        if(name.starts_with(english))return std::string(italian)+name.substr(english.size());
+    return name;
+}
+std::string english_binding_label(const InputBinding&);
+}
+void italian_input_names(bool enabled){italian_names=enabled;}
+std::string binding_label(const InputBinding& b){return displayed(english_binding_label(b));}
+namespace {
+std::string english_binding_label(const InputBinding& b){
     switch(b.kind){
     case BindingKind::none:return "Unbound";
     case BindingKind::key:{const auto* name=SDL_GetScancodeName(SDL_Scancode(b.code));return name&&*name?name:"Key "+std::to_string(b.code);}
@@ -47,6 +67,7 @@ std::string binding_label(const InputBinding& b){
     case BindingKind::joystick_hat:return "Hat "+std::to_string(b.code+1)+" "+(b.direction==SDL_HAT_UP?"Up":b.direction==SDL_HAT_DOWN?"Down":b.direction==SDL_HAT_LEFT?"Left":"Right");
     }return {};
 }
+}
 void observe_prompt_input(const SDL_Event& e,SDL_JoystickID selected){
     if(e.type==SDL_EVENT_KEY_DOWN||e.type==SDL_EVENT_MOUSE_BUTTON_DOWN||e.type==SDL_EVENT_MOUSE_WHEEL){prompt_pad=false;return;}
     if((e.type==SDL_EVENT_GAMEPAD_REMOVED||e.type==SDL_EVENT_JOYSTICK_REMOVED)&&e.gdevice.which==prompt_id){prompt_pad=false;prompt_id=0;return;}
@@ -56,9 +77,10 @@ void observe_prompt_input(const SDL_Event& e,SDL_JoystickID selected){
     const bool hat=e.type==SDL_EVENT_JOYSTICK_HAT_MOTION&&e.jhat.which==selected&&e.jhat.value!=SDL_HAT_CENTERED;
     if(button||axis||hat){prompt_pad=true;prompt_id=selected;prompt_type=SDL_GetGamepadTypeForID(selected);}
 }
-std::string input_prompt(InputAction action){
+namespace {
+std::string english_input_prompt(InputAction action){
     const auto& b=prompt_pad?input_bindings().joystick.at(unsigned(action)):input_bindings().keyboard.at(unsigned(action));
-    if(!prompt_pad||b.kind==BindingKind::none){if(b.kind==BindingKind::key&&b.code==SDL_SCANCODE_RETURN)return "Enter";return binding_label(b);}
+    if(!prompt_pad||b.kind==BindingKind::none){if(b.kind==BindingKind::key&&b.code==SDL_SCANCODE_RETURN)return "Enter";return english_binding_label(b);}
     const bool ps=prompt_type==SDL_GAMEPAD_TYPE_PS3||prompt_type==SDL_GAMEPAD_TYPE_PS4||prompt_type==SDL_GAMEPAD_TYPE_PS5;
     const bool nintendo=prompt_type==SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO||prompt_type==SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT||prompt_type==SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT||prompt_type==SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR;
     if(b.kind==BindingKind::pad_button){
@@ -72,13 +94,15 @@ std::string input_prompt(InputAction action){
         return b.code<int(std::size(generic))?generic[b.code]:"Pad button "+std::to_string(b.code+1);
     }
     if(b.kind==BindingKind::pad_axis&&b.code>=SDL_GAMEPAD_AXIS_LEFT_TRIGGER)return b.code==SDL_GAMEPAD_AXIS_LEFT_TRIGGER?(ps?"L2":nintendo?"ZL":"LT"):(ps?"R2":nintendo?"ZR":"RT");
-    return binding_label(b);
+    return english_binding_label(b);
 }
+}
+std::string input_prompt(InputAction action){return displayed(english_input_prompt(action));}
 std::string navigation_prompt(){
-    const auto up=input_prompt(InputAction::up),down=input_prompt(InputAction::down),left=input_prompt(InputAction::left),right=input_prompt(InputAction::right);
-    if(up=="Up"&&down=="Down"&&left=="Left"&&right=="Right")return "Arrow keys";
-    if(up=="D-pad Up"&&down=="D-pad Down"&&left=="D-pad Left"&&right=="D-pad Right")return "D-pad";
-    return up+" / "+down+" / "+left+" / "+right;
+    const auto up=english_input_prompt(InputAction::up),down=english_input_prompt(InputAction::down),left=english_input_prompt(InputAction::left),right=english_input_prompt(InputAction::right);
+    if(up=="Up"&&down=="Down"&&left=="Left"&&right=="Right")return displayed("Arrow keys");
+    if(up=="D-pad Up"&&down=="D-pad Down"&&left=="D-pad Left"&&right=="D-pad Right")return displayed("D-pad");
+    return displayed(up)+" / "+displayed(down)+" / "+displayed(left)+" / "+displayed(right);
 }
 std::string action_hint(InputAction action){return input_prompt(action);}
 std::optional<InputBinding> capture_binding(const SDL_Event& e,unsigned col,SDL_JoystickID id){

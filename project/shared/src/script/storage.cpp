@@ -19,6 +19,13 @@ std::string name(const Invocation& c,unsigned argument){
     return c.program.string(unsigned(value));
 }
 
+// A saved game that can be read to its last byte: scene, time, flags, things.
+bool whole_context(const std::vector<std::uint8_t>& bytes){
+    std::size_t at=0;const auto word=[&]{std::uint32_t v=0;for(int i=0;i<4;++i)v|=std::uint32_t(bytes[at++])<<(8*i);return v;};
+    if(bytes.size()<24||word()!=0x43534c4c||word()!=1)return false;
+    at+=8;const std::size_t flags=word();if(flags>32768||bytes.size()<24+flags*8)return false;
+    at+=flags*8;const std::size_t things=word();return bytes.size()-at==things;
+}
 }
 void Storage::configure(Resources& resources,const fs::path& root){
     resources_=&resources;root_=fs::absolute(root).lexically_normal();directory_.clear();
@@ -57,7 +64,9 @@ void Storage::operation(unsigned opcode,const std::string& first,const std::stri
             auto bytes=resources_->stored(first);if(!bytes){const auto* files=resources_->first_loaded_files(first);if(files&&files->size()==1&&files->front().conversion=="raw")bytes=*files->front().bytes;}
             if(!bytes){result_=-4;error_=4;break;}
             const auto target=path(second);auto temporary=target;temporary+=".pending";
-            if(fs::exists(temporary))throw std::runtime_error("A pending save already exists");
+            // Left by a power cut in the middle of a save: it must not refuse
+            // every later one in this place. Only one copy of the game runs.
+            if(fs::is_regular_file(temporary))fs::remove(temporary);
             try{
                 std::ofstream output(temporary,std::ios::binary|std::ios::trunc);if(!output){result_=-4;error_=4;break;}
                 output.write(reinterpret_cast<const char*>(bytes->data()),std::streamsize(bytes->size()));output.flush();if(!output)throw std::runtime_error("Save write failed");output.close();if(!output)throw std::runtime_error("Save close failed");
@@ -73,6 +82,8 @@ void Storage::operation(unsigned opcode,const std::string& first,const std::stri
             const bool context=bytes.size()>=4&&bytes[0]=='L'&&bytes[1]=='L'&&bytes[2]=='S'&&bytes[3]=='C';
             // Native contexts carry their own lengths; PS2's fixed allocation
             // request cannot truncate their variable-length UTF-8 records.
+            // One spoilt file must not stop the list with the good ones in it.
+            if(path(second).filename().string().starts_with("Savegame-")&&!whole_context(bytes)){result_=-1;error_=14;break;}
             if(!context&&bytes.size()<requested){result_=-1;error_=14;break;}
             if(!context)bytes.resize(requested);resources_->store(first,std::move(bytes));break;
         }

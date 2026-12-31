@@ -2,6 +2,7 @@
 #include "media/audio_output.hpp"
 #include "media/movie_decoder.hpp"
 #include "media/movie_source.hpp"
+#include "media/on_air.hpp"
 #include <SDL3/SDL.h>
 #include <deque>
 #include <cstring>
@@ -25,9 +26,11 @@ struct MoviePlayback::Impl {
     unsigned seek_frame=0;
     std::uint64_t started=0;
     std::uint64_t samples=0,queued_samples=0,tail_start=0,duration_ms=0;
-    bool capture=false,mono=false,eof=false,silent=false,paused=false;
+    bool capture=false,mono=false,eof=false,silent=false,paused=false,voiced=false;
     std::uint64_t pause_start=0,ticks=0;
-    Impl(const AssetDirectory& assets,const std::string& name,bool quiet,unsigned initial,bool mix,bool mute,bool audio,float gain,VoiceLanguage language):name(name),capture(quiet),mono(mix),silent(mute) {
+    OnAir on_air;
+    Impl(const AssetDirectory& assets,const std::string& name,bool quiet,unsigned initial,bool mix,bool mute,bool audio,float gain,VoiceLanguage language):name(name),capture(quiet),mono(mix),silent(mute),voiced(audio),
+        on_air(name,[this]()->std::optional<double>{if(capture||paused||!voiced||current==~0u)return {};return current/30.;}) {
         if(name.empty() || name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")!=std::string::npos)throw std::runtime_error("Invalid installed movie name");
         if(!capture && initial)throw std::runtime_error("Cinematic frame selection is capture-only");
         const auto movie=movie_source_name(assets,name,language);
@@ -198,6 +201,7 @@ struct MoviePlayback::Impl {
         return true;
     }
     void stop_audio(){
+        voiced=false;
         if(!sound)return;
         const int queued=SDL_GetAudioStreamQueued(sound.get());checked(queued>=0);
         const auto remaining=std::min(queued_samples,std::uint64_t(queued)/4);

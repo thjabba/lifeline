@@ -13,7 +13,10 @@ class FlagBank {
     std::shared_ptr<std::map<std::uint32_t,bool>> values_=std::make_shared<std::map<std::uint32_t,bool>>();
 public:
     bool& operator[](std::uint32_t index) {return (*values_)[index];}
+    // Reads without creating the entry: a created flag would reach the save.
+    bool peek(std::uint32_t index)const{const auto found=values_->find(index);return found!=values_->end()&&found->second;}
     void clear(){values_->clear();}
+    const auto& values()const{return *values_;}
     auto snapshot()const{return *values_;}
     void restore(const std::map<std::uint32_t,bool>& values){*values_=values;}
 };

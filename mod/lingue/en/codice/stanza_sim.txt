@@ -1,0 +1,1026 @@
+# stanza_sim.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'stanza_013'
+===
+=
+>>>
+<<< 
+'risposte_script.json'
+===
+=
+>>>
+<<< 
+'voices.tsv'
+===
+=
+>>>
+<<< 
+'voci_consulto.tsv'
+===
+=
+>>>
+<<< senza_accenti
+'Mn'
+===
+=
+>>>
+<<< dentro
+"nell'"
+===
+=
+>>>
+<<< dentro
+'hall'
+===
+=
+>>>
+<<< dentro
+'reception'
+===
+=
+>>>
+<<< dentro
+'lobby'
+===
+=
+>>>
+<<< dentro
+'nella '
+===
+=
+>>>
+<<< dentro
+'nello '
+===
+=
+>>>
+<<< dentro
+'nel '
+===
+=
+>>>
+<<< dentro
+' (sezione %s)'
+===
+=
+>>>
+<<< Comandi
+'favore'
+===
+=
+>>>
+<<< Comandi
+'piacere'
+===
+=
+>>>
+<<< Comandi
+'cortesia'
+===
+=
+>>>
+<<< Comandi
+'un'
+===
+=
+>>>
+<<< Comandi
+'attimo'
+===
+=
+>>>
+<<< Comandi
+'momento'
+===
+=
+>>>
+<<< Comandi
+'adesso'
+===
+=
+>>>
+<<< Comandi
+'ora'
+===
+=
+>>>
+<<< Comandi
+'subito'
+===
+=
+>>>
+<<< Comandi
+'dai'
+===
+=
+>>>
+<<< Comandi
+'grazie'
+===
+=
+>>>
+<<< Comandi
+'va'
+===
+=
+>>>
+<<< Comandi
+'bene'
+===
+=
+>>>
+<<< Comandi
+'ehi'
+===
+=
+>>>
+<<< Comandi
+'okay'
+===
+=
+>>>
+<<< Comandi
+'allora'
+===
+=
+>>>
+<<< Comandi
+'forza'
+===
+=
+>>>
+<<< Comandi
+'senti'
+===
+=
+>>>
+<<< Comandi
+'ascolta'
+===
+=
+>>>
+<<< Comandi
+'intanto'
+===
+=
+>>>
+<<< Comandi
+'prima'
+===
+=
+>>>
+<<< Comandi
+'si'
+===
+=
+>>>
+<<< Comandi
+'poi'
+===
+=
+>>>
+<<< Comandi
+'beh'
+===
+=
+>>>
+<<< Comandi
+'su'
+===
+=
+>>>
+<<< Comandi
+'vabbe'
+===
+=
+>>>
+<<< Comandi
+'perfetto'
+===
+=
+>>>
+<<< Comandi
+'scusa'
+===
+=
+>>>
+<<< Comandi
+'destra'
+===
+=
+>>>
+<<< Comandi
+'destro'
+===
+=
+>>>
+<<< Comandi
+'sinistra'
+===
+=
+>>>
+<<< Comandi
+'sinistro'
+===
+=
+>>>
+<<< Comandi
+'centro'
+===
+=
+>>>
+<<< Comandi
+'centrale'
+===
+=
+>>>
+<<< Comandi
+'mezzo'
+===
+=
+>>>
+<<< Comandi
+'primo'
+===
+=
+>>>
+<<< Comandi
+'secondo'
+===
+=
+>>>
+<<< Comandi
+'seconda'
+===
+=
+>>>
+<<< Comandi
+'terzo'
+===
+=
+>>>
+<<< Comandi
+'terza'
+===
+=
+>>>
+<<< Comandi
+'uno'
+===
+=
+>>>
+<<< Comandi
+'una'
+===
+=
+>>>
+<<< Comandi
+'due'
+===
+=
+>>>
+<<< Comandi
+'tre'
+===
+=
+>>>
+<<< Comandi
+'quarto'
+===
+=
+>>>
+<<< Comandi
+'non'
+===
+=
+>>>
+<<< Comandi
+'sotto'
+===
+=
+>>>
+<<< Comandi
+'sopra'
+===
+=
+>>>
+<<< Comandi
+'dietro'
+===
+=
+>>>
+<<< Comandi
+'dentro'
+===
+=
+>>>
+<<< Comandi
+'fuori'
+===
+=
+>>>
+<<< Comandi
+r"^(?:(?:ri)?(?:torna|vai|va|passa|corri)(?:tene)?|spostati|avvicinati|portati|mettiti|raggiungi|andiamo|torniamo|passiamo|dirigiti|(?:puoi|potresti|devi|dovresti) (?:andare|tornare|passare|avvicinarti|spostarti)|ti va di (?:andare|tornare))(?: (?:un attimo|un po'|ora|adesso|subito|di nuovo|indietro|la|li|via|dritta|pure|allora|verso|vicino|davanti|fino|di corsa|a dare un' occhiata))* (?:verso |vicino |davanti )?(?:a |al |allo |alla |all' |ai |agli |alle |il |lo |la |l' |i |gli |le |nella |nell' |quel |quella |quegli |quelle |quei )+(.+)$"
+===
+=
+>>>
+<<< Comandi.posto
+r"(?:%s)(?: (?:al centro|della stanza|delle guardie|dei computer|con i computer|di bevande|li|la|vicino alla porta|per favore))*"
+===
+=
+>>>
+<<< Comandi.cerca
+r'^(?:puoi|potresti|devi|dovresti|prova ad?|cerca di|riesci ad?) (?=\w+(?:re|rti|rlo|rla|rli|rle|rmi|rci)\b)'
+===
+=
+>>>
+<<< Stanza.__init__
+'libera'
+===
+=
+>>>
+<<< Stanza
+'giro_libero'
+===
+=
+>>>
+<<< Stanza
+'libero'
+===
+=
+>>>
+<<< Stanza
+'stanza_libera'
+===
+=
+>>>
+<<< Stanza
+'free'
+===
+=
+>>>
+<<< Stanza
+'ai_013'
+===
+=
+>>>
+<<< Stanza
+'vetrata'
+===
+=
+>>>
+<<< Stanza
+'celle'
+===
+=
+>>>
+<<< Stanza
+'cella'
+===
+=
+>>>
+<<< Stanza
+'cella1'
+===
+=
+>>>
+<<< Stanza
+'cella2'
+===
+=
+>>>
+<<< Stanza
+'cella3'
+===
+=
+>>>
+<<< Stanza
+'os_604'
+===
+=
+>>>
+<<< Stanza
+'os_607'
+===
+=
+>>>
+<<< Stanza
+'scrivania'
+===
+=
+>>>
+<<< Stanza
+'computer'
+===
+=
+>>>
+<<< Stanza
+'os_608'
+===
+=
+>>>
+<<< Stanza
+'armadietto'
+===
+=
+>>>
+<<< Stanza
+'os_611'
+===
+=
+>>>
+<<< Stanza
+'distributore'
+===
+=
+>>>
+<<< Stanza
+'macchinette'
+===
+=
+>>>
+<<< Stanza
+'vending'
+===
+=
+>>>
+<<< Stanza
+'libera'
+===
+=
+>>>
+<<< Stanza
+'cella_1'
+===
+=
+>>>
+<<< Stanza
+'cella_2'
+===
+=
+>>>
+<<< Stanza
+'cella_3'
+===
+=
+>>>
+<<< Stanza
+'tavolo'
+===
+=
+>>>
+<<< Stanza
+'scrivanie'
+===
+=
+>>>
+<<< Stanza
+'armadietti'
+===
+=
+>>>
+<<< Stanza
+'distributori'
+===
+=
+>>>
+<<< Stanza
+'rivista_vista'
+===
+=
+>>>
+<<< Stanza
+'rivista_letta'
+===
+=
+>>>
+<<< Stanza
+'giornale_visto'
+===
+=
+>>>
+<<< Stanza
+'giornale_letto'
+===
+=
+>>>
+<<< Stanza
+'rapporto_visto'
+===
+=
+>>>
+<<< Stanza
+'rapporto_letto'
+===
+=
+>>>
+<<< Stanza
+'bicchiere_visto'
+===
+=
+>>>
+<<< Stanza
+'pc_centro'
+===
+=
+>>>
+<<< Stanza
+'computer_visto'
+===
+=
+>>>
+<<< Stanza
+'quaderno_visto'
+===
+=
+>>>
+<<< Stanza
+'quaderno_letto'
+===
+=
+>>>
+<<< Stanza
+'appunto_visto'
+===
+=
+>>>
+<<< Stanza
+'appunto_letto'
+===
+=
+>>>
+<<< Stanza
+'appunto_girato'
+===
+=
+>>>
+<<< Stanza
+'armadietto_1_sbloccato'
+===
+=
+>>>
+<<< Stanza
+'armadietto_sbloccato'
+===
+=
+>>>
+<<< Stanza
+'chip_preso'
+===
+=
+>>>
+<<< Stanza
+'chip'
+===
+=
+>>>
+<<< Stanza
+'armadietto_2'
+===
+=
+>>>
+<<< Stanza
+'armadietto_3'
+===
+=
+>>>
+<<< Stanza
+'armadietto_4'
+===
+=
+>>>
+<<< Stanza
+'capsula_presa'
+===
+=
+>>>
+<<< Stanza
+'cella_1_vista'
+===
+=
+>>>
+<<< Stanza
+'cella_2_vista'
+===
+=
+>>>
+<<< Stanza
+'cella_3_vista'
+===
+=
+>>>
+<<< Stanza
+'foglietto_preso'
+===
+=
+>>>
+<<< Stanza
+'prova_microfono'
+===
+=
+>>>
+<<< Stanza
+'sotto_distributori'
+===
+=
+>>>
+<<< Stanza
+'distributore_1'
+===
+=
+>>>
+<<< Stanza
+'distributore_2'
+===
+=
+>>>
+<<< Stanza
+'distributore_4'
+===
+=
+>>>
+<<< Stanza
+'sparato_sedia'
+===
+=
+>>>
+<<< Stanza
+'x_rapporto_letto'
+===
+=
+>>>
+<<< Stanza.carica
+'luogo'
+===
+=
+>>>
+<<< Stanza.carica
+'dove'
+===
+=
+>>>
+<<< Stanza.carica
+'posizione'
+===
+=
+>>>
+<<< Stanza.carica
+'area'
+===
+=
+>>>
+<<< Stanza.carica
+'posto'
+===
+=
+>>>
+<<< Stanza.carica
+'libera'
+===
+=
+>>>
+<<< Stanza.carica
+'flag'
+===
+=
+>>>
+<<< Stanza.carica
+'flags'
+===
+=
+>>>
+<<< Stanza.carica
+'bandierine'
+===
+=
+>>>
+<<< Stanza.carica
+'fatti'
+===
+=
+>>>
+<<< Stanza.carica
+'visti'
+===
+=
+>>>
+<<< Stanza.carica
+'gia_fatto'
+===
+=
+>>>
+<<< Stanza.carica
+'segni'
+===
+=
+>>>
+<<< Stanza.carica
+'vita'
+===
+=
+>>>
+<<< Stanza.carica
+'hp'
+===
+=
+>>>
+<<< Stanza.carica
+'salute'
+===
+=
+>>>
+<<< Stanza.carica
+'health'
+===
+=
+>>>
+<<< Stanza.carica
+'capsule'
+===
+=
+>>>
+<<< Stanza.carica
+'capsule_curative'
+===
+=
+>>>
+<<< Stanza.carica
+'eventi'
+===
+=
+>>>
+<<< Stanza.in_piedi
+'libera'
+===
+=
+>>>
+<<< Stanza.esegui
+'Rio si cura: vita %d, capsule curative %d'
+===
+'Rio heals: health %d, heal capsules %d'
+>>>
+<<< Stanza.esegui
+'scena'
+===
+=
+>>>
+<<< Stanza.esegui
+'libera'
+===
+=
+>>>
+<<< Stanza.esegui
+'Rio esce: fine della stanza'
+===
+'Rio leaves: end of the room'
+>>>
+<<< Stanza.esegui
+'si apre la schermata SALVA'
+===
+'the SAVE screen opens'
+>>>
+<<< Stanza.esegui
+'Rio va: '
+===
+'Rio goes: '
+>>>
+<<< Stanza.esegui
+'walk'
+===
+=
+>>>
+<<< Stanza.esegui
+'run'
+===
+=
+>>>
+<<< Stanza.esegui
+'dash'
+===
+=
+>>>
+<<< Stanza.esegui
+'go back'
+===
+=
+>>>
+<<< Stanza.esegui
+'Rio torna in mezzo alla stanza'
+===
+'Rio goes back to the middle of the room'
+>>>
+<<< Stanza.esegui
+'search'
+===
+=
+>>>
+<<< Stanza.esegui
+'look at'
+===
+=
+>>>
+<<< Stanza._oggetti
+'capsule curative: %d'
+===
+'heal capsules: %d'
+>>>
+<<< Stanza._oggetti
+'chip: %d'
+===
+'chips: %d'
+>>>
+<<< Stanza.sblocca_armadietto
+"L'operatore ha appena sbloccato il primo armadietto a sinistra: ora la lucina è verde."
+===
+"The operator just unlocked the first locker on the left: the little light is green now."
+>>>
+<<< Stanza.coda
+'Go back'
+===
+=
+>>>
+<<< Stanza.etichette_valide
+'vai in mezzo alla stanza'
+===
+'go to the middle of the room'
+>>>
+<<< Stanza._forma
+'take '
+===
+=
+>>>
+<<< Stanza._forma
+'look in '
+===
+=
+>>>
+<<< Stanza._forma
+'look at '
+===
+=
+>>>
+<<< Stanza.etichetta_di
+'look at'
+===
+=
+>>>
+<<< Stanza.etichetta_di
+'search'
+===
+=
+>>>
+<<< Stanza.etichetta_di
+'move'
+===
+=
+>>>
+<<< Stanza.scheda_cosa
+'da qui la vedi e basta: com\'è fatta non lo inventi.'
+===
+'''you can see it from here and that's it: don't make up what it's like.'''
+>>>
+<<< Stanza.descrizione
+' Da vicino: '
+===
+' Up close: '
+>>>
+<<< Stanza.vista
+'Sei '
+===
+'You are '
+>>>
+<<< Stanza.vista
+' A portata di mano hai: '
+===
+' Within reach you have: '
+>>>
+<<< Stanza.vista
+'HAI GIÀ FATTO:'
+===
+'ALREADY DONE:'
+>>>
+<<< Stanza.vista
+'fra_le_altre'
+===
+=
+>>>
+<<< Stanza.vista
+'NON HAI ANCORA GUARDATO DA VICINO, quindi non sai che cosa c\'è dentro o che cosa dice (com\'è fatto invece lo vedi, e dove sei adesso ci sei già): '
+===
+'''YOU HAVEN'T LOOKED UP CLOSE YET, so you don't know what's in it or what it says (what it looks like you can see, though, and you're already standing where you are now): '''
+>>>
+<<< Stanza.corpo
+'stai bene, solo un po\' ammaccata'
+===
+'''you're fine, just a little banged up'''
+>>>
+<<< Stanza.corpo
+'sei ferita, ma ti reggi'
+===
+'''you're hurt, but you're holding up'''
+>>>
+<<< Stanza.corpo
+'sei ferita e ti fa male, fai fatica'
+===
+'''you're hurt and in pain, it's a struggle'''
+>>>
+<<< Stanza.corpo
+'sei messa male, ti gira la testa'
+===
+'''you're in bad shape, your head is spinning'''
+>>>
+<<< Stanza.corpo
+'una capsula curativa'
+===
+'one heal capsule'
+>>>
+<<< Stanza.corpo
+'%s capsule curative'
+===
+'%s heal capsules'
+>>>
+<<< Stanza.corpo
+'nessuna'
+===
+'no'
+>>>
+<<< Stanza.corpo
+'due'
+===
+'two'
+>>>
+<<< Stanza.corpo
+'tre'
+===
+'three'
+>>>
+<<< Stanza.corpo
+'nessuna capsula curativa'
+===
+'no heal capsules'
+>>>
+<<< Stanza.corpo
+'Come stai: '
+===
+'How you are: '
+>>>
+<<< Stanza.corpo
+'. Addosso: '
+===
+'. On you: '
+>>>
+<<< 
+'__main__'
+===
+=
+>>>
+<<< 
+'--controlla'
+===
+=
+>>>
+<<< 
+'libera'
+===
+=
+>>>
+<<< 
+'armadietti'
+===
+=
+>>>
+<<< 
+'distributori'
+===
+=
+>>>
+<<< 
+'ATTENZIONE'
+===
+=
+>>>
+<<< 
+'| valido'
+===
+=
+>>>
+<<< 
+'| nei comandi italiani'
+===
+=
+>>>
+<<< 
+'frasi italiane caricate:'
+===
+=
+>>>
+<<< 
+'| guai:'
+===
+=
+>>>
+<<< 
+'ora:'
+===
+=
+>>>

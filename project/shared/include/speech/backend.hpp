@@ -14,6 +14,7 @@
 namespace lifeline {
 class SpeechRecognizer;
 class CombatTargets;
+struct ItalianSpeechFiles;
 
 enum class SpeechMode { commands, microphone_practice, movement_practice, destination_practice, combat_practice };
 enum class SpeechRejection { none, silence, no_word, engine_rejected, extra_speech, ambiguous, unavailable, cancelled, stale, overflow };
@@ -23,7 +24,7 @@ enum class SpeechRejection { none, silence, no_word, engine_rejected, extra_spee
 constexpr int script_speech_failure(SpeechRejection reason,bool recognized=false){
     return reason==SpeechRejection::silence?-3:recognized?-4:-2;
 }
-enum class SpeechBackendKind { original };
+enum class SpeechBackendKind { original, italian };
 enum class SpeechResultStatus { final, cancelled, error };
 
 struct SpeechBackendConfiguration {
@@ -50,6 +51,13 @@ struct SpeechContextSnapshot {
     std::optional<CommandGrammar> grammar;
     std::shared_ptr<const SpeechRecognizer> original_engine;
     SpeechTargetScope target_scope;
+    // Set when this vocabulary is spoken in Italian.
+    std::shared_ptr<const ItalianSpeechFiles> italian;
+    // Free conversation: the caller also wants sentences outside the list.
+    bool free_speech=false;
+    // A riddle: the word that solves it is accepted exactly as without free
+    // conversation, neither more easily nor less. The rest is only talk.
+    bool riddle=false;
 };
 
 struct SpeechResult {
@@ -78,6 +86,12 @@ struct SpeechResult {
     bool accepted=false;
     std::chrono::microseconds capture_duration{};
     std::chrono::microseconds decode_duration{};
+    // Free conversation only. letters: mean confidence of the letters heard;
+    // near: the closest phrase of the list and its distance (0 = identical).
+    bool free_speech=false;
+    double letters=0;
+    struct Near {std::string spoken;std::vector<std::string> components;double points=0;};
+    std::optional<Near> near_phrase;
 };
 
 class SpeechBackend {
@@ -86,6 +100,8 @@ public:
     virtual SpeechBackendKind kind()const=0;
     virtual std::string identity()const=0;
     virtual void prepare(const SpeechBackendConfiguration&)=0;
+    // Loads what a vocabulary needs before the player starts speaking.
+    virtual void warm(const SpeechContextSnapshot&){}
     virtual void begin(std::uint64_t utterance_id,std::shared_ptr<const SpeechContextSnapshot>)=0;
     virtual void accept_audio(std::span<const std::int16_t>)=0;
     virtual void finish_input()=0;

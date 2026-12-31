@@ -1,0 +1,720 @@
+# iniziativa.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'sua'
+===
+=
+>>>
+<<< 
+'morta'
+===
+=
+>>>
+<<< 
+r"\bRio\b|\banch'io\b|\bcamerier[ae]\b"
+===
+r"\bRio\b|\b(?:[Mm]e,? too|(?:[Ss]o|as) do I|I do,? too|[Ss]ame here)\b|\b[Ww]aitress(?:es)?\b"
+>>>
+<<< 
+r"(?:^|[.!?,;:] ?|\b(?:e|ma|dai|allora|su|ora|adesso|quindi|intanto|operatore|ok|senti|poi|per favore|ti prego) )"
+===
+r"(?:^|[.!?,;:] ?|\b(?:come on|so|now|okay|ok|listen|meanwhile|operator|please|well|hey|just|let us|and then) )"
+>>>
+<<< 
+r"\b(?:andiamo(?:cene)?|andiamoci|usciamo|proviamo(?:ci)?|cerchiamo(?:la|lo)?|guardiamo|controlliamo|apriamo|prendiamo|leggiamo|torniamo|muoviamoci|sbrighiamoci|diamoci|facciamo|procediamo|proseguiamo|continuiamo|ripartiamo|cominciamo|riprendiamo|troviamo\w*|entriamo|scendiamo|saliamo|spostiamoci|passiamo)\b"
+===
+r"\blet(?: us|['’]?s)\b|\b(?:shall|should|can|could) (?:we|i)\b|\bwe (?:will|are going to|are gonna)\b(?! (?:not )?(?:die|laugh|remember|be okay|be fine|make it))"
+>>>
+<<< 
+r"\b(?:dobbiamo|dovremmo|dovresti|devi|dovrei|bisogna|bisognerebbe|conviene|potremmo|potresti|puoi|vogliamo|possiamo|vuoi|ti va|se ti va|preferisci|tocca a te|sta a te|decidi)\b"
+===
+r"\b(?:we|you) (?:really )?(?:should|must|need|have to|ought|could|can(?! not| hear| imagine| tell| laugh)|might|had better|better)\b|\bwe have got to\b|\b(?:do |would )?you (?:want|wanna|would like)(?: me| us)? to\b|\bif you (?:want|like|feel like)\b|\bwould you (?:rather|like|mind)\b|\bup to you\b|\byour (?:call|turn|move)\b|\byou (?:decide|choose|pick)\b"
+>>>
+<<< 
+r"\bdevo (?!ammetter|dir|confessar|riconoscer)\w+"
+===
+r"\bi (?:have to|need to|must|should|ought to|have got to)(?! (?:admit|say|confess|be honest|tell you|thank|laugh|apologize)\b) \w+"
+>>>
+<<< 
+r"(?<!non )\bposso\b"
+===
+r"\bi (?:can|could)(?! not| hear| feel| still| only| imagine| see why| tell| almost| use| sleep| eat| swear| barely| hardly| never| have| do without| picture| smell| finally)\b"
+>>>
+<<< 
+r"\b(?:ci|mi|ti) (?:serv\w+|manca(?:no)? (?:solo|ancora|qualcosa)|converrebbe|tocca)\b"
+===
+r"\b(?:i|we|you) (?:still |only |just )?need(?! to admit| a drink| a coffee| a nap| sleep| your voice)\b|\b(?:would|might|could|may) (?:help|come in handy|be useful|do the trick)\b"
+>>>
+<<< 
+r"\bci manca(?:no)?\b"
+===
+r"\b(?:we|i) (?:are|am) (?:still )?missing\b(?! (?:home|you))"
+>>>
+<<< 
+r"\bserv(?:e|ono|irebbe|iranno|ira)\b"
+===
+r"\b(?:is|are|was) needed\b|\bcomes? in handy\b"
+>>>
+<<< 
+r"\b(?:cosa|che|come) (?:si fa|facciamo|faccio|hai in mente)\b"
+===
+r"\bwhat (?:do we do|should (?:i|we)|now|next|is next|have you got in mind|do you have in mind|is the plan|am i supposed)\b"
+>>>
+<<< 
+r"\b(?:da che parte|dove (?:si va|vado|andiamo))\b"
+===
+r"\b(?:which way|where (?:to|do we (?:go|start)|am i going|are we going|should (?:i|we)|next))\b"
+>>>
+<<< 
+r"\b(?:il|un) piano\b"
+===
+r"\b(?:the|a|any|our) (?:\w+ )?plan\b"
+>>>
+<<< 
+r"\bprossim[oa] (?:passo|mossa|tappa|stanza|porta)\b"
+===
+r"\bnext (?:step|move|stop|room|door|thing)\b"
+>>>
+<<< 
+r"\bpront[oa] (?:a|per|quando)\b"
+===
+r"\bready (?:to|for|when|if)\b"
+>>>
+<<< 
+r"\bnon abbiamo (?:ancora )?\w+t[oaie]\b"
+===
+r"\bwe (?:have not|did not|never|have yet to)\b"
+>>>
+<<< 
+r"\b(?:e|sarebbe|e il) (?:ora|momento|meglio|caso) (?:di|che|se)\b"
+===
+r"\b(?:it is|it would be|might be|maybe it is|is it|about|high) (?:the |a )?(?:(?:good |right )?(?:time|moment|better|best)|a good idea) (?:to|if|that|we|i|you|for)\b"
+>>>
+<<< 
+r"\bmeglio (?:che|se)\b"
+===
+r"\bbetter (?:if|to|that|get|go|off if)\b"
+>>>
+<<< 
+r"\bdimmi (?:dove|tu|se|quando|quale|(?:che )?cosa (?:devo|fare|faccio)|che (?:devo|fare))\b"
+===
+r"\btell me (?:where|if|when|which|what (?:to|i (?:should|have|need|am)|you want|we)|how to)\b"
+>>>
+<<< 
+r"\b(?:un'|un' |nuov[oi] |qualche |dammi un )(?:ordin[ei]|istruzion[ei]|indicazion[ei])\b"
+===
+r"\b(?:an|new|some|any|your|more|another|next|give me|the) (?:\w+ )?(?:orders?|instructions?|directions?)\b"
+>>>
+<<< 
+r"\baspetto (?:ordini|istruzioni|te|solo te)\b"
+===
+r"\b(?:waiting for|await\w*|wait for) (?:\w+ )?(?:orders?|instructions?|you|directions|your)\b"
+>>>
+<<< 
+r"(?:(?:lo|la|li|le|ci|ne|mi) )?(?:leggo|apro|prendo|premo|accendo|entro|esco|guardo|controllo|provo|vado(?! matt| pazz)|torno|cerco|avvicino|sposto|muovo|do un' ?occhiata|faccio un giro)\b"
+===
+r"(?:i (?:will|am going to|am about to|shall) (?!not|never|always|remember|miss|be|sleep|need|admit|take a (?:\w+ )?(?:long )?(?:shower|nap|bath)|drink|paint|tell you|have|say|laugh|dream|get used)\w+|i am (?:just )?(?:opening|taking|reading|checking|looking (?:at|around|in|into|under|behind|through|for)|heading|going (?!crazy|nuts|insane|mad|to be|to need|to miss|to remember|to sleep)|leaving|moving|grabbing|pressing|entering|trying|searching|walking|coming)|off i go|here i go)\b"
+>>>
+<<< 
+r"(?:guarda(?:ti)?(?! ?,| che| un po)|controlla|cerca|apri(?:mi)?|prendi|leggi|vai|vieni|sblocca|accendi|premi|prova|usa|torna|muoviti|sbrigati|dammi|mandami|fammi|portami|aiutami|trovami|tirami|sparagli|spara|andare|proseguire|continua|procedi|fai|facci)\b"
+===
+r"(?:look(?! ?,| ?\.| i\b| you\b| who| at (?:me|us|you)| that\b| it\b| what (?:i|you))|check|search|open|take(?! that| my)|grab|get(?! this| it$)|read(?! somewhere)|go(?! figure)|come(?! on\b)|unlock|turn|press|push|pull|try|use|move|hurry|give|send|bring|help|find|shoot|aim|wait(?! ?,| ?\.| till| until|$)|follow|continue|proceed|start|stop|climb|step|keep (?:going|looking|moving|searching|your eyes)|do (?:it|that|something)|make (?:it|sure|your)|watch out|be careful|show me|hand me|pick)\b"
+>>>
+<<< 
+r"\b(?:sono|ero|sarei|mi sento|sto) (?:\w+ ){0,2}?(?:stanco|sicuro|contento|spaventato|terrorizzato|pronto|tranquillo|preoccupato|nervoso|abituato|rimasto|stato|nato|convinto|agitato)\b"
+===
+r"\bi (?:am|was|would be|used to be) (?:\w+ ){0,2}?(?:a|the) (?:\w+ )?(?:guy|man|boy|waiter|gentleman|dude|male|son|brother)\b"
+>>>
+<<< 
+r"\bpartit[ae]\b|\bsalvat\w+|\bgioc[ohi]\w*|\bgiocator\w+|\bdiari[oi]\b|\blivell[oi]\b|\bpersonaggi\w*|\bmission[ei]\b|\bcaricat\w+|\bprogramm\w+|\bmicrofon\w+"
+===
+r"\bgam(?:e|es|er|ers|ing|eplay)\b|\bplay(?:er|ers|through|ing)\b|\bsave (?:file|game|data)\b|\bsaved\b(?! (?:me|my|us|you|your|the day))|\bdiar(?:y|ies)\b|\blevels?\b|\b(?:main|fictional|game|story|playable) characters?\b|\bmissions?\b|\b(?:re)?load(?:ed|ing)\b|\bprogram\w*|\bmicrophones?\b|\bmic\b|\bscreenshot\w*"
+>>>
+<<< 
+r"\b(?:indizi\w*|soluzion\w*|codic[ei]|tesser[ae]|combinazion\w*|chiav[ei]|util[ei]|important[ei]|nascost\w+|sospett\w+|strano che|qualcosa (?:di strano|di \w*util\w*|sotto|dentro|dietro|che non (?:va|torna|quadra))|incuriosi\w+|chissa (?:che cosa|cosa|se) c' e|(?:non ho|non abbiamo) (?:ancora |mai )?(?:guardat|controllat|apert|lett|vist|toccat)\w*|da qualche parte (?:qui|c' e))\b"
+===
+r"\b(?:clues?|hints?|solutions?|(?:pass)?codes?|passwords?|(?:key ?|id )?cards?(?= (?:for|to|that))|key ?cards?|combinations?|keys?|useful|important|hidden|suspicious|(?:weird|strange|odd|funny) (?:that|how)|something (?:strange|weird|odd|useful|off|fishy|under|underneath|inside|behind|we (?:missed|need)|does not add up)|intrigu\w+|makes? me curious|i (?:am )?(?:wonder|wondering|curious) (?:what|if|whether) (?:is|there|that|it)|(?:i|we) (?:have not|never|did not) (?:\w+ )?(?:look|check|open|read|see|seen|touch)\w*|somewhere (?:in |around )?here)\b"
+>>>
+<<< 
+"""# COME PARLI ADESSO
+Stavolta parli tu per prima: lui non ha detto niente. Italiano parlato, vivo, da sottotitolo: una frase o due, al massimo venticinque parole in tutto. Parole di tutti i giorni, niente poesia, niente paragoni complicati. Un pensiero solo, preciso e tuo, e poi ti fermi. Gli dai del tu; "operatore" di rado.
+- Non gli dici che cosa fare e non proponi niente, né a lui né a te: niente "andiamo", "dovremmo", "vuoi che", "che facciamo", "guarda", "aiutami". Non dici che cosa manca, che cosa serve, che cosa non avete ancora fatto.
+- Dove sei e che cosa hai intorno adesso NON lo sai descrivere: non nominare mobili, porte, oggetti, scritte, rumori, odori. Fanno eccezione solo le cose scritte in QUELLO CHE È GIÀ SUCCESSO.
+- Non aggiungi fatti: solo quello che è scritto qui. Non dici di aver fatto, visto o sentito altro. Quello che non racconti di te resta tuo, e non ci fai allusioni.
+- Non lo rimproveri se sta zitto: puoi punzecchiarlo piano. Niente "sei ancora lì?" se l'hai già detto.
+- Niente numeri, niente parole inglesi, niente parole da gioco. Al massimo una domanda, e solo se la risposta ti interessa davvero."""
+===
+"""# HOW YOU TALK RIGHT NOW
+This time you speak first: they haven't said anything. Spoken American English, alive, subtitle-sized: one sentence or two, twenty-five words at most in all. Everyday words, no poetry, no complicated comparisons. Just one thought, precise and yours, and then you stop. You talk to them as "you"; "operator" rarely, and never "he", "she", "sir" or "man".
+- You don't tell them what to do and you don't propose anything, not to them and not to yourself: no "let's go", "we should", "do you want me to", "what do we do", "look", "help me". You don't say what's missing, what's needed, what you two haven't done yet.
+- Where you are and what's around you right now you can NOT describe: never name furniture, doors, objects, writing, noises, smells. The only exceptions are the things written in WHAT HAS ALREADY HAPPENED.
+- You don't add facts: only what's written here. You don't say you did, saw or heard anything else. What you don't tell about yourself stays yours, and you don't hint at it.
+- You don't scold them for being quiet: you can tease them gently. No "are you still there?" if you've already said it.
+- No numbers, no foreign words, no game words. One question at most, and only if you really care about the answer."""
+>>>
+<<< _momenti
+'stato'
+===
+=
+>>>
+<<< _lette
+'flag'
+===
+=
+>>>
+<<< _lette
+'ordine'
+===
+=
+>>>
+<<< _lette
+'letta:%s:%s'
+===
+=
+>>>
+<<< _guarda
+'nuova-'
+===
+=
+>>>
+<<< _guarda
+'ordine'
+===
+=
+>>>
+<<< _guarda
+'voce'
+===
+=
+>>>
+<<< _guarda
+'scontro'
+===
+=
+>>>
+<<< _occasione
+'offesa'
+===
+=
+>>>
+<<< _occasione
+'ripresa'
+===
+=
+>>>
+<<< _occasione
+'perso'
+===
+=
+>>>
+<<< _occasione
+'scontro'
+===
+=
+>>>
+<<< _occasione
+'scontro:%s'
+===
+=
+>>>
+<<< _occasione
+'letta'
+===
+=
+>>>
+<<< _occasione
+'sua:%d:%d'
+===
+=
+>>>
+<<< _occasione
+'sua'
+===
+=
+>>>
+<<< _occasione
+'silenzio:'
+===
+=
+>>>
+<<< _occasione
+'silenzio'
+===
+=
+>>>
+<<< 
+r"\b(?:quel|quello|quell'|quella|quelle|quei|quegli|quest[oaie]|quest') ?(?:\w+ )?$"
+===
+r"\b(?:that|this|those|these) (?:\w+ )?$"
+>>>
+<<< 
+r"\b(?:laggiu|lassu|la (?:in fondo|fuori|dietro|davanti)|(?:qui|qua) (?:davanti|accanto|dietro|sotto|sopra|vicino|fuori|c' e)|c' e|ci sono|vedo|vedi|(?:davanti|accanto|vicino) a me|dietro di me)\b"
+===
+r"\b(?:over there|down there|up there|back there|out there|right (?:here|there)|in (?:here|there)|around here|there (?:is|are)|i (?:can )?see|you (?:can )?see|(?:in front of|next to|near|behind|beside|by) me)\b"
+>>>
+<<< _nominate
+'cosa:%s'
+===
+=
+>>>
+<<< _nominate
+'quella:'
+===
+=
+>>>
+<<< _passato
+'In questa stanza, in ordine'
+===
+'In this room, in order'
+>>>
+<<< _ammesse
+'quella:'
+===
+=
+>>>
+<<< _ammesse
+'# LA STANZA'
+===
+'# THE ROOM'
+>>>
+<<< _ammesse
+'letta'
+===
+=
+>>>
+<<< _ammesse
+'sua'
+===
+=
+>>>
+<<< guai
+'scontro'
+===
+=
+>>>
+<<< guai
+'compagnia'
+===
+=
+>>>
+<<< guai
+'tema'
+===
+=
+>>>
+<<< guai
+'di questo hai già parlato (%s): un\'altra cosa.'
+===
+'you\'ve already talked about this (%s): something else.'
+>>>
+<<< guai
+'misura'
+===
+=
+>>>
+<<< guai
+'una o due frasi, al massimo venticinque parole e una domanda.'
+===
+'one or two sentences, twenty-five words at most and one question.'
+>>>
+<<< guai
+'comanda'
+===
+=
+>>>
+<<< guai
+'"%s" è un ordine o una proposta: non dire che cosa fare, né a lui né a te.'
+===
+'"%s" is an order or a proposal: don\'t say what to do, not to them and not to yourself.'
+>>>
+<<< guai
+'indizio'
+===
+=
+>>>
+<<< guai
+'niente "%s": sembra un indizio.'
+===
+'no "%s": it sounds like a hint.'
+>>>
+<<< guai
+'genere'
+===
+=
+>>>
+<<< guai
+'sei una ragazza: parla di te al femminile.'
+===
+'you\'re a young woman: talk about yourself as one.'
+>>>
+<<< guai
+'mondo'
+===
+=
+>>>
+<<< guai
+'niente numeri e niente parole da gioco: per te è tutto vero.'
+===
+'no numbers and no game words: to you it\'s all real.'
+>>>
+<<< guai
+'cosa'
+===
+=
+>>>
+<<< guai
+'hai nominato una cosa che hai intorno (%s): lasciala fuori, parla d\'altro.'
+===
+'you named something that\'s around you (%s): leave it out, talk about something else.'
+>>>
+<<< guai
+'ripete'
+===
+=
+>>>
+<<< guai
+'l\'hai già detto: un\'altra cosa, con un altro attacco.'
+===
+'you\'ve already said that: something else, with another opening.'
+>>>
+<<< guai
+'sua'
+===
+=
+>>>
+<<< guai
+'altro'
+===
+=
+>>>
+<<< guai
+'non si capisce che parli di quella cosa che ti ha raccontato lui: nominala.'
+===
+'it isn\'t clear that you\'re talking about that thing they told you: name it.'
+>>>
+<<< guai
+'offre'
+===
+=
+>>>
+<<< guai
+'non offrirti di fare niente e non dire che lo fai.'
+===
+'don\'t offer to do anything and don\'t say you\'re doing it.'
+>>>
+<<< guai
+'racconta'
+===
+=
+>>>
+<<< guai
+'so'
+===
+=
+>>>
+<<< guai
+'neutra'
+===
+=
+>>>
+<<< guai
+'nessuno'
+===
+=
+>>>
+<<< parla
+'silenzio'
+===
+=
+>>>
+<<< _detta
+'scontro'
+===
+=
+>>>
+<<< _detta
+'sua'
+===
+=
+>>>
+<<< _detta
+'silenzio'
+===
+=
+>>>
+<<< _detta
+'letta'
+===
+=
+>>>
+<<< _spunti
+'scena'
+===
+=
+>>>
+<<< _spunti
+'stanza:%d'
+===
+=
+>>>
+<<< _spunti
+'Ti torna in mente un posto dove siete già passati (%s): che effetto ti ha fatto, in mezza frase. Solo quello che è scritto sopra.'
+===
+'A place you two have already been through comes back to you (%s): what it did to you, in half a sentence. Only what\'s written above.'
+>>>
+<<< _chiede
+'ripresa'
+===
+=
+>>>
+<<< _chiede
+'Lui è stato zitto %s, e adesso è tornato alla radio. Riprendi il filo: una punzecchiatura leggera perché si è fatto aspettare, o il sollievo di risentirlo, e in mezza frase dove eravate rimasti, cioè l\'ultima cosa che avevate fatto o che vi eravate detti. '
+                'Solo quello che è scritto sopra. Quanto tempo è passato non lo dici con precisione, e di giorni non parli.'
+===
+'They\'ve been quiet for %s, and now they\'re back on the radio. Pick up the thread: a light tease because they kept you waiting, or the relief of hearing them again, and in half a sentence where you two left off, meaning the last thing you had done or said. '
+                'Only what\'s written above. You don\'t say exactly how much time has passed, and you don\'t talk about days.'
+>>>
+<<< _chiede
+'un bel po\''
+===
+'quite a while'
+>>>
+<<< _chiede
+'un\'eternità'
+===
+'ages'
+>>>
+<<< _chiede
+'scontro'
+===
+=
+>>>
+<<< _chiede
+'È appena finito uno scontro: %s Hai ancora il fiato corto. Di\' una cosa sola, questa: %s. Non descrivere il mostro, non raccontare di nuovo lo scontro e non dire dove hai mirato.'
+===
+'A fight just ended: %s You\'re still out of breath. Say one thing only, this one: %s. Don\'t describe the monster, don\'t tell the fight over again and don\'t say where you aimed.'
+>>>
+<<< _chiede
+'letta'
+===
+=
+>>>
+<<< _chiede
+'Poco fa hai letto questo: %s. %s. Una parte parla di te, o ti tocca: commenta solo quella, per l\'effetto che ti ha fatto. Tutto il resto che c\'è scritto lascialo stare.'
+===
+'A little while ago you read this: %s. %s. Part of it is about you, or hits close to home: comment only on that, on how it made you feel. Leave everything else written there alone.'
+>>>
+<<< _chiede
+'sua'
+===
+=
+>>>
+<<< _chiede
+'C\'è silenzio, e ti è tornata in mente una cosa che ti ha raccontato lui (%s): "%s". Riprendila tu, nominandola: che cosa te ne fa pensare, o una domanda per saperne di più. Solo quello che ha detto, senza aggiungere fatti.'
+===
+'It\'s quiet, and something they told you came back to your mind (%s): "%s". You bring it up, naming it: what it makes you think, or a question to find out more. Only what they said, without adding facts.'
+>>>
+<<< _chiede
+'C\'è silenzio da un pezzo. Scrivi tre frasi diverse fra loro, da dire in momenti diversi, una per ognuno di questi spunti, nello stesso ordine. Ognuna parla solo del suo spunto%s:\n'
+===
+'It\'s been quiet for a while. Write three sentences, different from one another, to be said at different times, one for each of these ideas, in the same order. Each one is only about its own idea%s:\n'
+>>>
+<<< _chiede
+'compagnia'
+===
+=
+>>>
+<<< _chiede
+', e nessuna dice che ti senti meno sola o che ti fa piacere sentirlo'
+===
+', and none of them says that you feel less alone or that you like hearing them'
+>>>
+<<< _messaggi
+'# QUELLO CHE È GIÀ SUCCESSO (l\'hai vissuto tu)'
+===
+'# WHAT HAS ALREADY HAPPENED (you lived it)'
+>>>
+<<< _messaggi
+'Quello che è scritto sopra.'
+===
+'What\'s written above.'
+>>>
+<<< _messaggi
+'Prima vi siete detti: '
+===
+'Earlier you two talked about this: '
+>>>
+<<< _messaggi
+'- di te gli hai detto: '
+===
+'- about yourself you told them: '
+>>>
+<<< _messaggi
+'\n# QUELLO CHE RICORDI DI LUI E DI VOI'
+===
+'\n# WHAT YOU REMEMBER ABOUT THEM AND THE TWO OF YOU'
+>>>
+<<< _messaggi
+'\n# GLI ULTIMI SCAMBI'
+===
+'\n# THE LAST EXCHANGES'
+>>>
+<<< _messaggi
+'\n# QUELLO CHE HAI GIÀ DETTO PARLANDO PER PRIMA (non ripeterlo: né l\'idea, né l\'attacco)'
+===
+'\n# WHAT YOU\'VE ALREADY SAID WHEN SPEAKING FIRST (don\'t repeat it: not the idea, not the opening)'
+>>>
+<<< _messaggi
+'\n# ADESSO'
+===
+'\n# RIGHT NOW'
+>>>
+<<< _messaggi
+'Di fondo, in questo momento, sei così: %s. Si sente nel tono, non dirlo.'
+===
+'Underneath, right now, this is how you feel: %s. It comes through in your tone, don\'t say it.'
+>>>
+<<< _messaggi
+'tesa'
+===
+=
+>>>
+<<< _messaggi
+'Sei ancora scossa: si sente.'
+===
+'You\'re still shaken: it shows.'
+>>>
+<<< _messaggi
+'silenzio'
+===
+=
+>>>
+<<< _messaggi
+'Rispondi con un oggetto JSON: "dico" (solo le parole che ti escono di bocca), "umore", "gesto".'
+===
+'Answer with a JSON object: "dico" (only the words that come out of your mouth, in English), "umore", "gesto".'
+>>>
+<<< _messaggi
+'Rispondi con un oggetto JSON: "frasi", tre voci con "dico" (solo le parole che ti escono di bocca), "umore", "gesto".'
+===
+'Answer with a JSON object: "frasi", three entries with "dico" (only the words that come out of your mouth, in English), "umore", "gesto".'
+>>>
+<<< _messaggi
+'role'
+===
+=
+>>>
+<<< _messaggi
+'system'
+===
+=
+>>>
+<<< _messaggi
+'# LA STANZA'
+===
+'# THE ROOM'
+>>>
+<<< _messaggi
+'user'
+===
+=
+>>>
+<<< _schema
+'type'
+===
+=
+>>>
+<<< _schema
+'required'
+===
+=
+>>>
+<<< _schema
+'object'
+===
+=
+>>>
+<<< _schema
+'string'
+===
+=
+>>>
+<<< _schema
+'dico'
+===
+=
+>>>
+<<< _schema
+'umore'
+===
+=
+>>>
+<<< _schema
+'gesto'
+===
+=
+>>>
+<<< _schema
+'items'
+===
+=
+>>>
+<<< _schema
+'array'
+===
+=
+>>>
+<<< _schema
+'frasi'
+===
+=
+>>>
+<<< scrivi
+'Questa è una prova: parlo io per prima (%s).'
+===
+'This is a test: I\'m the one speaking first (%s).'
+>>>
+<<< scrivi
+'sorriso'
+===
+=
+>>>
+<<< scrivi
+'nessuno'
+===
+=
+>>>
+<<< scrivi
+'silenzio'
+===
+=
+>>>
+<<< scrivi
+'scontro'
+===
+=
+>>>
+<<< scrivi
+'letta'
+===
+=
+>>>
+<<< scrivi
+'neutra'
+===
+=
+>>>
+<<< scrivi
+'\n(Quello che stavi per dire non va bene. %s)'
+===
+'\n(What you were about to say won\'t do. %s)'
+>>>
+<<< scrivi
+'\n(Scrivi più corto.)'
+===
+'\n(Write it shorter.)'
+>>>
+<<< scrivi
+'sua'
+===
+=
+>>>

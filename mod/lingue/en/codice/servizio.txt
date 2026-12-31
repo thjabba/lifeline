@@ -1,0 +1,826 @@
+# servizio.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'richiesta'
+===
+=
+>>>
+<<< 
+'annullata'
+===
+=
+>>>
+<<< 
+'fuori_scena'
+===
+=
+>>>
+<<< 
+'non_pronto'
+===
+=
+>>>
+<<< 
+'tempo'
+===
+=
+>>>
+<<< Registro.__init__
+'.vecchio'
+===
+=
+>>>
+<<< Finto.frase
+'si'
+===
+=
+>>>
+<<< Finto.frase
+'confermato'
+===
+=
+>>>
+<<< Finto.frase
+'usciamo'
+===
+'let us leave'
+>>>
+<<< Finto.frase
+'finto'
+===
+=
+>>>
+<<< Finto.frase
+'Ti sento, ma questa è solo una prova. Il cervello vero non è acceso.'
+===
+'I can hear you, but this is only a test. The real brain isn\'t on.'
+>>>
+<<< Finto.frase
+'Prova numero due: una frase più lunga, così si vede come va a capo il sottotitolo e come si muove la bocca mentre parlo. Poi mi fermo.'
+===
+'Test number two: a longer sentence, so you can see how the subtitle wraps and how my mouth moves while I talk. Then I stop.'
+>>>
+<<< Finto.frase
+'Questa è triste.'
+===
+'This one is sad.'
+>>>
+<<< Finto.frase
+'domanda'
+===
+=
+>>>
+<<< Servizio.__init__
+'dati'
+===
+=
+>>>
+<<< Servizio.__init__
+'rio_memoria'
+===
+'rio_memoria_en'
+>>>
+<<< Servizio.__init__
+'avvio'
+===
+=
+>>>
+<<< Servizio.vai
+'fase'
+===
+=
+>>>
+<<< Servizio.accendi
+'guasto'
+===
+=
+>>>
+<<< Servizio.accendi
+'nessuna stanza attiva'
+===
+=
+>>>
+<<< Servizio.accendi.nuovo
+'rio_diario'
+===
+=
+>>>
+<<< Servizio.accendi
+'pronto'
+===
+=
+>>>
+<<< Servizio.accendi
+'avvio'
+===
+=
+>>>
+<<< Servizio.accendi
+'aspetto'
+===
+=
+>>>
+<<< Servizio.accendi
+'aspetto che si liberi la scheda video: servono %d MB, liberi %d'
+===
+=
+>>>
+<<< Servizio.accendi
+'riscaldamento'
+===
+=
+>>>
+<<< Servizio.accendi
+'ciao'
+===
+'hi'
+>>>
+<<< Servizio.accendi
+'modello acceso in %.1f s, posti %d, porta %d, processo %d, memoria video libera adesso %s'
+===
+=
+>>>
+<<< Servizio.accendi
+'riscaldamento non riuscito:'
+===
+=
+>>>
+<<< Servizio.accendi
+'il modello si e\' fermato (codice %s), lo riaccendo'
+===
+=
+>>>
+<<< Servizio.accendi
+'il modello si e\' fermato %d volte'
+===
+=
+>>>
+<<< Servizio._porta_in
+'strati'
+===
+=
+>>>
+<<< Servizio._porta_in
+'stato'
+===
+=
+>>>
+<<< Servizio._porta_in
+'--- scena'
+===
+=
+>>>
+<<< Servizio._porta_in
+'scheda'
+===
+=
+>>>
+<<< Servizio._porta_in
+'(prima scena %s)'
+===
+=
+>>>
+<<< Servizio._porta_in
+'momenti nuovi: '
+===
+=
+>>>
+<<< Servizio._veglia
+'strati'
+===
+=
+>>>
+<<< Servizio._veglia
+'stato'
+===
+=
+>>>
+<<< Servizio._veglia
+'guaio nella veglia:'
+===
+=
+>>>
+<<< Servizio.scena
+'richiesta'
+===
+=
+>>>
+<<< Servizio.scena
+'manca "scena"'
+===
+=
+>>>
+<<< Servizio.scena
+'attiva'
+===
+=
+>>>
+<<< Servizio.scena
+'scheda'
+===
+=
+>>>
+<<< Servizio.pronto
+'pronto'
+===
+=
+>>>
+<<< Servizio._file
+r'[^A-Za-z0-9_-]+'
+===
+=
+>>>
+<<< Servizio._file
+'senza_nome'
+===
+=
+>>>
+<<< Servizio._file
+'.json'
+===
+=
+>>>
+<<< Servizio._copia
+'salvati'
+===
+=
+>>>
+<<< Servizio._copia
+'.json'
+===
+=
+>>>
+<<< Servizio._riparti
+'memoria del salvataggio non copiata:'
+===
+=
+>>>
+<<< Servizio.salvato
+'richiesta'
+===
+=
+>>>
+<<< Servizio.salvato
+'servono "partita" e "segno"'
+===
+=
+>>>
+<<< Servizio.salvato
+'wb'
+===
+=
+>>>
+<<< Servizio.salvato
+'--- salvato'
+===
+=
+>>>
+<<< Servizio.salvato
+'salvato'
+===
+=
+>>>
+<<< Servizio._carica
+'memoria illeggibile, ricomincio da capo:'
+===
+=
+>>>
+<<< Servizio._carica
+'.rovinata'
+===
+=
+>>>
+<<< Servizio._salva
+'.nuovo'
+===
+=
+>>>
+<<< Servizio._salva
+'memoria non salvata:'
+===
+=
+>>>
+<<< Servizio.interrompi
+'nuova'
+===
+=
+>>>
+<<< Servizio.salute
+'pronto'
+===
+=
+>>>
+<<< Servizio.salute
+'fase'
+===
+=
+>>>
+<<< Servizio.salute
+'avvio'
+===
+=
+>>>
+<<< Servizio.salute
+'motivo'
+===
+=
+>>>
+<<< Servizio.inizio
+'richiesta'
+===
+=
+>>>
+<<< Servizio.inizio
+'manca "partita"'
+===
+=
+>>>
+<<< Servizio.inizio
+'--- partita'
+===
+=
+>>>
+<<< Servizio.inizio
+'(riprende)'
+===
+=
+>>>
+<<< Servizio.inizio
+'(nuova)'
+===
+=
+>>>
+<<< Servizio.frase
+'richiesta'
+===
+=
+>>>
+<<< Servizio.frase
+'fuori_scena'
+===
+=
+>>>
+<<< Servizio.frase
+'scena %s, contesto %s'
+===
+=
+>>>
+<<< Servizio.frase
+'annullata'
+===
+=
+>>>
+<<< Servizio.frase
+'e\' gia\' arrivata la frase %d'
+===
+=
+>>>
+<<< Servizio.frase
+'nuova'
+===
+=
+>>>
+<<< Servizio.frase
+'non_pronto'
+===
+=
+>>>
+<<< Servizio.frase
+'il modello si sta caricando'
+===
+=
+>>>
+<<< Servizio.frase
+'guaio nello stato:'
+===
+=
+>>>
+<<< Servizio.frase
+'tempo'
+===
+=
+>>>
+<<< Servizio.frase
+'[%s] %s: "%s" dopo %d ms'
+===
+=
+>>>
+<<< Servizio.frase
+'piu\' di %d secondi'
+===
+=
+>>>
+<<< Servizio.frase
+'e\' arrivata un\'altra frase, o il gioco non aspetta piu\''
+===
+=
+>>>
+<<< Servizio.frase
+'[%s] modello: %s'
+===
+=
+>>>
+<<< Servizio.frase
+'modello'
+===
+=
+>>>
+<<< Servizio.frase
+'[%s] %s vita %d  Tu: "%s"%s\n                Rio: "%s"%s%s%s   (%s, %s, domanda %d ms, %d ms%s)'
+===
+=
+>>>
+<<< Servizio.frase
+' (vicino: "%s" %s)'
+===
+=
+>>>
+<<< Servizio.frase
+' voce %d'
+===
+=
+>>>
+<<< Servizio.frase
+'  ordini: '
+===
+=
+>>>
+<<< Servizio.frase
+'  (aspetta un si\')'
+===
+=
+>>>
+<<< Servizio.frase
+' (insieme)'
+===
+=
+>>>
+<<< Servizio.frase
+'; scartate: '
+===
+=
+>>>
+<<< Servizio.frase
+'; dialogo: %s'
+===
+=
+>>>
+<<< Servizio.iniziativa
+'richiesta'
+===
+=
+>>>
+<<< Servizio.iniziativa
+'fuori_scena'
+===
+=
+>>>
+<<< Servizio.iniziativa
+'scena %s, contesto %s'
+===
+=
+>>>
+<<< Servizio.iniziativa
+'non_pronto'
+===
+=
+>>>
+<<< Servizio.iniziativa
+'il modello si sta caricando'
+===
+=
+>>>
+<<< Servizio.iniziativa
+'guaio nello stato:'
+===
+=
+>>>
+<<< Servizio.iniziativa
+'[%s] %s di sua iniziativa: "%s"   (%d ms)'
+===
+=
+>>>
+<<< Servizio._scrivi_sua
+'iniziativa'
+===
+=
+>>>
+<<< Servizio._scrivi_sua
+'vuole'
+===
+=
+>>>
+<<< Servizio._scrivi_sua
+'scrivi'
+===
+=
+>>>
+<<< Servizio._scrivi_sua.gira
+'frase sua (%s): %d pronte in %d ms, regole rilette in %d ms%s'
+===
+=
+>>>
+<<< Servizio._scrivi_sua.gira
+'; scartate: '
+===
+=
+>>>
+<<< Servizio._scrivi_sua.gira
+'frase sua:'
+===
+=
+>>>
+<<< Servizio._scrivi_sua.gira
+'guaio nella frase sua:'
+===
+=
+>>>
+<<< Servizio._guardiano
+'tempo'
+===
+=
+>>>
+<<< Servizio._guardiano
+'nuova'
+===
+=
+>>>
+<<< Servizio._dietro
+'nuova'
+===
+=
+>>>
+<<< Servizio._dietro.gira
+'istruzioni rilette in %d ms'
+===
+=
+>>>
+<<< Servizio._dietro.gira
+'riassunto in %d ms: %s'
+===
+=
+>>>
+<<< Servizio._dietro.gira
+'guaio in sottofondo:'
+===
+=
+>>>
+<<< Servizio._dietro.gira
+'in sottofondo:'
+===
+=
+>>>
+<<< Servizio.ferma
+'chiudo:'
+===
+=
+>>>
+<<< Gestore
+'HTTP/1.1'
+===
+=
+>>>
+<<< Gestore._manda
+'Content-Type'
+===
+=
+>>>
+<<< Gestore._manda
+'application/json; charset=utf-8'
+===
+=
+>>>
+<<< Gestore._manda
+'Content-Length'
+===
+=
+>>>
+<<< Gestore._manda
+'Connection'
+===
+=
+>>>
+<<< Gestore._manda
+'close'
+===
+=
+>>>
+<<< Gestore._fai
+'richiesta'
+===
+=
+>>>
+<<< Gestore._fai
+'solo il gioco'
+===
+=
+>>>
+<<< Gestore._fai
+'Content-Length mancante o troppo grande'
+===
+=
+>>>
+<<< Gestore._fai
+'JSON sbagliato: %s'
+===
+=
+>>>
+<<< Gestore._fai
+'/salute'
+===
+=
+>>>
+<<< Gestore._fai
+'POST'
+===
+=
+>>>
+<<< Gestore._fai
+'/inizio'
+===
+=
+>>>
+<<< Gestore._fai
+'/salvato'
+===
+=
+>>>
+<<< Gestore._fai
+'/frase'
+===
+=
+>>>
+<<< Gestore._fai
+'/iniziativa'
+===
+=
+>>>
+<<< Gestore._fai
+'/scena'
+===
+=
+>>>
+<<< Gestore._fai
+'/annulla'
+===
+=
+>>>
+<<< Gestore._fai
+'annullata'
+===
+=
+>>>
+<<< Gestore._fai
+'/fine'
+===
+=
+>>>
+<<< Gestore._fai
+'chiesto dal gioco'
+===
+=
+>>>
+<<< Gestore._fai
+'/prova'
+===
+=
+>>>
+<<< Gestore._fai
+'errore'
+===
+=
+>>>
+<<< Gestore._fai
+'motivo'
+===
+=
+>>>
+<<< Gestore._fai
+'indirizzo sconosciuto'
+===
+=
+>>>
+<<< Gestore._fai
+'guaio:'
+===
+=
+>>>
+<<< Gestore._fai
+'modello'
+===
+=
+>>>
+<<< Gestore._fai
+'errore interno: %r'
+===
+=
+>>>
+<<< Gestore._errore
+'errore'
+===
+=
+>>>
+<<< Gestore._errore
+'motivo'
+===
+=
+>>>
+<<< aspetta_padre
+'kernel32'
+===
+=
+>>>
+<<< aspetta_padre
+'%s %d non c\'e\' piu\''
+===
+=
+>>>
+<<< aspetta_padre.gira
+'%s %d e\' finito'
+===
+=
+>>>
+<<< main
+'Il cervello di Rio per il gioco'
+===
+=
+>>>
+<<< main
+'--porta'
+===
+=
+>>>
+<<< main
+'--padre'
+===
+=
+>>>
+<<< main
+'--utente'
+===
+=
+>>>
+<<< main
+'--modello'
+===
+=
+>>>
+<<< main
+'gemma31'
+===
+=
+>>>
+<<< main
+'--finto'
+===
+=
+>>>
+<<< main
+'--seme'
+===
+=
+>>>
+<<< main
+'--prova'
+===
+=
+>>>
+<<< main
+'store_true'
+===
+=
+>>>
+<<< main
+'accende POST /prova, per i collaudi'
+===
+=
+>>>
+<<< main
+'porta %d occupata: %s'
+===
+=
+>>>
+<<< main
+'=== servizio acceso, porta %d, processo %d, gioco %s%s'
+===
+=
+>>>
+<<< main
+', finto'
+===
+=
+>>>
+<<< main
+'il gioco'
+===
+=
+>>>
+<<< main
+'chi mi ha acceso'
+===
+=
+>>>
+<<< 
+'__main__'
+===
+=
+>>>

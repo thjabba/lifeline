@@ -74,7 +74,8 @@ Resources::Resources(const AssetDirectory& assets):assets_(assets),cache_(assets
 void Resources::read_catalog(const std::string& path,std::map<std::string,Group>& groups){
     const auto bytes=assets_.read(path);std::istringstream input(std::string(bytes.begin(),bytes.end()));std::string line;
     if(!std::getline(input,line) || line!="LIFELINE_RESOURCE_CATALOG\t1")throw std::runtime_error("Unsupported installed resource catalog");
-    std::map<std::string,std::set<std::string>> inherited;
+    std::map<std::string,std::set<std::string>> inherited;const auto root=assets_.resolve(path).parent_path().string(); // Ogni file si controlla una volta sola: con la ripresa le sessioni si rifanno spesso.
+    static std::set<std::string> found_before;
     while(std::getline(input,line)){
         std::vector<std::string> fields;std::istringstream row(line);std::string field;while(std::getline(row,field,'\t'))fields.push_back(field);
         if((fields.size()==3 || fields.size()==4) && fields[0]=="archive"){
@@ -94,7 +95,7 @@ void Resources::read_catalog(const std::string& path,std::map<std::string,Group>
             auto found=groups.find(key(fields[1]));if(found==groups.end())throw std::runtime_error("Resource file precedes its group");
             if(fields[2].empty() || fields[3].empty())throw std::runtime_error("Invalid resource member");
             // Validate the installed path with the same boundary used by reads.
-            assets_.resolve(fields[4]);
+            const auto where=root+'|'+fields[4];if(!found_before.contains(where)){assets_.resolve(fields[4]);found_before.insert(where);}
             auto& files=found->second.members[fields[2]];
             const auto parent=inherited.find(found->first);
             if(parent!=inherited.end()&&parent->second.insert(fields[2]).second)files.clear();

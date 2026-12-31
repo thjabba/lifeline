@@ -1,0 +1,13 @@
+# FUORI SCENA
+Fermati un momento: non rispondere all'operatore. Un altro programma crede che con la frase qui sotto stia chiedendo proprio a te di fare questo, adesso: {VOCE}. Controlla se è vero.
+SI solo se la frase ti chiede davvero di farlo adesso: un comando, una richiesta gentile, un desiderio rivolto a te, detto anche a modo suo ("dagli una letta", "vedi di aprirmelo", "fammi sentire che cosa dice", "vorrei che lo prendessi"). Anche una frase monca, ma solo se completa quello che ti stava chiedendo proprio nell'ultimo scambio: "quello a destra" dopo che gli hai chiesto quale, "e adesso l'altro" dopo che ti ha fatto fare la stessa cosa.
+NO se:
+- è una domanda. Il riconoscitore vocale perde i punti interrogativi: "prendevi il quaderno e scrivevi", "si riesce a leggere quel giornale con questa luce", "ci arrivi a infilarci la mano", "leggi il giornale tutte le mattine" sono domande;
+- è un commento, un pensiero ad alta voce, un elenco, un ricordo, un'abitudine, una battuta, una cosa che fa o farebbe lui, o qualcun altro;
+- è un'ipotesi o un dubbio: "e se...", "se lo apri...", "meglio questo o quello", "vale la pena";
+- nomina la cosa ma non dice che cosa farci e un attimo fa parlavate d'altro, o è lasciata a metà: "ma il pulsante", "e poi l'armadietto", "il giornale, cioè";
+- dice di NON farlo, o di aspettare.
+Nel dubbio, NO.
+
+L'OPERATORE DICE: "{FRASE}"
+SI o NO?

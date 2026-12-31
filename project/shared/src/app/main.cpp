@@ -1,10 +1,13 @@
 #include "assets/asset_directory.hpp"
+#include "ui/italian_text.hpp"
 #include "assets/resources.hpp"
 #include "assets/installed_paths.hpp"
 #include <SDL3/SDL_filesystem.h>
 #include "app/frontend.hpp"
 #include "ui/input_prompts.hpp"
 #include "app/config.hpp"
+#include "app/rescue.hpp"
+#include "platform/host.hpp"
 #include <SDL3/SDL_messagebox.h>
 #include "app/speech_diagnostic.hpp"
 #include "rendering/renderer.hpp"
@@ -41,6 +44,8 @@ int main(int argc, char** argv) {
         else {
             const auto* base=SDL_GetBasePath();if(!base) throw std::runtime_error("Cannot locate application data directory");
             const std::string text(base);source=std::filesystem::path(std::u8string(text.begin(),text.end()))/"data";
+            // This trial copy reads the installed game's data where they are.
+            if(!std::filesystem::is_directory(source))source=(std::filesystem::path(std::u8string(text.begin(),text.end()))/"../../gioco/data").lexically_normal();
         }
         auto speech_configuration=speech_backend_configuration();
         bool verify_data=false;
@@ -108,7 +113,11 @@ int main(int argc, char** argv) {
         if (presentation || !movie_name.empty()) {
             if (verify || preview || !capture.empty() || (presentation && !movie_name.empty()))
                 throw std::runtime_error("Choose one execution mode");
+#ifdef _WIN32
+            if(presentation&&movie_capture.empty()&&!platform::only_copy(user_config_path().parent_path()))return 0;
+#endif
             auto assets=std::make_unique<AssetDirectory>(source);
+            load_italian_texts(*assets);
             Resources resources(*assets);
             const auto read_member=[&](const std::string& archive,const std::string& member) {
                 return resources.read_raw(archive,member);
@@ -161,7 +170,9 @@ int main(int argc, char** argv) {
         show_assets(images, capture, image);
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << '\n';
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"Lifeline",e.what(),nullptr);
+        std::string text=e.what();auto& net=Rescue::instance();net.failed(text);
+        if(app_config().text_language==TextLanguage::italian)text="Il gioco si \xc3\xa8 chiuso per un errore.\n"+std::string(net.interrupted()?"La partita \xc3\xa8 al sicuro: alla prossima apertura si pu\xc3\xb2 riprendere.\n":"")+"\n"+text;
+        if(!SDL_getenv("LIFELINE_RIPRENDI"))SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"Lifeline",text.c_str(),nullptr);
         return 1;
     }
 }

@@ -4,6 +4,31 @@
 #include "assets/installed_paths.hpp"
 
 namespace lifeline {
+std::uint64_t GameSession::context_mark()const{
+    const auto bytes=resources_.stored("__gamecontext");if(!bytes)return 0;
+    std::uint64_t hash=1469598103934665603ull;for(const auto byte:*bytes)hash=(hash^byte)*1099511628211ull;return hash;
+}
+void GameSession::tear_down_scene(){
+    // kernel.cb 2c84 -> 6098 resets every service after each scene. A scene
+    // that leaves through 138/139 from an event never reaches its own copy of
+    // this block, so without it effects (256 slots), attachments, objects,
+    // sounds, lights, camera and speech gate leak into the next one. Run the
+    // kernel's block itself, up to 6c3c, which only clears kernel variables.
+    process_->end_scene();
+    auto kernel=std::make_shared<script::Program>("kernel.cb",assets_.read(installed::program("kernel.cb")));
+    auto bindings=create_bindings();
+    // The process has just done its own three; 676 only names the block.
+    bindings.insert_or_assign(103,script::Binding{0,0,[](const script::Invocation&){return script::Reply{};}});
+    bindings.insert_or_assign(129,script::Binding{0,0,[](const script::Invocation&){return script::Reply{false,0.f};}});
+    bindings.insert_or_assign(79,script::Binding{1,0,[](const script::Invocation&){return script::Reply{false,0.f};}});
+    bindings.insert_or_assign(676,script::Binding{0,1,[](const script::Invocation&){return script::Reply{};}});
+    script::State state;state.flags=process_->flags();
+    // The kernel gives up a frame at 66d0, 6734 and 6764, so that the panels
+    // read each message. No scene is running here: its parts follow at once.
+    for(const auto [first,last]:{std::pair{0x6098u,0x66d0u},{0x66d4u,0x6734u},{0x6738u,0x6764u},{0x6768u,0x6c3cu}}){
+        script::Runtime part(kernel,state,bindings,first/4);part.run_until(last/4);messages_.advance();
+    }
+}
 void GameSession::advance(){
     const bool was_paused=pause_.active();
     auto pause_buttons=was_paused?std::uint16_t(input_.mapped_buttons()&0xa0f8):input_.buttons();
@@ -12,7 +37,7 @@ void GameSession::advance(){
     if(pause_input_&&!*pause_input_)pause_buttons=std::uint16_t(pause_buttons&~8u);
     pause_.advance(pause_buttons);
     if(pause_input_.value_or(false))input_.consume(8);
-    if(was_paused!=pause_.active()){voice_.pause(pause_.active());sound_.pause(pause_.active());movies_.pause(pause_.active());}
+    if(was_paused!=pause_.active()){voice_.pause(pause_.active());sound_.pause(pause_.active());movies_.pause(pause_.active());if(pause_.active())conversation_.abandon("pausa",true);}
     if(pause_.active())return;
     // Continue restores the suspended frame before polling gameplay again.
     // Consume the menu's confirmation edge in the pad history.
@@ -21,6 +46,7 @@ void GameSession::advance(){
         resources_.load("teru/cs.a");reset_group_=process_->start_external("reset.cb");
         if(reset_group_<0)throw std::runtime_error("No worker available for authored reset script");
     }
+    conversation_.step();
     drawing_.begin_frame();
     input_.advance();voice_.advance();movies_.advance();
     // os_2705 handles Take laptop (1018) itself and starts its authored
@@ -124,12 +150,13 @@ void GameSession::advance(){
     if(!command_modes_.active(4)&&keyword_panel_.active())keyword_panel_.advance();
     storage_.advance();
     if(script_flow_&&!title_requested_&&!process_->group_running(scene_group_)){
+        conversation_.abandon("cambio di scena");
         const auto scene_result=process_->group_result(scene_group_);process_->retire_scene(scene_group_);
-        // kernel.cb 0x2c84 calls teardown 0x6098 before the next scene;
-        // its 568(0) at 0x6338 prevents room fog leaking into the exterior.
-        camera_.end_scene();
+        // kernel.cb 0x2c84 calls teardown 0x6098 before the next scene.
+        // "Back to title" keeps its own worker group and rebuilds the session.
+        if(reset_group_<0)tear_down_scene();else camera_.end_scene();
         auto next=scene_result;
-        const bool loaded_game=active_scene_==101;
+        const bool loaded_game=active_scene_==101;std::uint64_t mark=0;
         constexpr auto japanese_kernel="script/scps/kernel.cb";
         // Data Load's UI process can finish with its fade/display suspension
         // still set. That transition state belongs to scene 101 and must not
@@ -141,13 +168,14 @@ void GameSession::advance(){
         // The original kernel restores it at 0x2cc4 before operation 119 at
         // 0x2d40 releases the scene. Other scenes restore their allocation
         // checkpoint immediately on return from the scene script.
-        if(loaded_game)process_->restore_context("__gamecontext");
+        if(loaded_game){mark=context_mark();process_->restore_context("__gamecontext");}
         restore_scene_resources();
         // kernel.cb 2c94..2d90 restores context after Data Load / Data Save.
         // The original scene entry then restores its actors from these flags.
         if(active_scene_==100||active_scene_==101){
             const bool loading=active_scene_==101;
-            pending_floating_load_=loading&&(next==94||next==37);
+            // The safety net enters the room as Rio did then, not as a save does.
+            pending_floating_load_=loading&&(next==94||next==37)&&(!resuming_||process_->flags()[2000]);
             if(!loading)process_->restore_context("__gamecontext");
             // kernel.cb 0x2ce4..0x2cf4 (Data Load) and 0x2dcc..0x2ddc
             // (Data Save) call 164(1). The storage script disables pause;
@@ -157,7 +185,7 @@ void GameSession::advance(){
             // kernel.cb 0xcc..0xdc sets the save-resume flag before capturing
             // a Data Save context. Older recomp saves omitted that kernel
             // step, so also restore the invariant when loading one of them.
-            process_->flags()[2000]=true;
+            if(!resuming_)process_->flags()[2000]=true;
             // kernel.cb 2d94..2dc8: returning from Data Save with the ending
             // scene redirects to the title, not another run of the ending.
             // Keep scene 99 in the persisted context for Complete Data/Bonus.
@@ -179,12 +207,15 @@ void GameSession::advance(){
                 auto bindings=script::memory_bindings();bindings.merge(inventory_.bindings());
                 script::State state;state.flags=process_->flags();
                 script::Runtime reset(kernel,state,bindings,0x3650/4);reset.run_until(0x3950/4);
-                next=13;
+                next=13;mark=0;
             }
         }
         if(next==1004&&!frontend_menu()){title_requested_=true;return;}
+        if(resuming_){mark=resume_mark_;active_scene_=resuming_->from;objects_.scene_entry(resuming_->door);resuming_.reset();}
+        else if(next>0&&next<99){entrance_={process_->context_snapshot(),next,active_scene_,objects_.scene_entry()};++entrances_;}
         if(next>0){
             if(loaded_game){
+                if(next!=1004){loaded_mark_=mark;++loads_;}
                 // Permanent kernel resources (2ee4..2f88), normally prepared
                 // before the title: shared motion bank, weapon and muzzle art.
                 resources_.load("teru/riomot.a");resources_.load("teru/obj/sk118.a");resources_.load("teru/gunfire.a");
@@ -195,7 +226,7 @@ void GameSession::advance(){
                 // __gamecontext. Room entry uses it to select the save-point
                 // idle/load setup instead of replaying an entrance route.
                 process_->flags()[2000]=true;
-                process_->capture_context("__gamecontext");
+                process_->capture_context("__gamecontext");saved_mark_=context_mark();
                 const auto& motion=objects_.actor_motion();
                 save_return_location_=std::pair{motion.position,motion.rotation};
                 save_return_idle_=(active_scene_==94||active_scene_==37)?92u:0u;
@@ -255,5 +286,6 @@ void GameSession::advance(){
         }
     }
     if(frame_%3==0)trace_movement("tick");
+    if(watcher_.step)watcher_.step();
 }
 }

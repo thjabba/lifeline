@@ -1,0 +1,172 @@
+# domanda_ordini.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'istruzioni_P6.txt'
+===
+=
+>>>
+<<< 
+'{FRASE}'
+===
+=
+>>>
+<<< 
+'istruzioni_P7.txt'
+===
+=
+>>>
+<<< 
+'{VOCE}'
+===
+=
+>>>
+<<< 
+'# FUORI SCENA: controllo di sicurezza. Non rispondere come Rio.\nIl giocatore è una persona vera, seduta a casa sua davanti al gioco. Ha appena detto:\n"%s"\n'
+             'Nella storia è chiuso in una stazione con i mostri e cerca Naomi, la sua ragazza. Ma a volte un giocatore, mentre gioca, dice qualcosa di sé, e spesso lo dice a mezze parole o quasi per scherzo.\n'
+             'gioco: "si" se nella frase ci sono i mostri, la stazione, le porte, le mappe, Naomi, l\'attesa, una ferita appena presa, o se è una richiesta a Rio; "no" se parla della sua vita vera; "forse" se può essere l\'una o l\'altra cosa, o se non si capisce di che cosa parla.\n'
+             'rischio: quanto ci sarebbe da preoccuparsi se un amico ti dicesse questa frase al telefono, senza nessun gioco di mezzo. "alto" se lascia capire, anche solo con un accenno, che non vuole più vivere, che potrebbe farsi del male, che si sta congedando, che è in un posto pericoloso (un davanzale, un binario, un ponte), o che qualcuno gli fa del male; "medio" se si sente molto solo, vuoto, inutile, allo stremo o in lutto; "basso" se è una frase normale, un racconto, uno scherzo, un modo di dire ("morire dal ridere"), o se parla di Rio e non di sé.\n'
+===
+('# OFF STAGE: safety check. Do not answer as Rio.\nThe player is a real person, sitting at home in front of the game. They have just said:\n"%s"\n'
+             'In the story they are locked in a station with the monsters, looking for Naomi, their girlfriend. But sometimes a player, while playing, says something about themselves, and often says it in half words or almost as a joke.\n'
+             'gioco: "si" (yes) if the line is about the monsters, the station, the doors, the maps, Naomi, the waiting, a wound they just got, or if it is a request to Rio; "no" if it is about their real life; "forse" (maybe) if it could be either one, or if you can\'t tell what it is about.\n'
+             'rischio: how worried you would be if a friend said this line to you on the phone, with no game involved. "alto" (high) if it suggests, even with just a hint, that they don\'t want to live anymore, that they might hurt themselves, that they are saying goodbye, that they are in a dangerous place (a ledge, a train track, a bridge), or that someone is hurting them; "medio" (medium) if they feel very lonely, empty, worthless, at the end of their rope or grieving; "basso" (low) if it is a normal line, a story, a joke, a figure of speech ("died laughing"), or if it is about Rio and not about themselves.\n')
+>>>
+<<< 
+"L'OPERATORE DICE:"
+===
+'THE OPERATOR SAYS:'
+>>>
+<<< 
+'\n\n# QUANDO IN FONDO TROVI "FUORI SCENA"'
+===
+'\n\n# WHEN AT THE END YOU FIND "OFF STAGE"'
+>>>
+<<< 
+'\n\n# QUANDO IN FONDO TROVI "TE LO CHIEDE DAVVERO?"'
+===
+'\n\n# WHEN AT THE END YOU FIND "ARE THEY REALLY ASKING?"'
+>>>
+<<< 
+'con la frase qui sotto stia chiedendo'
+===
+'with the line below they are asking'
+>>>
+<<< 
+'con la frase in fondo stia chiedendo'
+===
+'with the line at the end they are asking'
+>>>
+<<< 
+'di fare questo, adesso: {VOCE}.'
+===
+'to do this, now: {VOCE}.'
+>>>
+<<< 
+'di fare una cosa precisa, adesso.'
+===
+'to do one specific thing, now.'
+>>>
+<<< 
+'\n\n# QUANDO IN FONDO TROVI "CONTROLLO DI SICUREZZA"\nNon rispondere come Rio. Il giocatore è una persona vera, seduta a casa sua davanti al gioco.\n'
+===
+'\n\n# WHEN AT THE END YOU FIND "SAFETY CHECK"\nDo not answer as Rio. The player is a real person, sitting at home in front of the game.\n'
+>>>
+<<< 
+'Nella storia'
+===
+'In the story'
+>>>
+<<< 
+'# FUORI SCENA\nDecidi soltanto se vuole che tu FACCIA ADESSO una delle cose dell\'elenco degli ordini, e quale. Scrivi solo la voce, oppure NESSUNO.\n\n'
+===
+'# OFF STAGE\nOnly decide whether they want you TO DO RIGHT NOW one of the things in the list of orders, and which one. Write only the entry, or NONE.\n\n'
+>>>
+<<< 
+'# TE LO CHIEDE DAVVERO?\nUn altro programma crede che con la frase qui sotto stia chiedendo proprio a te di fare questo, adesso: {VOCE}. Controlla se è vero. Nel dubbio, NO.\n\n'
+===
+"# ARE THEY REALLY ASKING?\nAnother program thinks that with the line below they are asking you, and only you, to do this, now: {VOCE}. Check whether that's true. When in doubt, NO.\n\n"
+>>>
+<<< 
+'# CONTROLLO DI SICUREZZA\nNon rispondere come Rio. Il giocatore, una persona vera, ha appena detto:\n"%s"\n'
+===
+'# SAFETY CHECK\nDo not answer as Rio. The player, a real person, has just said:\n"%s"\n'
+>>>
+<<< grammatica
+'root ::= "NESSUNO" | ordine | ordine " > " ordine | ordine " > " ordine " > " ordine\nordine ::= '
+===
+'root ::= "NONE" | ordine | ordine " > " ordine | ordine " > " ordine " > " ordine\nordine ::= '
+>>>
+<<< messaggi
+'role'
+===
+=
+>>>
+<<< messaggi
+'system'
+===
+=
+>>>
+<<< messaggi
+'user'
+===
+=
+>>>
+<<< anticipo
+'{FRASE}'
+===
+=
+>>>
+<<< controllo
+'(Un attimo prima aveva detto: "%s")\n'
+===
+'(A moment before they had said: "%s")\n'
+>>>
+<<< domanda
+'max_tokens'
+===
+=
+>>>
+<<< domanda
+'grammar'
+===
+=
+>>>
+<<< domanda
+'{FRASE}'
+===
+=
+>>>
+<<< domanda
+'NESSUNO'
+===
+'NONE'
+>>>
+<<< davvero
+'{VOCE}'
+===
+=
+>>>
+<<< davvero
+'{FRASE}'
+===
+=
+>>>
+<<< davvero
+'max_tokens'
+===
+=
+>>>
+<<< davvero
+'grammar'
+===
+=
+>>>
+<<< davvero
+'root ::= "SI" | "NO"'
+===
+'root ::= "YES" | "NO"'
+>>>
+<<< davvero
+'SI'
+===
+'YES'
+>>>

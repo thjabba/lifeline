@@ -1,0 +1,116 @@
+# come_scena.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'stanze'
+===
+'stanze_en'
+>>>
+<<< piatta
+'Mn'
+===
+=
+>>>
+<<< vietato
+'non si dice mai'
+===
+=
+>>>
+<<< carica
+'stanza.json'
+===
+=
+>>>
+<<< carica
+'comuni.json'
+===
+=
+>>>
+<<< carica
+'primo_piano'
+===
+=
+>>>
+<<< carica
+'porta'
+===
+=
+>>>
+<<< carica
+'vicino'
+===
+=
+>>>
+<<< carica
+'sosta'
+===
+=
+>>>
+<<< carica
+'in piedi in mezzo alla stanza'
+===
+'standing in the middle of the room'
+>>>
+<<< carica
+'davanti a '
+===
+'in front of '
+>>>
+<<< carica
+'libera'
+===
+=
+>>>
+<<< carica
+'walk'
+===
+=
+>>>
+<<< carica
+'libera|'
+===
+=
+>>>
+<<< carica
+'risposta'
+===
+=
+>>>
+<<< carica
+'femminile'
+===
+=
+>>>
+<<< carica
+'ms'
+===
+=
+>>>
+<<< carica
+'uscita'
+===
+=
+>>>
+<<< 
+'__main__'
+===
+=
+>>>
+<<< 
+'| posti'
+===
+=
+>>>
+<<< 
+'| cose'
+===
+=
+>>>
+<<< 
+'| azioni'
+===
+=
+>>>
+<<< 
+'| leggibili'
+===
+=
+>>>

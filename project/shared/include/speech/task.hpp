@@ -20,14 +20,17 @@ class SpeechTask {
 public:
     explicit SpeechTask(SpeechVocabulary vocabulary,SpeechMode mode=SpeechMode::commands,
         std::shared_ptr<const SpeechRecognizer> engine={},std::optional<CommandGrammar> grammar={},
-        SpeechBackendConfiguration configuration=speech_backend_configuration(),std::uint64_t generation=0,std::uint64_t session=0,std::string context_name={});
+        SpeechBackendConfiguration configuration=speech_backend_configuration(),std::uint64_t generation=0,std::uint64_t session=0,std::string context_name={},
+        std::shared_ptr<const ItalianSpeechFiles> italian={});
     ~SpeechTask();
     bool busy()const;
     bool ready()const;
     void configure_context(SpeechVocabulary,SpeechMode,std::shared_ptr<const SpeechRecognizer>,std::optional<CommandGrammar>,
-        std::uint64_t generation,std::uint64_t session,std::string context_name);
+        std::uint64_t generation,std::uint64_t session,std::string context_name,std::shared_ptr<const ItalianSpeechFiles> italian={});
     // Applies to subsequent utterances; does not cancel an existing capture.
     void configure_target_scope(SpeechTargetScope);
+    // The same, for the free conversation: longer sentences, stricter orders.
+    void configure_free_speech(bool,bool riddle=false);
     std::uint64_t begin();
     bool accept_audio(std::span<const std::int16_t>);
     void finish_input();

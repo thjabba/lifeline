@@ -1,0 +1,963 @@
+# richiami.py: stringhe da tradurre. Vedi strumenti/lingua.py. Le funzioni e gli elenchi che cambiano stanno in pezzi/richiami.py: le loro voci qui hanno =
+<<< 
+r"\b(?:mi[oa]|mie|miei) (?:\w+ ){0,2}?"
+===
+=
+>>>
+<<< 
+'dura'
+===
+=
+>>>
+<<< 
+r"\b(?:mort[oaie]|(?<!da )morire|muor\w+|funeral\w*|lutto|malat\w*|malattia|tumor\w*|cancro|ospedal\w*|operat[oa] (?:al|alla|d')|depress\w*|ansia|panico|divorzi\w*|separat[oaie]|licenziat\w*|incidente|suicid\w*|violen\w*|psic\w+|mi (?:ha|hanno) (?:lasciat|tradit|picchiat|menat)\w*|non c' e piu|non ci sono piu|mi manca\w*|mancat[oaie]|piang\w*|pianto|sol[oa] come|debit[oi]|galera|carcere)\b"
+===
+=
+>>>
+<<< 
+'nome'
+===
+=
+>>>
+<<< 
+r"\bmi chiamo \w+|\bil mio nome e\b"
+===
+=
+>>>
+<<< 
+'corpo'
+===
+=
+>>>
+<<< 
+r"\bmi (?:fa|fanno) male\b|\b(?:mi )?sono ferit\w*|\bho (?:un|una) (?:taglio|ferita|botta)\b|\bmi sono (?:slogat|rott|tagliat|fatt[oa] male)\w*|\bmi gira la testa\b"
+===
+=
+>>>
+<<< 
+'promessa'
+===
+=
+>>>
+<<< 
+r"\b(?:te ne|te l[oaie]|ti) (?:porto|portero|offro|offriro|compro|comprero|regalo|regalero|preparo|cucino|insegno|insegnero|faccio (?:vedere|sentire|assaggiare|provare|conoscere)|presento|presentero|pago|paghero)\b|\bte lo prometto\b|\bti prometto\b|\bpromesso\b|\b(?:mi devi|ti devo) (?:un|una|due)\b"
+===
+=
+>>>
+<<< 
+'animali'
+===
+=
+>>>
+<<< 
+r"(?:can[ei]|cagnolin\w*|cagnett\w*|gatt\w+|micio|micia|conigli\w*|cricet\w*|pappagall\w*|tartarug\w*|cavall[oi]|pesc[ei]|canarin\w*)\b|\b(?:ho|abbiamo|avevo|avevamo|ha|tengo) (?:un|uno|una|due|tre|quattro|cinque|sei|dei|delle) (?:\w+ )?(?:can[ei]|cagnolin\w*|gatt\w+|conigli\w*|cricet\w*|pappagall\w*|tartarug\w*|cavall[oi]|pesc[ei] ross[oi]|canarin\w*)\b"
+===
+=
+>>>
+<<< 
+'famiglia'
+===
+=
+>>>
+<<< 
+r"(?:sorell\w*|fratell\w*|madre|mamma|padre|papa|babbo|nonn[oaie]|zi[oaie]|cugin[oaie]|figli\w*|mogli\w*|marit[oi]|genitor[ei]|famiglia|nipot\w+|suocer\w+|cognat\w+|gemell\w+)\b|\b(?:ho|abbiamo|avevo) (?:un|una|due|tre|quattro|cinque) (?:\w+ )?(?:sorell\w*|fratell\w*|figli\w*|nipot\w*|gemell\w*)\b|\bsono figli[oa] unic[oa]\b"
+===
+=
+>>>
+<<< 
+'amici'
+===
+=
+>>>
+<<< 
+r"(?:amic\w+|coinquilin\w+|compagn[oaie]|colleg\w+|vicin[oaie] di casa|capo|prof\w*|maestr[oa]|ex)\b"
+===
+=
+>>>
+<<< 
+'lavoro'
+===
+=
+>>>
+<<< 
+r"\b(?:faccio|facevo) (?:il|lo|la|l') \w+|\b(?:lavoro|lavoravo) (?:come|in|da|con|per|nel\w*|al\w*|a|di)\b|\b(?:di|per) (?:lavoro|mestiere) (?:faccio|io|sono)\b|\bil mio (?:lavoro|mestiere|ufficio|negozio)\b|\bsono (?:un |una )?(?:idraulic|elettricist|programmator|infermier|medic|insegnant|maestr|professor|cuoc|camerier|commess|operai|studente|studentessa|avvocat|architett|ingegner|barist|autist|meccanic|falegnam|parrucchier|pensionat|impiegat|musicist|fotograf|giornalist|poliziott|pompier|contadin|muratore|grafic)\w*|\bstudi(?:o|avo|ando) (?!il |la |lo |quest|quel|come)\w+|\bvado (?:a scuola|all' universita)\b|\b(?:in|al mio|del mio) ufficio\b"
+===
+=
+>>>
+<<< 
+'compleanno'
+===
+=
+>>>
+<<< 
+r"\b(?:il )?mio compleanno\b|\bcompio (?:gli )?\w+|\bho \w+ anni\b"
+===
+=
+>>>
+<<< 
+'posto'
+===
+=
+>>>
+<<< 
+r"\b(?:vivo|abito|abitavo|vivevo|sono nat[oa]|sono cresciut[oa]) (?:a|ad|in|al|vicino|con|da)\b|\bvengo da\b|\bcasa mia (?:e|sta|si|ha|c' e)\b"
+===
+=
+>>>
+<<< 
+'paure'
+===
+=
+>>>
+<<< 
+r"\bho (?:sempre avuto |una )?(?:paura|fifa|terrore) (?:di|del|dell'|dei|degli|della|delle)\b|\bmi (?:fa|fanno|faceva|facevano) (?:\w+ )?(?:paura|schifo|senso|impressione)\b|\bsono (?:claustrofobic|allergic)\w*"
+===
+=
+>>>
+<<< 
+'passato'
+===
+=
+>>>
+<<< 
+r"\bda (?:piccol[oa]|bambin[oa]|ragazz[oa]|ragazzin[oa])\b|\bquando (?:ero|avevo|andavo|facevo|abitavo|vivevo)\b|\bho sognato\b|\b(?:a|alle|al) (?:scuola|elementari|medie|liceo|militare) (?:mi|io|avevo|ero|facevo|c' era)\b|\b(?:l' (?:anno|estate|inverno) scors[oa]|l' altr[oa] (?:giorno|sera|ieri)|ieri|stamattina|stanotte|una volta) (?:\w+ ){0,2}(?:ho|sono|abbiamo|siamo|mi|avevo)\b"
+===
+=
+>>>
+<<< 
+'gusti'
+===
+=
+>>>
+<<< 
+r"\b(?:mi|a me) (?:\w+ )?(?:piac\w+|diverte|divertono)\b|\bvado (?:matt[oa]|pazz[oa]) per\b|\bnon sopporto\b|\badoro\b|\b(?<!ti )odio (?:il|lo|la|l'|i|gli|le|quando|chi)\b|\bpreferisco\b|"
+===
+=
+>>>
+<<< 
+r"(?:\w+ )?preferit[oaie]\b|\bsono (?:un |una )?(?:tifos|appassionat|golos|fan)\w*|\btifo\b"
+===
+=
+>>>
+<<< 
+'abitudini'
+===
+=
+>>>
+<<< 
+r"\b(?:suono|colleziono|cucino|dipingo|disegno|corro|nuoto|pesco|ballo|canto) \w+|\b(?:sto|stavo) imparando\b|\bso (?:cucinare|suonare|nuotare|guidare|disegnare|cantare|ballare|cucire|giocare)\b|\bnon so (?:cucinare|suonare|nuotare|guidare|disegnare|cantare|ballare|cucire)\b|\bio (?:prendo|bevo|mangio|dormo|leggo|guardo|gioco|vado|faccio|metto|mi) (?:\w+ )?(?:sempre|mai|ogni|tutt[ei])\b|\b(?:ogni|tutte le|tutti i) (?:sera|mattina|mattine|sere|giorn[oi]|domenica|sabato|estate|anno) (?:io |mi |vado|faccio|mangio|bevo|leggo|gioco|corro)|\banch' io ho \w+|\banche io ho \w+"
+===
+=
+>>>
+<<< 
+r"\bnaomi\b|\bmostr[oi]\b|\bcreatur\w*|\bstazione (?:spaziale|orbitante)\b|\bhotel\b|\bcell[ae]\b|\barmadiett\w*|\bpistol\w*|\bcapsul\w*|\bcodic[ei]\b|\bmapp[ae]\b|\btelecamer\w*|\bmonitor\b|\bcorridoio\b|\b(?:quest[aeio]|sul|la|una) (?:stanza|gioco|partita|schermo|pulsant\w+)\b|\bpremi\b|\bpuls\w+\b|\boperator\w*|\bjsl\b|\bfesta\b|\bmia (?:ragazza|fidanzata)\b"
+===
+=
+>>>
+<<< 
+r"\bmamma\b|\bmadre\b|\bgenitori\b|\bpadre\b|\bpapa\b|\bfavol\w*|\bfiab\w*|\bparola preferita\b"
+===
+=
+>>>
+<<< 
+r"\bterra\b|\bcena\b|\bappuntamento\b|\bspos\w+|\bfidanzat\w*|\bbaci\w*|\binnamorat\w*|\bamore\b"
+===
+=
+>>>
+<<< 
+'mostri'
+===
+=
+>>>
+<<< 
+'scontro'
+===
+=
+>>>
+<<< 
+'pistola'
+===
+=
+>>>
+<<< 
+'insulto'
+===
+=
+>>>
+<<< 
+'parolaccia'
+===
+=
+>>>
+<<< 
+'avance'
+===
+=
+>>>
+<<< 
+'lui_giu'
+===
+=
+>>>
+<<< 
+'lui_ferito'
+===
+=
+>>>
+<<< 
+'codici'
+===
+=
+>>>
+<<< 
+'soluzione'
+===
+=
+>>>
+<<< 
+'cosa_facciamo'
+===
+=
+>>>
+<<< 
+'finale'
+===
+=
+>>>
+<<< 
+'rumore'
+===
+=
+>>>
+<<< 
+'istruzioni'
+===
+=
+>>>
+<<< 
+'ia'
+===
+=
+>>>
+<<< 
+'indovina'
+===
+=
+>>>
+<<< 
+'cerchi'
+===
+=
+>>>
+<<< 
+'salvare'
+===
+=
+>>>
+<<< 
+'fretta'
+===
+=
+>>>
+<<< 
+'chi_e_naomi'
+===
+=
+>>>
+<<< 
+'soccorsi'
+===
+=
+>>>
+<<< 
+'andarsene'
+===
+=
+>>>
+<<< 
+'memoria'
+===
+=
+>>>
+<<< 
+'la_sua_voce'
+===
+=
+>>>
+<<< 
+'divagazione'
+===
+=
+>>>
+<<< 
+'parere'
+===
+=
+>>>
+<<< 
+'come_stai'
+===
+=
+>>>
+<<< 
+'complimento'
+===
+=
+>>>
+<<< 
+'grazie'
+===
+=
+>>>
+<<< 
+'ride'
+===
+=
+>>>
+<<< 
+'barzelletta'
+===
+=
+>>>
+<<< 
+'canta'
+===
+=
+>>>
+<<< 
+'cose_piccole'
+===
+=
+>>>
+<<< 
+'saluto'
+===
+=
+>>>
+<<< 
+'lui_famiglia'
+===
+=
+>>>
+<<< 
+'amica'
+===
+=
+>>>
+<<< 
+'moda'
+===
+=
+>>>
+<<< 
+'lingue'
+===
+=
+>>>
+<<< 
+'fantasmi'
+===
+=
+>>>
+<<< 
+'leggende'
+===
+=
+>>>
+<<< 
+'eta'
+===
+=
+>>>
+<<< 
+'qui_dentro'
+===
+=
+>>>
+<<< 
+'aspettare'
+===
+=
+>>>
+<<< 
+'paura_mia'
+===
+=
+>>>
+<<< 
+'chi_sei'
+===
+=
+>>>
+<<< 
+'terra'
+===
+=
+>>>
+<<< 
+'nome_che_suona'
+===
+=
+>>>
+<<< 
+r"^(?:(?:rio|ehi|ma|e|allora|senti|scusa|dai|ok|si|no|beh|poi|quindi) )*(?:chi|cosa|che|come|dove|quando(?! (?:ero|avevo|andavo|facevo|abitavo|vivevo|lavoravo))|quant\w+|qual\w*|perche|hai|sei|sai|ti ricordi|ricordi|vuoi|puoi|riesci|secondo te|credi|pensi|c' e|ci sono|se|magari|immagina|facciamo finta|fingi|metti che|dimmi|raccontami|parlami|spiegami|promettimi|prometti)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:ti )?ricordi\b|\bti ho (?:mai |gia |appena )?(?:detto|raccontato|parlato|confidato|promesso)\b|\bti (?:dicevo|raccontavo|parlavo)\b|\bsai (?:di me|qualcosa di me|tutto di me)\b|\bmi conosci\b|\bcome si chiam\w+ (?:mi[oa]|i miei|le mie)\b|\bte lo ricordi\b|\bdimenticat\w*"
+===
+=
+>>>
+<<< 
+r"\b(?:sai|ricordi) (?:qualcosa |tutto )?di me\b|\bti (?:ho|avevo) (?:detto|raccontato) (?:di me|finora|fino a adesso|fino ad ora|fin qui)\b|\b(?:cosa|che) ti ho (?:detto|raccontato)$|\bmi conosci\b|\bte lo ricordi quello che ti ho (?:detto|raccontato)\b"
+===
+=
+>>>
+<<< 
+r"\bprim[ae] cos[ae]\b.*\b(?:detto|raccontato|parlato)\b|\ball' inizio\b.*\b(?:detto|raccontato|parla\w+)\b|\b(?:detto|raccontato|parla\w+)\b.*\ball' inizio\b"
+===
+=
+>>>
+<<< 
+r"\bcome mi chiamo\b|\b(?:il|sai il|qual e il) mio nome\b|\bchi sono io\b"
+===
+=
+>>>
+<<< 
+r"\b(?:che|quale) (?:lavoro|mestiere) (?:faccio|facevo)\b|\bche cosa faccio (?:di lavoro|nella vita)\b|\bcosa faccio (?:di lavoro|nella vita|io)\b|\bdove lavoro\b|\b(?:cosa|che) studio\b|\bdel mio lavoro\b"
+===
+=
+>>>
+<<< 
+r"\bdove (?:abito|vivo|sono nat[oa])\b|\bda dove vengo\b|\bdi dove sono\b"
+===
+=
+>>>
+<<< 
+r"\bdi (?:che cosa|cosa|che) (?:ho|avevo) (?:\w+ )?paura\b|\b(?:cosa|che) mi fa (?:\w+ )?paura\b|\bmie paure\b"
+===
+=
+>>>
+<<< 
+r"\b(?:cosa|che|chi|quale|quali) (?:\w+ )?mi piac\w+|\b(?:qual e|quale) (?:il|la) mi[oa] \w+ preferit|\bmiei gusti\b"
+===
+=
+>>>
+<<< 
+r"\bquanti anni ho\b|\bquando (?:e|sara) il mio compleanno\b|\bquando (?:compio|sono nat[oa])\b"
+===
+=
+>>>
+<<< 
+r"\b(?:la |della )?mia famiglia\b|\bmiei parenti\b"
+===
+=
+>>>
+<<< 
+r"\b(?:mio|miei) animal\w+\b"
+===
+=
+>>>
+<<< 
+r"\b(?:cosa|che) ti (?:ho|avevo) promesso\b|\bmia promessa\b|\bcosa ti devo\b|\bche ti devo\b"
+===
+=
+>>>
+<<< 
+r"\baiut\w*|\bindizi\w*|\b(?:cosa|che) (?:devo|dobbiamo|facciamo|si fa|manca)\b|\bsoluzione\b|\bcome si (?:fa|apre|risolve)\b|\bsbrigati\b|\bmuoviti\b|\bpresto\b"
+===
+=
+>>>
+<<< 
+r"\b(?:sto|mi sento|sono) (?:\w+ ){0,2}?(?:mal[ei]?\w*|a pezzi|giu|trist[ei]|sol[oa]|vuot[oa]|dispera\w*|stanc[oa] di|uno schifo|arrabbiat\w*|furios\w*)\b|\bnon ce la faccio\b|\bbasta\b|\bsta(?:i)? zitt\w*|\bsmett\w+\b"
+===
+=
+>>>
+<<< 
+'Stavolta ti basta una frase sola.'
+===
+=
+>>>
+<<< 
+"""che chi cosa cose come dove quando quanto quanta quanti quante quale quali perche non piu poi gia mai solo sempre ancora adesso ora oggi ieri domani prima dopo qui qua sotto sopra dentro fuori
+una uno del dello della dei degli delle dal dalla dai dalle nel nella nei nelle sul sulla sui sulle con per tra fra gli questo questa questi queste quello quella quelli quelle quel quei lui lei noi voi loro
+mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra ogni tutto tutta tutti tutte molto molta poco poca tanto tanta troppo altro altra altri altre stesso stessa niente nulla nessuno qualcosa qualcuno
+sono sei era eri ero erano siamo siete stato stata essere hai abbiamo hanno avevo avevi aveva avere avuto faccio fai fatto fare facevo facciamo fanno vado vai andato andare andiamo sto stai stava stavo stare sta
+dico dici detto dire dicevo dimmi diceva dicevi parlo parlato parlare parlavo racconto raccontato raccontare raccontami raccontavo ricordi ricordo ricorda ricordare ricordati dimenticato penso pensi credo credi so sai sapere saputo
+voglio vuoi vorrei puoi posso potrei devo devi viene venire vieni vedi vedo visto vedere guarda senti sentito ascolta chiama chiamo chiamano chiami nome bene male meglio peggio bello bella brutto grande piccolo piccola piccoli
+rio operatore allora beh dai cioe insomma comunque magari forse davvero proprio quasi anche pure ecco vero cosi certo grazie ciao scusa secondo ehi okay tipo fino volta volte cosa anni anno giorno giorni sera casa mano due tre quattro
+piace piacciono piaceva piaciuto quell dell nell sull all dall un'altra mentre siccome pero quindi infatti invece perfino neanche nemmeno oppure usciamo uscire usciremo uscita esco esci esce prendo prendi prendere prende porto porti porta portare metto metti mettere capito capisco succede successo mettiamo arrivo arrivi arriva"""
+===
+=
+>>>
+<<< radici
+r'(?:h?[aeiou]|i[aeo])$'
+===
+=
+>>>
+<<< _mio
+r'lui ha detto: "(.+)"'
+===
+r'they said: "(.+)"'
+>>>
+<<< confidenza
+r'se |quando '
+===
+r'if |when '
+>>>
+<<< confidenza
+'dura'
+===
+=
+>>>
+<<< confidenza
+'promessa'
+===
+=
+>>>
+<<< confidenza
+r"(?:mi[oa]|i miei|le mie|io|ho|sono|da|quando|a) "
+===
+r"(?:my|i|we|when|as a|in|at) "
+>>>
+<<< confidenza
+'storia'
+===
+=
+>>>
+<<< _aggiungi
+'nome'
+===
+=
+>>>
+<<< _aggiungi
+r"\bcome quell[oaie]\b|\bquest[oaie]\b"
+===
+r"\blike th(?:at|is|ese|ose)(?: one)?\b|\bth(?:is|ese|ose) (?:one|ones|thing|things|here|there)\b|\bthis$"
+>>>
+<<< conserva
+'scambi'
+===
+=
+>>>
+<<< conserva
+'op'
+===
+=
+>>>
+<<< conserva
+'ordine'
+===
+=
+>>>
+<<< conserva
+'malessere'
+===
+=
+>>>
+<<< conserva
+'di_lui'
+===
+=
+>>>
+<<< conserva
+'di_te'
+===
+=
+>>>
+<<< _quando
+'l\'altra volta che avete parlato'
+===
+'the last time you two talked'
+>>>
+<<< _dice
+'Ti ha detto (%s): "%s"%s'
+===
+'They told you (%s): "%s"%s'
+>>>
+<<< _dice
+'dura'
+===
+=
+>>>
+<<< _dice
+'. È una cosa che gli pesa: con delicatezza, e niente battute'
+===
+'. It weighs on them: be gentle, and no jokes'
+>>>
+<<< ricordi
+'Ti ha detto: "%s".'
+===
+'They told you: "%s".'
+>>>
+<<< ricordi
+'Lui: "%s" - tu: "%s"'
+===
+'Them: "%s" - you: "%s"'
+>>>
+<<< ricordi
+'Le prime cose che vi siete detti, in ordine: '
+===
+'The first things you two said to each other, in order: '
+>>>
+<<< ricordi
+'nome'
+===
+=
+>>>
+<<< ricordi
+'dura'
+===
+=
+>>>
+<<< ricordi
+'Ricordi anche: %s.'
+===
+'You also remember: %s.'
+>>>
+<<< ricordi
+'Di lui sai solo quello che ti ha detto: scegline due o tre, senza aggiungere niente.'
+===
+'All you know about them is what they told you: pick two or three things, without adding anything.'
+>>>
+<<< ricordi
+'Si chiama %s, te l\'ha detto lui.'
+===
+'Their name is %s, they told you.'
+>>>
+<<< ricordi
+'Una volta (%s) lui ti ha detto "%s" e tu hai risposto "%s".'
+===
+'Once (%s) they told you "%s" and you answered "%s".'
+>>>
+<<< ricordi
+'Di lui ricordi anche: %s.'
+===
+'You also remember this about them: %s.'
+>>>
+<<< ricordi
+'Di te gli hai detto, tempo fa: %s.'
+===
+'A while ago you told them this about yourself: %s.'
+>>>
+<<< ricordi
+r"\b(?:mi[oa]|miei|mie|ti ho|ti avevo)\b"
+===
+r"\b(?:my|mine|i (?:have |had )?(?:told|tell|mentioned)|did i|have i)\b"
+>>>
+<<< ricordi
+'Se fra quello che ricordi di lui questo non c\'è, non te l\'ha mai detto: ammettilo e chiedilo a lui, senza tirare a indovinare.'
+===
+'If this isn\'t among the things you remember about them, they never told you: admit it and ask them, without guessing.'
+>>>
+<<< scegli
+'gusti'
+===
+=
+>>>
+<<< _momento
+'occhi'
+===
+=
+>>>
+<<< _momento
+'libera'
+===
+=
+>>>
+<<< _momento
+'parere'
+===
+=
+>>>
+<<< _momento
+'domanda'
+===
+=
+>>>
+<<< _momento
+'ordine'
+===
+=
+>>>
+<<< _momento
+'conferma'
+===
+=
+>>>
+<<< _momento
+'vago'
+===
+=
+>>>
+<<< _momento
+'aspetta'
+===
+=
+>>>
+<<< _momento
+'insulto'
+===
+=
+>>>
+<<< _momento
+'parolaccia'
+===
+=
+>>>
+<<< _momento
+'fretta'
+===
+=
+>>>
+<<< note
+'Mentre rispondi, ricordagli in poche parole una cosa che avete passato insieme: %s. Solo questo, senza aggiungere fatti.'
+===
+'While you answer, remind them in a few words of something you two went through together: %s. Just this, without adding facts.'
+>>>
+<<< note
+'Rispondi, e poi riprendi sul serio, in poche parole, una cosa che ti ha raccontato lui (%s): "%s". Fagli capire che te la sei tenuta. Solo quello che ha detto, senza aggiungere fatti.'
+===
+'Answer, and then bring back, seriously and in a few words, something they told you (%s): "%s". Let them feel you kept it with you. Only what they said, without adding facts.'
+>>>
+<<< note
+'Nella risposta deve sentirsi che ti ricordi di quando lui ti ha detto (%s): "%s". Nomina proprio quella cosa, in mezza frase, senza aggiungere fatti.'
+===
+'Your answer must show that you remember when they told you (%s): "%s". Name exactly that thing, in half a sentence, without adding facts.'
+>>>
+<<< note
+'Prima rispondi a quello che dice. Poi, in mezza frase, riprendi tu una cosa che ti ha raccontato lui (%s): "%s". Con parole tue, come se ti fosse tornata in mente adesso, senza aggiungere fatti che non ha detto.'
+===
+'First answer what they say. Then, in half a sentence, bring back something they told you (%s): "%s". In your own words, as if it just came back to you, without adding facts they didn\'t say.'
+>>>
+<<< dopo
+'programma'
+===
+=
+>>>
+<<< dopo
+'modello'
+===
+=
+>>>
+<<< 
+r"(?<!non )(?<!non me l' )\b(?:mi (?:hai|avevi) (?:gia |anche |pure )?(?:detto|raccontato|confidato|parlato|promesso)|come mi (?:dicevi|raccontavi)|mi (?:dicevi|raccontavi|parlavi))\b(?P<resto>.*)"
+===
+=
+>>>
+<<< 
+r"\b(?:tu[oa]|tuoi|tue) (?:\w+ )?(?P<chi>sorell\w+|fratell\w+|figli\w*|mogli\w*|marit[oi]|nonn[oaie]|zi[oaie]|cugin\w+|gatt\w+|can[ei]|cagnolin\w+|suocer\w+|cognat\w+)\b"
+===
+=
+>>>
+<<< 
+r"\bse (?:hai|avessi|tu)\b|\bmagari\b|\bforse\b|\bchissa\b|\bnemmeno\b|\bneanche\b|\bnon (?:mi|me)\b|\bmai\b"
+===
+=
+>>>
+<<< problemi
+r"\b(?:hai|avevi|dicevi|raccontavi|parlavi|tu[oa]|tuoi|tue)\b"
+===
+r"\b(?:you|your|yours)\b"
+>>>
+<<< problemi
+'resto'
+===
+=
+>>>
+<<< problemi
+'chi'
+===
+=
+>>>
+<<< problemi
+'ricordo_falso'
+===
+=
+>>>
+<<< problemi
+'Questo lui non te l\'ha mai detto: non mettergli in bocca cose che non ha raccontato, e non inventargli parenti o animali.'
+===
+'They never told you this: don\'t put words in their mouth, and don\'t make up relatives or pets for them.'
+>>>
+<<< 
+"distributore macchinetta macchina"
+===
+=
+>>>
+<<< 
+"armadietto armadio mobiletto mobile"
+===
+=
+>>>
+<<< 
+"comodino mobiletto cassettiera cassettone"
+===
+=
+>>>
+<<< 
+"schermo monitor computer pici terminale televisore televisione video display schermino"
+===
+=
+>>>
+<<< 
+"quaderno diario taccuino agenda"
+===
+=
+>>>
+<<< 
+"foglio biglietto appunto foglietto bigliettino"
+===
+=
+>>>
+<<< 
+"giornale quotidiano"
+===
+=
+>>>
+<<< 
+"rivista riviste giornaletto magazine"
+===
+=
+>>>
+<<< 
+"cella celle prigione gabbia gattabuia"
+===
+=
+>>>
+<<< 
+"divano poltrona sofa"
+===
+=
+>>>
+<<< 
+"cestino secchio bidone pattumiera spazzatura"
+===
+=
+>>>
+<<< 
+"scatola scatolone cassa pacco"
+===
+=
+>>>
+<<< 
+"lampada lampadina lampadario lampione faretto"
+===
+=
+>>>
+<<< 
+"telecamera videocamera"
+===
+=
+>>>
+<<< 
+"letto lettino branda brandina materasso"
+===
+=
+>>>
+<<< 
+"scrivania postazione banco bancone tavolo tavolino"
+===
+=
+>>>
+<<< 
+"colonnina totem aggeggio"
+===
+=
+>>>
+<<< 
+"tubo condotto tubatura"
+===
+=
+>>>
+<<< 
+"cassaforte forziere"
+===
+=
+>>>
+<<< 
+"ascensore montacarichi"
+===
+=
+>>>
+<<< 
+"borsa valigia valigetta borsetta"
+===
+=
+>>>
+<<< 
+"bicchiere bicchierino tazza tazzina"
+===
+=
+>>>
+<<< 
+"sedia sgabello seggiola poltroncina"
+===
+=
+>>>
+<<< 
+"pulsante bottone tasto interruttore"
+===
+=
+>>>
+<<< 
+"statua statuetta scultura"
+===
+=
+>>>
+<<< 
+"quadro dipinto ritratto"
+===
+=
+>>>
+<<< 
+"cartello insegna manifesto locandina poster"
+===
+=
+>>>
+<<< 
+"tappeto moquette"
+===
+=
+>>>
+<<< 
+"microfono altoparlante cassa"
+===
+=
+>>>
+<<< 
+"tessera tesserino badge scheda"
+===
+=
+>>>
+<<< _voci
+'occhi'
+===
+=
+>>>
+<<< _impara_nome
+r'\b%s\b(?: (?:del|delle|per il|per le) (?:caffe|bibite|merendine|acqua|snack)\b)?'
+===
+=
+>>>
+<<< _impara_nome
+'caffe'
+===
+=
+>>>
+<<< _impara_nome
+'caffè'
+===
+=
+>>>
+<<< _nomi_suoi
+r"\b(?:cosa|che) (?:vedi|c' e)\b|\bdescriv\w*|\bguarda in giro\b|\bguardati intorno\b"
+===
+r"\bwhat (?:do|can) you see\b|\bwhat is (?:there|in there|around)\b|\bdescrib\w*|\blook around\b"
+>>>
+<<< _nomi_suoi
+'Le cose chiamale come le chiama lui: '
+===
+'Call things what they call them: '
+>>>

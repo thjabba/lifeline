@@ -1,0 +1,2109 @@
+# percezione.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'davanti a te'
+===
+'in front of you'
+>>>
+<<< 
+'davanti a sinistra'
+===
+'in front of you to the left'
+>>>
+<<< 
+'a sinistra'
+===
+'to your left'
+>>>
+<<< 
+'dietro a sinistra'
+===
+'behind you to the left'
+>>>
+<<< 
+'dietro di te'
+===
+'behind you'
+>>>
+<<< 
+'dietro a destra'
+===
+'behind you to the right'
+>>>
+<<< 
+'a destra'
+===
+'to your right'
+>>>
+<<< 
+'davanti a destra'
+===
+'in front of you to the right'
+>>>
+<<< piatta
+'Mn'
+===
+=
+>>>
+<<< _dizionario
+'cose_comuni.tsv'
+===
+=
+>>>
+<<< _dizionario
+'generi.json'
+===
+=
+>>>
+<<< 
+'generi.json'
+===
+=
+>>>
+<<< 
+'corpo'
+===
+=
+>>>
+<<< 
+'macchia'
+===
+=
+>>>
+<<< 
+'spingi'
+===
+=
+>>>
+<<< 
+'tira'
+===
+=
+>>>
+<<< 
+'entra'
+===
+=
+>>>
+<<< 
+'usa'
+===
+=
+>>>
+<<< 
+'lancia'
+===
+=
+>>>
+<<< 
+'sposta'
+===
+=
+>>>
+<<< 
+'apri'
+===
+=
+>>>
+<<< 
+'prendi'
+===
+=
+>>>
+<<< 
+'tocca'
+===
+=
+>>>
+<<< 
+'guarda_dentro'
+===
+=
+>>>
+<<< 
+'indossa'
+===
+=
+>>>
+<<< 
+'rompi'
+===
+=
+>>>
+<<< 
+r"(?:a|al|allo|alla|all'|ai|agli|alle|il|lo|la|l'|i|gli|le|del|dello|della|dell'|dei|degli|delle|di|quel|quella|quello|quei|quelle)"
+===
+=
+>>>
+<<< 
+r"(?:\b(?:accanto|vicino|di fianco|a fianco|affianco|di fronte|davanti|sopra|sotto|dietro|intorno|attorno|oltre|tra|fra|verso)(?: %s)*|\b(?:senza|del|dello|della|dell'|dei|degli|delle|sul|sullo|sulla|sull'|sui|sugli|sulle|nel|nello|nella|nell'|nei|nelle|col|con (?:il|la|le|i|lo|gli)))\s*$"
+===
+=
+>>>
+<<< 
+r"\bdove port[ai]\b|\bporta(?:mi|lo|la|li|le|ti|telo|tela)\b|^(?:rio |dai |ok )*porta (?:il|lo|la|le|gli|i|via|qui|un|una)\b|\bper terra\b|\ba terra\b|\bsulla terra\b|\b(?:alla|in) luce\b|\bin fondo\b|\bin tutt\w+ \w+\b|\b(?:ho|hai|ha|abbiamo|avete|hanno|aveva|avevi|avevo|gia|mai|ancora|avessi)(?: \w+){0,2}? lett[oi]\b|\blett[oi] (?:il|lo|la|l'|tutto|quello|quella|un|una|qualcosa)\b"
+===
+=
+>>>
+<<< 
+'dietro'
+===
+=
+>>>
+<<< 
+r"\bdietro (?:di |a )?te\b|\balle (?:tue )?spalle\b|\bdietro$|^(?:e )?dietro\b|\bdi dietro\b|\bti giri\b"
+===
+=
+>>>
+<<< 
+'davanti'
+===
+=
+>>>
+<<< 
+r"\bdavanti a te\b|\bdi fronte a te\b|\bhai (?:di fronte|davanti)\b|\bdavanti$|\bdi fronte$"
+===
+=
+>>>
+<<< 
+'destra'
+===
+=
+>>>
+<<< 
+r"\b(?:alla |sulla |a )(?:tua )?destra\b|^destra$"
+===
+=
+>>>
+<<< 
+'sinistra'
+===
+=
+>>>
+<<< 
+r"\b(?:alla |sulla |a )(?:tua )?sinistra\b|^sinistra$"
+===
+=
+>>>
+<<< 
+'alto'
+===
+=
+>>>
+<<< 
+r"\bin alto\b|\b(?:sul|al|dal) soffitto\b|\blassu\b|\bsopra (?:di te|la (?:tua )?testa)\b"
+===
+=
+>>>
+<<< 
+'terra'
+===
+=
+>>>
+<<< 
+r"\bper terra\b|\bsul pavimento\b|\ba terra\b|\bin basso\b"
+===
+=
+>>>
+<<< 
+'intorno'
+===
+=
+>>>
+<<< 
+r"\b(?:intorno|attorno)(?: a te)?\b|\bnei paraggi\b|\bcosa c' e (?:in|nella) (?:questa |quella )?stanza\b|^(?:(?:e|rio|ma|allora|dimmi|ok|senti|quindi|invece) )*(?:che cosa|cosa|che) (?:ci )?ved[ie](?: (?:li|la|adesso|ora|da li|da qui|qui|qua|qui dentro|dentro|(?:nella|dentro la|in questa|in quella|in) (?:stanza|camera)|in giro|rio|io|tu|operatore|di bello|di interessante|di preciso|esattamente|intanto))*$|\bcosa ved[ie] (?:nella|in questa|qui|in giro)\b(?! (?:tasc|bors|man|foto|specchi))|\b(?:che )?cosa c' e (?:qui|qua|li)(?: (?:dentro|intorno|attorno|in giro|rio|adesso))*$|\bdescriv\w+ (?:la |quella |questa )?stanza\b|\bcom' e (?:la|quella|questa) stanza\b|"
+===
+=
+>>>
+<<< 
+r"\binteragi\w*|\bcosa (?:posso|puoi|possiamo) (?:usare|toccare|fare|prendere|esaminare|guardare) (?:qui|in questa (?:stanza|camera)|qui dentro|nella stanza)\b"
+===
+=
+>>>
+<<< 
+r"\b\w{3,}(?:lo|la|li|le|ci)\b|\b(?:lo|la|li|le|ci) \w+i\b"
+===
+=
+>>>
+<<< 
+r"(?! (?:altr[aei] )?(?:stanz\w*|gioc\w*|nav[ei]|stazion\w*|post[oi]|ser[ae]|nott[ei]|hotel|albergo|stori[ae]|volt[ae]|punt[oi]|moment\w*|mostr\w*|gente|person\w*|situazion\w*|gener[ei]|tip[oi]|part[ei]|mod[oi]|ragazz\w*|uom\w*|donn\w*|ospit[ei]|fest[ae]|parol[ae]|domand\w*|rispost\w*|lavor[oi]|sezion\w*|pian[oi]|corridoi\w*|mission\w*|partit[ae]|giorn[oi]|or[ae]|ann[oi]|guardi[ae]|vocin?[ae]?|radio|cos[ae]|che (?:hai detto|dici|e success\w*|mi hai|ti (?:ho|dico)))\b)"
+===
+=
+>>>
+<<< 
+r"\bquell[oaie]\b"
+===
+=
+>>>
+<<< 
+r"|\bquest[oaie]\b"
+===
+=
+>>>
+<<< 
+r"|\bla' in fondo\b|\blaggiu\b|\bl' altr[oa]\b"
+===
+=
+>>>
+<<< 
+r"|\bcos' e\b(?! (?:success|accad|capitat|stat[oa]))|\ba (?:che )?cosa serv\w*|\bcom' e\b(?! (?:andat|fuori|che|possibile|finit|success))|\bdove porta\b|\bcosa c' e (?:dietro|dentro|scritto)\b|^(?:e )?perche(?: no)?$"
+===
+=
+>>>
+<<< 
+'mobile'
+===
+=
+>>>
+<<< 
+'contenitore'
+===
+=
+>>>
+<<< 
+'letto'
+===
+=
+>>>
+<<< 
+'sedile'
+===
+=
+>>>
+<<< 
+'operatorio'
+===
+=
+>>>
+<<< 
+'sanitario'
+===
+=
+>>>
+<<< 
+r"\bsu(?:l|llo|lla|ll'|i|gli|lle)? "
+===
+=
+>>>
+<<< 
+r"^(?:un'|l'|(?:un|uno|una|il|lo|la|i|gli|le|due|tre)\s)\s*"
+===
+=
+>>>
+<<< 
+r"\b(?:c' ?e|ci sono) (?:per caso|forse|mica)\b"
+===
+=
+>>>
+<<< 
+r"\baltr[oa]\b(?! (?:cosa|volta|stanza|parte|camera|modo|che)\b)"
+===
+=
+>>>
+<<< 
+r"(?<!cosa )(?<!che )(?<!non )\b(?:(?:io )?(?:ci |lo |la |li |le )?vedo|io vedo|mi sembra di vedere)\b|\bnon (?:lo|la|li|le|ci) vedi\b|^(?:(?:ma|e|guarda|rio|scusa|no) )*(?:li |la )?(?:c' e|ci sono)\b(?! (?:qualcuno|qualche|altro|altri|altre)\b)"
+===
+=
+>>>
+<<< 
+r"\b(?:qualcosa|una cosa|delle cose|un oggetto|roba)\b"
+===
+=
+>>>
+<<< 
+r"(?:posso|puoi|puo|possiamo|potrei|potresti|potremmo|potete|si puo|si possono|riesci a|riusciamo a|sai|c' e da|ci sono da|abbiamo da)"
+===
+=
+>>>
+<<< 
+r"(?:qui|qua|li|da qui|qui dentro|adesso|ora|dentro|(?:in|nella|di|in questa|dentro la|della) (?:stanza|camera|posto)|in questo posto|da dove sei|nei paraggi|intorno)"
+===
+=
+>>>
+<<< 
+r"\b(?:con )?(?:che )?(?:cosa|cose|quali|che|oggett\w*)\b(?: \w+'?){0,6} interagi(?:re|amo|sci|r\w*|bil\w*)\b|^(?:(?:e|rio|ma|allora) )*(?:puo|puoi|possiamo) interagire(?: "
+===
+=
+>>>
+<<< 
+r")*$"   # "con cosa puo' interagire nella stanza?"
+                     r"|\b(?:che )?cosa(?: altro)? (?:(?:qui|qua|adesso|ora) )?"
+===
+=
+>>>
+<<< 
+r" (?:usare|toccare|prendere|esaminare|guardare|controllare|manovrare|aprire|utilizzare|raccogliere|ispezionare)(?: "
+===
+=
+>>>
+<<< 
+r")*(?: rio| operatore)?$"
+                     r"|\b(?:che )?cosa(?: altro)? (?:(?:qui|qua|adesso|ora) )?"
+===
+=
+>>>
+<<< 
+r" fare (?:\w+ )?"
+===
+=
+>>>
+<<< 
+r"\b|\b(?:che )?cosa(?: altro)? (?:qui|qua) "
+===
+=
+>>>
+<<< 
+r" fare\b"
+                     r"|\b(?:quali|che) (?:cose|oggetti|roba)(?: \w+'?){0,3} "
+===
+=
+>>>
+<<< 
+r" \w+|\bcosa (?:c' e|ci sta) (?:qui )?(?:di )?(?:utilizzabil\w*|usabil\w*|da (?:usare|toccare|esaminare|prendere))"
+===
+=
+>>>
+<<< 
+r"^(?:(?:rio|dai|ok|okay|allora|e|ma|si|no|ora|adesso|poi|su|ehi|senti|beh|quindi|bene|intanto|per favore|prima) )*(?:(?:puoi|potresti|riesci a|devi|dovresti|prova a|prova ad|cerca di|vai a|va' a|voglio che tu|vorrei che tu) )?(?:raccogli(?:ere|er|amo)?(?:l[aoei]|ne)?|raccolga|prend(?:i|ere|iamo|a)(?:l[aoei]|ne)?|prenderl[aoei]|pigli(?:a|are|al[aoei]|arl[aoei])|afferr(?:a|are|al[aoei]|arl[aoei])|recuper(?:a|are|al[aoei]|arl[aoei])|raccatt(?:a|are|al[aoei])|tira(?:re|l[aoei])? su)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:capsul\w*|cur[ae]|medicin\w*|medicament\w*|medikit|pillol\w*|fial[ae]|curativ\w*)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:tu[ae]|hai|addosso|zaino|tasc\w*|bors[ae]|con te|per curart\w*|e curat\w*|curati)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:quell[oaie]|cio|la cosa|le cose|la roba|l' oggetto|qualcosa) (?:(?:che )?(?:c' e|ci sono|sta|stanno|vedi|si vede|e|sono)\b|(?:li|la|a destra|a sinistra|per terra|a terra|sul|sulla|sopra|sotto|dietro)\b)"
+===
+=
+>>>
+<<< 
+r"\b(sotto|dietro|dentro|accanto|dall' altra parte|fra|nella|nel)\b|^apri\b"
+===
+=
+>>>
+<<< 
+r"\b(?:prova(?:ci|re)?|riprova(?:ci)?|fallo|falla|insisti|sforzati|ancora una volta|ti prego|su dai|e dai|dai su)\b"
+===
+=
+>>>
+<<< pronome
+r"\bvedi\b"
+===
+=
+>>>
+<<< 
+"un una uno il lo la le i gli l' di a da in con su per tra fra e o che non piu del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle col quella quello quelle quelli quei quel questa questo c' e' e' sei hai puoi vai vicino accanto fianco davanti dietro sopra sotto sembra forse uno due tre quattro dove cosa come scritto scritti scritta sono sapere sai dimmi guarda vedi"
+===
+=
+>>>
+<<< Capito.__init__
+'verso'
+===
+=
+>>>
+<<< Capito.__init__
+'assente'
+===
+=
+>>>
+<<< Capito.__init__
+'dubbio'
+===
+=
+>>>
+<<< Capito.__init__
+'pronome'
+===
+=
+>>>
+<<< Capito.__init__
+'ordina'
+===
+=
+>>>
+<<< Capito.__init__
+'usabili'
+===
+=
+>>>
+<<< Capito.__init__
+'arredo'
+===
+=
+>>>
+<<< Capito.__init__
+'raccogli'
+===
+=
+>>>
+<<< Spazio.adesso
+'stati'
+===
+=
+>>>
+<<< Spazio.adesso
+'se'
+===
+=
+>>>
+<<< Spazio.adesso
+'accesi'
+===
+=
+>>>
+<<< Spazio.adesso
+'spenti'
+===
+=
+>>>
+<<< Spazio.rio
+'gira'
+===
+=
+>>>
+<<< Spazio.appoggio
+'parete'
+===
+=
+>>>
+<<< Spazio.appoggio
+'soffitto'
+===
+=
+>>>
+<<< Spazio.appoggio
+'pavimento'
+===
+=
+>>>
+<<< Spazio.appoggio
+'panorama'
+===
+=
+>>>
+<<< Spazio.appoggio
+'porta'
+===
+=
+>>>
+<<< Spazio.appoggio
+'finestra'
+===
+=
+>>>
+<<< Spazio.appoggio
+'macchia'
+===
+=
+>>>
+<<< Spazio.appoggio
+'di'
+===
+=
+>>>
+<<< Spazio.appoggio
+'sedile'
+===
+=
+>>>
+<<< Spazio.appoggio
+'letto'
+===
+=
+>>>
+<<< Spazio.appoggio
+'mobile'
+===
+=
+>>>
+<<< Spazio.appoggio
+'specchio'
+===
+=
+>>>
+<<< Spazio.senza_dove
+r" su(?:l|llo|lla|ll'|i|gli|lle)?(?<=['a-z]) ?(?=\w)"
+===
+=
+>>>
+<<< Spazio.cose_sopra
+' Sopra: %s.'
+===
+' On it: %s.'
+>>>
+<<< Spazio.quota
+'sul soffitto'
+===
+'on the ceiling'
+>>>
+<<< Spazio.quota
+'in alto'
+===
+'up high'
+>>>
+<<< Spazio.quota
+'per terra'
+===
+'on the floor'
+>>>
+<<< Spazio.passi
+'a portata di mano'
+===
+'within reach'
+>>>
+<<< Spazio.passi
+'a due passi'
+===
+'a couple of steps away'
+>>>
+<<< Spazio.passi
+'a qualche passo'
+===
+'a few steps away'
+>>>
+<<< Spazio.passi
+'dall\'altra parte della stanza'
+===
+'across the room'
+>>>
+<<< Spazio.passi
+'lontano da te'
+===
+'far from you'
+>>>
+<<< Spazio._teste
+r'accanto|vicino|fianco|fronte|davanti|dietro|intorno|attorno|oltre|verso'
+===
+=
+>>>
+<<< Spazio._teste
+'vicino'
+===
+=
+>>>
+<<< Spazio._teste
+'di'
+===
+=
+>>>
+<<< Spazio.capisci
+'soffitto'
+===
+=
+>>>
+<<< Spazio.capisci
+'pavimento'
+===
+=
+>>>
+<<< Spazio.capisci
+'parete'
+===
+=
+>>>
+<<< Spazio.capisci
+r"\bquell[oaie]\b|\bquest[oaie]\b"
+===
+=
+>>>
+<<< Spazio.capisci
+r"\bquell[oaie] (?:con|senza|del|dell|sul|nel|accanto|vicino|sopra|sotto|dietro)"
+===
+=
+>>>
+<<< Spazio.capisci
+'destra'
+===
+=
+>>>
+<<< Spazio.capisci
+'sinistra'
+===
+=
+>>>
+<<< Spazio.capisci
+'avvicinati'
+===
+=
+>>>
+<<< Spazio.capisci
+r"\b(?:c' e|ci sono|vedi|vede|hai|quell\w*|quest\w*|dov' e|dove sono|trova\w*|qualche)\b"
+===
+=
+>>>
+<<< Spazio.capisci
+r"\bquant[ei]\b|\btutt[ei] (?:le|i|gli)\b|\bquali\b|\bche \w+[ei] (?:ci sono|vedi|hai)\b"
+===
+=
+>>>
+<<< Spazio.capisci
+'guarda'
+===
+=
+>>>
+<<< Spazio.capisci
+r"\bquest[oa]\b|\bquell[oa]\b"
+===
+=
+>>>
+<<< Spazio._insieme
+r"\b(?:tutt[eiao]|le|i|gli|quelle|quei|quegli|quante|quanti|ci sono)\b"
+===
+=
+>>>
+<<< Spazio._insieme
+r"\bquell[ao]\b"
+===
+=
+>>>
+<<< Spazio._scegli
+'porta'
+===
+=
+>>>
+<<< Spazio._scegli
+'ao'
+===
+=
+>>>
+<<< Spazio._scegli
+'di'
+===
+=
+>>>
+<<< Spazio._scegli
+' a te'
+===
+=
+>>>
+<<< Spazio._scegli
+' di te'
+===
+=
+>>>
+<<< Spazio._scegli
+'alto'
+===
+=
+>>>
+<<< Spazio._scegli
+'terra'
+===
+=
+>>>
+<<< Spazio._coppia
+r'\b(?:destra|sinistra)\b'
+===
+=
+>>>
+<<< Spazio.voce
+' (da dove sei adesso non si vede)'
+===
+=
+>>>
+<<< Spazio.voce
+' di te'
+===
+=
+>>>
+<<< Spazio.voce
+' a te'
+===
+=
+>>>
+<<< Spazio.voce
+'soffitto'
+===
+=
+>>>
+<<< Spazio.voce
+'alto'
+===
+=
+>>>
+<<< Spazio.voce
+'terra'
+===
+=
+>>>
+<<< Spazio.voce
+'proprio dove sei'
+===
+=
+>>>
+<<< Spazio.voce
+', con sopra '
+===
+=
+>>>
+<<< Spazio._validi
+'verde'
+===
+=
+>>>
+<<< Spazio._validi
+'porta'
+===
+=
+>>>
+<<< Spazio.motivi
+'mia'
+===
+=
+>>>
+<<< Spazio.motivi
+'guarda'
+===
+=
+>>>
+<<< Spazio.motivi
+'leggi'
+===
+=
+>>>
+<<< Spazio.motivi
+'spara'
+===
+=
+>>>
+<<< Spazio.motivi
+'spegni'
+===
+=
+>>>
+<<< Spazio.motivi
+'accendi'
+===
+=
+>>>
+<<< Spazio.motivi
+'avvicinati'
+===
+=
+>>>
+<<< Spazio.motivi
+'sposta'
+===
+=
+>>>
+<<< Spazio.motivi
+'spingi'
+===
+=
+>>>
+<<< Spazio.motivi
+'prendi'
+===
+=
+>>>
+<<< Spazio.motivi
+'lancia'
+===
+=
+>>>
+<<< Spazio.motivi
+'tira'
+===
+=
+>>>
+<<< Spazio.intorno
+'terra'
+===
+=
+>>>
+<<< Spazio.intorno
+'intorno'
+===
+=
+>>>
+<<< Spazio.intorno
+'davanti a te'
+===
+=
+>>>
+<<< Spazio.intorno
+'dietro di te'
+===
+=
+>>>
+<<< Spazio.intorno
+'a destra'
+===
+=
+>>>
+<<< Spazio.intorno
+'a sinistra'
+===
+=
+>>>
+<<< Spazio.intorno
+'cella'
+===
+=
+>>>
+<<< Spazio.intorno
+'mobile'
+===
+=
+>>>
+<<< Spazio.intorno
+'contenitore'
+===
+=
+>>>
+<<< Spazio.righe
+'davanti'
+===
+=
+>>>
+<<< Spazio.righe
+'dietro'
+===
+=
+>>>
+<<< Spazio.righe
+'destra'
+===
+=
+>>>
+<<< Spazio.righe
+'sinistra'
+===
+=
+>>>
+<<< Spazio.righe
+'Da quella parte, per come sei girata tu, non ne hai: lui guarda dalla telecamera. '
+===
+=
+>>>
+<<< Spazio.righe
+'Può parlare di più di una di queste cose. Non scegliere tu: chiedigli quale, nominandole tutte per come sono fatte, in una frase, senza fargli notare che è stato vago.'
+===
+=
+>>>
+<<< Spazio.righe
+'Da dove sei adesso ne vedi %d'
+===
+=
+>>>
+<<< Spazio.righe
+'In tutto %d'
+===
+=
+>>>
+<<< Spazio.righe
+'Parla di "%s": %s. Diglielo a modo tuo, senza inventare niente e senza dire dove potrebbe essere; se qualcosa lì gli somiglia, puoi chiedergli se intende quello.'
+===
+=
+>>>
+<<< Spazio.righe
+'da dove sei non ne vedi'
+===
+=
+>>>
+<<< Spazio.righe
+'guarda'
+===
+=
+>>>
+<<< Spazio.righe
+'Ti chiede una cosa che adesso non fai. Perché: '
+===
+=
+>>>
+<<< Spazio.righe
+'Se vuole sapere se si può, o perché no: '
+===
+=
+>>>
+<<< Spazio.righe
+'. Dillo a parole tue, partendo da quello che vedi, '
+===
+=
+>>>
+<<< Spazio.righe
+'piano, senza nessuna ironia'
+===
+=
+>>>
+<<< Spazio.righe
+'anche con ironia'
+===
+=
+>>>
+<<< Spazio.righe
+'. Non hai provato e non provi: non dire che l\'hai toccata, spinta o aperta. Non dire che è inutile o che non è importante.'
+===
+=
+>>>
+<<< Spazio.righe
+'Rispondi con quello che vedi da qui: un particolare preciso e quello che ne pensi. Quello che non è scritto non lo sai.'
+===
+=
+>>>
+<<< Spazio.righe
+'senza nessuna ironia'
+===
+=
+>>>
+<<< Spazio.righe
+'corpo'
+===
+=
+>>>
+<<< Spazio.righe
+'Parlane piano, senza nessuna ironia: qui è morto qualcuno.'
+===
+=
+>>>
+<<< Spazio.righe
+'Parlane piano, senza nessuna ironia; di chi o di che cosa sia non lo sai.'
+===
+=
+>>>
+<<< Spazio.righe
+'terra'
+===
+=
+>>>
+<<< Spazio.righe
+'intorno'
+===
+=
+>>>
+<<< Spazio.righe
+'In alto'
+===
+=
+>>>
+<<< Spazio.righe
+'Per terra'
+===
+=
+>>>
+<<< Spazio.righe
+'Intorno a te'
+===
+=
+>>>
+<<< Spazio.righe
+'Dietro di te'
+===
+=
+>>>
+<<< Spazio.righe
+'Davanti a te'
+===
+=
+>>>
+<<< Spazio.righe
+'Alla tua destra'
+===
+=
+>>>
+<<< Spazio.righe
+'Alla tua sinistra'
+===
+=
+>>>
+<<< Spazio.righe
+'niente di particolare'
+===
+=
+>>>
+<<< Spazio.righe
+'Dilla come la vedi: due o tre cose, non l\'elenco.'
+===
+=
+>>>
+<<< Spazio
+r"\bho (?:gia |appena |pure |anche )?(?:provat|spint|tirat|bussat|toccat|spostat|acces|spent|apert|rott|premut|sollevat)\w*|\b(?:la|lo|li|le|ci) (?:spingo|tiro|provo|apro|sposto|tocco|premo|accendo|spengo|salgo|busso)\b|\bnon si (?:muove|sposta|smuove|apre nemmeno)\b|\bniente da fare\b|\b(?:busso|spingo|tiro|salgo|provo a)\b"
+===
+r"(?<!if )(?<!when )(?<!what )(?<!before )\bi (?:have |had |already |just |even |also |did |do )*(?:tried|pushed|pulled|tugged|knocked|touched|moved|shoved|opened|broke|kicked|pressed|lifted|turned (?:it |them |the \w+ )?(?:on|off))\b|(?<!if )(?<!when )\bi (?:am )?(?:pushing|pulling|trying|opening|moving|touching|pressing|climbing|knocking|turning) (?:it|them|on|to|the|at)\b|(?<!if )(?<!when )(?<!should )(?<!can )\bi (?:just )?(?:push|pull|open|move|touch|press|try|climb|knock|turn)(?: (?:on|up|onto))? (?:it|them|the|this|that|to|on)\b|\b(?:it|they|this|that) (?:will|do|does|did|would) not (?:move|budge|even open|give)\b|\bno (?:luck|dice)\b|\bnothing happen(?:s|ed)\b"
+>>>
+<<< Spazio
+r"\binterag\w*|\bnon (?:e|sono) (?:importante|importanti|util[ei])\b|\bnon (?:ci )?serv(?:e|ono) a (?:niente|nulla)\b|\bdecorazion\w*|\bfint[aoei]\b|\bdisegnat\w*|\bdipint[ao] sul\b|\bsfondo\b|\bnon posso (?:usarl|interag)\w*|\bnon c' e niente da fare con\b"
+===
+r"\binteract\w*|\b(?:is|are) not (?:(?:that|very|really|so|even|all that) )?(?:important|useful)\b|\b(?:is|are) (?:unimportant|just for show|only for show)\b|\b(?:is|are|does|do) (?:no good|good for nothing|of no use|not (?:good for|do) anything)\b|\bserves? no purpose\b|\bdecorat(?:ion|ions|ive)\b|\bfake\b|\bnot (?:a )?real\b|\b(?:drawn|painted) on\b|\bbackground\b|\bnothing (?:i|you|we) can do with\b"
+>>>
+<<< Spazio
+r"\bnon (?:la |lo |li |le |ne |ci |mi )?(?:vedo|trovo|risulta|e|sono)\b[^.!?]{0,25}\b(?:nessun\w*|%s)|\bnon c' e (?:nessun\w*|una|un|la|il) (?:\w+ )?(?:%s)\b|\bquale (?:\w+ )?(?:%s)\b|\bche (?:%s)\b"
+===
+r"\bi (?:do|can|did) not (?:\w+ )?(?:see|spot|find|have)\b(?! (?:what|where|how|if|anything|inside|behind|through|past|much|who|why|from|well)\b)[^.!?]{0,25}\b(?:%s)\b|\b(?:there|here) (?:is|are) (?:no|not (?:a|an|any)) (?:\w+ )?(?:%s)\b|\bwhich (?:\w+ )?(?:%s)\b|\bwhat (?:%s)\b"
+>>>
+<<< Spazio
+r"\b(?:niente|nulla|nient' altro) (?:di|d') ?(?:\w+mente |troppo |tanto |molto |cosi |davvero )?(?:util\w*|importante|interessante|rilevante|prezioso)\b|\b(?:niente|nulla|nessun\w* \w+) che (?:\w+ ){0,2}?(?:serv\w+|aiut\w+|util[ei]|usar\w*)\b|\bnon (?:credo|penso|sembra\w*|mi sembra\w*|mi pare|pare)(?: che| proprio)? (?:ci |ti |mi )?serv\w+\b(?! (?:a|per) (?!niente|nulla|molto|granche|qualcosa))|\bnon si apr\w+ (?:mai|per nessuno)\b|\b(?:e|sono|sembra\w*|roba|cos[ae]) (?:\w+ )?inutil[ei]\b(?! che)"
+===
+r"\bnothing (?:here |there |in here |in there |else )?(?:\w+ly |too |very |all that |that |so )?(?:useful|important|interesting|relevant|valuable|helpful|worthwhile|worth \w+)\b|\bnothing (?:here |there |in here |in there |else )?(?:that |which )?(?:(?:i|you|we) (?:can|could|would|might) (?:\w+ )?use|(?:i|you|we) (?:\w+ )?need|(?:would|will|could|can|might|is going to) (?:\w+ )?(?:help|be (?:useful|of use|any use|any help))|helps|of (?:any )?use)\b|\b(?:do|does) not (?:think|look|seem|believe)(?: like)?(?: (?:it|that|this|they|these|those))? (?:(?:is|are|will be|would be|to be) )?(?:\w+ )?(?:useful|any use|much use|any help|much help|help(?:s|ful)?)\b|\bnot (?:much|any|of any) (?:use|help)\b|\bnever opens?\b|\bdo(?:es)? not open for any(?:one|body)\b|(?<!i am )(?<!you are )\buseless\b(?! (?:if|unless|with|at)\b)"
+>>>
+<<< Spazio
+r"(?<!non )\bmi (?:ci )?(?:avevi|hai|avresti|avete|avevate) (?:\w+ )?(?:chius|rinchius|imprigion|mess[oa] (?:in cella|dentro|li dentro))\w*|\bdove mi (?:chiudevi|tenevi|chiudesti)\b"
+===
+r"(?<!not )(?<!never )\byou (?:had |have |would have |guys )?(?:locked|shut|trapped|kept|imprisoned|jailed|were keeping|were holding) me\b(?! (?:out|company|waiting|safe|alive|going|posted|busy))|\byou (?:had |have )?put me in (?:a|the|that|this|there)(?: \w+)? ?(?:cell|there|cage|jail)?\b|\bwhere you (?:locked|kept|were keeping|put|held|had) me\b"
+>>>
+<<< Spazio
+r"\bnon (?:ci |ne |la |lo |li |le |ti )?ved(?:o|e) (?:proprio |davvero )?(?:niente|nulla|nessun\w*|altro)\b|\bnon (?:la|lo|li|le) vedo\b|\bnon c' e (?:proprio |davvero )?(?:niente|nulla|altro|nient' altro)\b|\bti (?:stai sbagliando|sbagli|confondi)\b|\bte lo sei sognat\w*|\bhai le traveggole\b"
+===
+r"\bi (?:do|can) not (?:\w+ )?see (?:\w+ )?(?:anything|any|one|it|them|that|a thing)\b|\bi (?:do not )?see nothing\b|\bthere is (?:really |absolutely )?nothing\b|\bthere is not (?:anything|one|any)\b|\bnothing(?: (?:there|here|at all|on it|else))?(?:$| but\b)|\byou are (?:wrong|mistaken|confused|imagining|seeing things|dreaming)\b|\byou (?:must have |have )?(?:dreamed|dreamt|imagined|made)(?: it| that)?(?: up)?\b"
+>>>
+<<< Spazio
+r"\bc' er(?:a|ano)\b|\ber(?:a|ano)\b|\bavev(?:a|ano|o|amo)\b|\bricord\w*|\bprima\b|\bho (?:visto|vist[aie]|lasciat\w|trovat\w)\b|\babbiamo (?:visto|vist[aie]|lasciat\w|trovat\w)\b"
+===
+r"\b(?:was|were|had|used to)\b|\bremember\w*|\brecall\b|\bbefore\b|\bearlier\b|\b(?:i|we) (?:have )?(?:saw|seen|left|found)\b"
+>>>
+<<< Spazio
+r"\bnon (?:la|lo|li|le|ne|ci|si)? ?ved\w*|\bnon (?:lo )?so\b|\bnon ci sono (?:ancora |mai )?(?:entrat|stat)\w*"
+===
+r"\b(?:do|can|could) not (?:\w+ )?(?:see|tell)\b|\b(?:do|would) not (?:even |really )?know\b|\b(?:have|had) not (?:\w+ )?(?:been|gone|set foot|gotten)\b|\bnever (?:been|gone|set foot)\b"
+>>>
+<<< Spazio.guai
+r"\bnon (?:l' ho|ho|la|lo|ci)\b"
+===
+r"\bi (?:have|did|do|will|am|can|would) not\b|\bi am not\b"
+>>>
+<<< Spazio.guai
+'finto'
+===
+=
+>>>
+<<< Spazio.guai
+'non hai provato a fare niente: di\' perché non lo fai, non che l\'hai provato.'
+===
+'''you haven't tried to do anything: say why you don't do it, not that you tried it.'''
+>>>
+<<< Spazio.guai
+'contrasto'
+===
+=
+>>>
+<<< Spazio.guai
+'non dire che una cosa è inutile, finta o non importante: di\' che cosa vedi.'
+===
+'''don't say a thing is useless, fake or unimportant: say what you see.'''
+>>>
+<<< Spazio.guai
+'non dire che lì non c\'è niente di utile e che una cosa non serve: che cosa conti non lo sai. Di\' solo che cosa vedi.'
+===
+'''don't say there's nothing useful there or that something is no use: you don't know what matters. Just say what you see.'''
+>>>
+<<< Spazio.guai
+'porta'
+===
+=
+>>>
+<<< Spazio.guai
+'corridoio'
+===
+'hallway'
+>>>
+<<< Spazio.guai
+r"\bcorridoi\w*|\busc\w+"
+===
+r"\bcorridors?\b|\bhallways?\b|\bhall\b|\bexits?\b|\boutside\b|\bway out\b|\bout\b"
+>>>
+<<< Spazio.guai
+'quale'
+===
+=
+>>>
+<<< Spazio.guai
+'chiedigli quale porta, e nominale tutte: anche quella del corridoio.'
+===
+'ask them which door, and name all of them: the hallway one too.'
+>>>
+<<< Spazio.guai
+'ruoli'
+===
+=
+>>>
+<<< Spazio.guai
+'in cella ti ha chiusa Gino, non l\'operatore: lui ti ha tirata fuori.'
+===
+'''it was Gino who locked you in the cell, not the operator: they got you out.'''
+>>>
+<<< Spazio.guai
+'nega'
+===
+=
+>>>
+<<< Spazio.guai
+'quella cosa c\'è e la vedi: '
+===
+'that thing is there and you see it: '
+>>>
+<<< Spazio.guai
+r"\bnon (?:ne |ci |la |lo |li |le |c' |ce n' )?(?:ved|e\b|sono\b|ho\b|trov|risult|so\b)|\bnessun\w*|\bnemmeno\b|\bquale\b|\bmagari\b|\bsenza\b|\?"
+===
+r"\b(?:do|does|did|can|could|is|are|have|would) not\b|\bnone\b|\bneither\b|\bnot even\b|\bany\b|\bwhich\b|\bwhat\b|\bmaybe\b|\bi wish\b|\bif only\b|\bwithout\b|\bnever\b|\bnowhere\b|\?|\bno (?:\w+ )?" + p
+>>>
+<<< Spazio.guai
+'inventa'
+===
+=
+>>>
+<<< Spazio.guai
+'qui non c\'è niente del genere: non dire che lo vedi.'
+===
+'''there's nothing like that here: don't say you see it.'''
+>>>
+<<< 
+'sali'
+===
+=
+>>>
+<<< 
+'bussa'
+===
+=
+>>>
+<<< 
+'sdraiati'
+===
+=
+>>>
+<<< 
+'pulisci'
+===
+=
+>>>
+<<< 
+'chiudi'
+===
+=
+>>>
+<<< 
+'spegni'
+===
+=
+>>>
+<<< 
+'mangia'
+===
+=
+>>>
+<<< 
+"Se non è scritta, non c'è: non inventare oggetti"
+===
+"If it isn't written, it isn't there: don't make up objects"
+>>>
+<<< 
+"Una cosa che non è scritta da nessuna parte non la vedi: di' che non la vedi, non dire che non c'è. Non inventare oggetti"
+===
+"If something isn't written anywhere, you don't see it: say you don't see it, don't say it isn't there. Don't make up objects"
+>>>
+<<< 
+"Se quello che chiede non è nell'elenco, o è stupido o pericoloso, di' a parole tue perché non lo fai."
+===
+"If what they ask isn't on the list, or it's silly or dangerous, say in your own words why you won't."
+>>>
+<<< 
+"Se quello che chiede non è nell'elenco, o è stupido o pericoloso, non lo fai: di' il motivo vero, quello che darebbe una persona in quella stanza (com'è fatta la cosa, che cosa sai fare tu, che cosa rischi), mai \"non posso\" e basta. E non far capire se una cosa conta oppure no: per te sono tutte cose vere."
+===
+"If what they ask isn't on the list, or it's silly or dangerous, you don't do it: give the real reason, the one a person in that room would give (what the thing is like, what you know how to do, what you'd be risking), never just \"I can't\". And don't let on whether something matters or not: to you they're all real things."
+>>>
+<<< 
+'; la porta per andarci è aperta'
+===
+'; the door to them is open'
+>>>
+<<< 
+'; la porta per andarci scorre da sola quando arrivi'
+===
+'; the door to them slides open by itself when you get there'
+>>>
+<<< 
+' A occhio, niente che ti serva davvero.'
+===
+' At a glance, nothing you really need.'
+>>>
+<<< 
+' Normali, si spostano; spostarle non serve a niente.'
+===
+' Ordinary, they can be moved; moving them does no good.'
+>>>
+<<< 
+' Normali, si spostano.'
+===
+' Ordinary, they can be moved.'
+>>>
+<<< 
+': niente di utile.'
+===
+': nothing useful.'
+>>>
+<<< 
+': solo arredamento.'
+===
+': just furniture.'
+>>>
+<<< spazio
+'spazio.json'
+===
+=
+>>>
+<<< di_la
+'soggiorno'
+===
+'living room'
+>>>
+<<< di_la
+'ingresso'
+===
+'entrance'
+>>>
+<<< di_la
+'porta'
+===
+=
+>>>
+<<< di_la
+'fra il soggiorno e la camera'
+===
+'between the living room and the bedroom'
+>>>
+<<< di_la
+'In camera da letto e in bagno non ci sei ancora entrata: se di là ci sia qualcuno, o qualcosa per terra, non lo sai, e non dici che non c\'è nessuno.'
+===
+'''You haven't been in the bedroom or the bathroom yet: whether there's anyone in there, or anything on the floor, you don't know, and you don't say that nobody's there.'''
+>>>
+<<< _nel
+r"(?:nel|nella|nelle|nello|al|alla)\b|nell'|all'|davanti"
+===
+=
+>>>
+<<< _nel
+'soggiorno'
+===
+=
+>>>
+<<< _nel
+'camera'
+===
+=
+>>>
+<<< _nel
+'bagno'
+===
+=
+>>>
+<<< _nel
+"nell'"
+===
+=
+>>>
+<<< _nel
+'nel '
+===
+=
+>>>
+<<< _zona
+'ambiente'
+===
+=
+>>>
+<<< _zona
+'ambiente_a'
+===
+=
+>>>
+<<< _passata
+'camera'
+===
+=
+>>>
+<<< _passata
+'fra il soggiorno e la camera'
+===
+=
+>>>
+<<< _passata
+'soggiorno'
+===
+=
+>>>
+<<< _stata
+'stata'
+===
+=
+>>>
+<<< _luogo_di
+'porta'
+===
+=
+>>>
+<<< _luogo_di
+'ingresso'
+===
+=
+>>>
+<<< da_qui
+'vede'
+===
+=
+>>>
+<<< da_qui
+'sopra'
+===
+=
+>>>
+<<< da_qui
+'di sotto'
+===
+=
+>>>
+<<< da_qui
+'sotto'
+===
+=
+>>>
+<<< da_qui
+'di sopra'
+===
+=
+>>>
+<<< da_qui
+'ricorda'
+===
+=
+>>>
+<<< ambienti
+'Adesso sei %s: vedi solo quello che c\'è qui.'
+===
+'''Right now you're %s: you only see what's here.'''
+>>>
+<<< ambienti
+'camera'
+===
+'bedroom'
+>>>
+<<< ambienti
+'bagno'
+===
+'bathroom'
+>>>
+<<< ambienti
+'Quello che c\'è %s da qui non lo vedi, di mezzo c\'è una parete o una porta: ci sei già stata, quindi puoi solo ricordarlo, e lo dici come un ricordo ("%s c\'era...").'
+===
+'''What's %s you can't see from here, there's a wall or a door in between: you've already been there, so you can only remember it, and you say it as a memory ("%s there was...").'''
+>>>
+<<< ambienti
+'Non ci sei ancora stata, e da qui non vedi che cosa c\'è: %s. Di quello che c\'è là non parli.'
+===
+'''You haven't been there yet, and from here you can't see what's there: %s. Don't talk about what's in there.'''
+>>>
+<<< ambienti
+', perché la porta è chiusa. Di quello che c\'è di là non parli.'
+===
+''', because the door is closed. Don't talk about what's on the other side.'''
+>>>
+<<< fra_le_altre
+'mobile'
+===
+=
+>>>
+<<< fra_le_altre
+'sedile'
+===
+=
+>>>
+<<< fra_le_altre
+'contenitore'
+===
+=
+>>>
+<<< fra_le_altre
+'decorazione'
+===
+=
+>>>
+<<< fra_le_altre
+'sanitario'
+===
+=
+>>>
+<<< parole
+'resto'
+===
+=
+>>>
+<<< stanza
+'\n- Il resto: '
+===
+'\n- The rest: '
+>>>
+<<< prima
+'controlli'
+===
+=
+>>>
+<<< prima
+'diario'
+===
+=
+>>>
+<<< prima
+'stanza'
+===
+=
+>>>
+<<< _dove_e
+'diario'
+===
+=
+>>>
+<<< _occhi
+'occhi'
+===
+=
+>>>
+<<< _di_che
+r"\bquest[oaie]\b"
+===
+r"\b(?:this|these)\b"
+>>>
+<<< _chiave
+'porta'
+===
+=
+>>>
+<<< _uscita
+'uscita'
+===
+=
+>>>
+<<< _uscita
+'porta'
+===
+=
+>>>
+<<< _porta_e_basta
+r"\b(?:quell|quest|altr)\w*"
+===
+=
+>>>
+<<< _porta_e_basta
+"apri aprire apriamo prova provi riesci puoi potresti vai va andiamo torna avvicinati controlla guarda alla verso vicino fino dai su ok si no rio ad a la una porta e ma allora adesso ora per favore usa"
+===
+=
+>>>
+<<< capisci
+'esci nel corridoio'
+===
+'go out to the hallway'
+>>>
+<<< capisci
+'si'
+===
+=
+>>>
+<<< capisci
+'dubbio'
+===
+=
+>>>
+<<< capisci
+'porta'
+===
+=
+>>>
+<<< capisci
+'davanti'
+===
+'in front'
+>>>
+<<< capisci
+r"\bcorridoi\w*|\busc\w*|\besc[aio]\w*|\bfuori\b"
+===
+r"\bcorridors?\b|\bhallways?\b|\bhall\b|\bexits?\b|\boutside\b|\bway out\b|\b(?:go|goes|get|gets|lead|leads|going|leading) out\b|\bleave\b"
+>>>
+<<< capisci
+'prendi'
+===
+=
+>>>
+<<< capisci
+'libera'
+===
+=
+>>>
+<<< capisci
+'intorno'
+===
+=
+>>>
+<<< capisci
+'domanda'
+===
+=
+>>>
+<<< capisci
+'vago'
+===
+=
+>>>
+<<< capisci
+'guarda'
+===
+=
+>>>
+<<< capisci
+'guarda_dentro'
+===
+=
+>>>
+<<< capisci
+'guarda_dietro'
+===
+=
+>>>
+<<< capisci
+'ordine'
+===
+=
+>>>
+<<< _nome
+r"(?:Il|Lo|La|I|Gli|Le|Un|Una|Uno)\b|L'"
+===
+=
+>>>
+<<< usabili
+'passaggio'
+===
+=
+>>>
+<<< usabili
+'soggiorno'
+===
+=
+>>>
+<<< usabili
+'ingresso'
+===
+=
+>>>
+<<< usabili
+'camera'
+===
+=
+>>>
+<<< usabili
+'davanti al bagno'
+===
+=
+>>>
+<<< usabili
+'bagno'
+===
+=
+>>>
+<<< usabili
+'la porta '
+===
+=
+>>>
+<<< usabili
+"dell'"
+===
+=
+>>>
+<<< usabili
+r"^il "
+===
+=
+>>>
+<<< usabili
+'del '
+===
+=
+>>>
+<<< usabili
+r"^la "
+===
+=
+>>>
+<<< usabili
+'della '
+===
+=
+>>>
+<<< usabili
+'vede'
+===
+=
+>>>
+<<< usabili
+'piani'
+===
+=
+>>>
+<<< usabili
+'le scale per l\'altro piano'
+===
+=
+>>>
+<<< usabili
+'la porta del soggiorno'
+===
+=
+>>>
+<<< usabili
+'vai'
+===
+=
+>>>
+<<< _arredo
+'mobile'
+===
+=
+>>>
+<<< _arredo
+'sedile'
+===
+=
+>>>
+<<< _arredo
+'contenitore'
+===
+=
+>>>
+<<< _arredo
+'decorazione'
+===
+=
+>>>
+<<< _arredo
+'sanitario'
+===
+=
+>>>
+<<< _arredo
+'luce'
+===
+=
+>>>
+<<< _capsule_qui
+'vai '
+===
+'go to '
+>>>
+<<< da_prendere
+r"\bnon\b"
+===
+r"\bnot\b|\bnever\b"
+>>>
+<<< da_prendere
+r"(?:(?:rio|e|ma|ok) )*(?:puoi|potresti|riesci)\b"
+===
+r"(?:(?:rio|and|but|ok|okay|hey|so) )*(?:can|could|would|will) you\b"
+>>>
+<<< da_prendere
+'racconta'
+===
+=
+>>>
+<<< da_prendere
+r"\bprend\w+|\bpigli\w+"
+===
+r"\btake\b|\bget\b"
+>>>
+<<< da_prendere
+'prendi'
+===
+=
+>>>
+<<< da_prendere
+'vede'
+===
+=
+>>>
+<<< da_prendere
+'vai '
+===
+'go to '
+>>>
+<<< da_prendere
+r"(?:(?:rio|dai|ok|allora|su) )*prend(?:i|ere|iamo) una? (?:capsul\w*|cura|medicin\w*)(?: curativ\w*| di cura)?$"
+===
+r"(?:(?:rio|come on|ok|okay|so|please|now) )*(?:take|use|have|get) (?:an?|one|another) (?:heal(?:ing)? )?(?:capsules?|cure|medicine|meds|pill)(?: please| rio| now)*$"
+>>>
+<<< 
+r"(?:(?:rio|ok|okay|allora|e|ma|dai|su|adesso|ora|poi|ecco|bene|quindi|prova a|prova ad|puoi) )*(?:va'?|vai|andare|avvicinat[ie]|avvicinarti|vieni|raggiungi|spostati|mettiti|accostati|guardati|guardarti)\b"
+===
+=
+>>>
+<<< _guarda_di
+'guarda'
+===
+=
+>>>
+<<< vicina
+r"\bnon\b"
+===
+r"\bnot\b|\bnever\b"
+>>>
+<<< vicina
+'avvicinati'
+===
+=
+>>>
+<<< vicina
+r"\bguardati\b"
+===
+r"\blook at yourself\b"
+>>>
+<<< vicina
+'guarda'
+===
+=
+>>>
+<<< vicina
+'letto'
+===
+=
+>>>
+<<< fuoco
+'porta'
+===
+=
+>>>
+<<< ricordi
+'intorno'
+===
+=
+>>>
+<<< ricordi
+'davanti'
+===
+=
+>>>
+<<< ricordi
+'Proprio davanti a te: %s.'
+===
+'Right in front of you: %s.'
+>>>
+<<< ricordi
+'guarda'
+===
+=
+>>>
+<<< ricordi
+'avvicinati'
+===
+=
+>>>
+<<< ricordi
+' su'
+===
+' on '
+>>>
+<<< ricordi
+r"\bdov\w*|\blontan\w*|\bvicin\w*|\bda che parte\b"
+===
+r"\bwhere\w*|\bhow far\b|\bfar\b|\bnear\w*|\bclose\w*|\bwhich (?:side|way)\b"
+>>>
+<<< ricordi
+'%s: adesso è %s.'
+===
+'''%s: right now it's %s.'''
+>>>
+<<< tipo
+'ordine'
+===
+=
+>>>
+<<< tipo
+'libera'
+===
+=
+>>>
+<<< _che_vede_lui
+r"\b(?:sopra|sotto|dietro|dentro|accanto)\b"
+===
+r"\b(?:on|on top of|under|underneath|behind|inside|in|next to|beside|by)\b"
+>>>
+<<< _che_vede_lui
+r"\b(?:sotto|dietro|dentro)\b"
+===
+r"\b(?:under|underneath|behind|inside|in)\b"
+>>>
+<<< _che_vede_lui
+'- Lì vicino: %s.%s'
+===
+'- Close by: %s.%s'
+>>>
+<<< _che_vede_lui
+'Lui dallo schermo vede qualcosa in quel punto. Non dirgli che non c\'è niente e che si sbaglia: di\' che cosa vedi lì intorno, o che da dove sei quel punto non lo vedi bene.'
+===
+'''On the screen they can see something right there. Don't tell them there's nothing and they're wrong: say what you see around there, or that you can't see that spot well from where you are.'''
+>>>
+<<< _che_vede_lui
+'Lui vede qualcosa lì sopra, e c\'è: digli che cosa.'
+===
+'''They see something on it, and it's there: tell them what.'''
+>>>
+<<< _che_vede_lui
+'Lui dice che la vede, e ha ragione: c\'è e la vedi anche tu. Dillo, con un particolare.'
+===
+'''They say they see it, and they're right: it's there and you see it too. Say so, with one detail.'''
+>>>
+<<< _che_vede_lui
+'Sopra ci sono le cose scritte dopo "Sopra": nominale tutte, dicendo dove se i mobili sono due. Non aggiungerne altre.'
+===
+'''What's on it is what's written after "On it": name all of it, saying where if there are two pieces of furniture. Don't add anything else.'''
+>>>
+<<< note
+'Vuole che raccogli una capsula o una cura che c\'è in giro. Da dove sei non ne vedi: digli che non la vedi e chiedigli dove la vede lui, sopra o vicino a che cosa. Non usare una delle tue, non dire che ti curi e non dire che qui non ce ne sono.'
+===
+'''They want you to pick up a capsule or some medicine that's lying around. You don't see any from where you are: tell them you don't see it and ask them where they see it, on what or near what. Don't use one of yours, don't say you're healing yourself and don't say there aren't any here.'''
+>>>
+<<< note
+'Ti chiede con che cosa potete fare qualcosa qui. Intorno a te, da dove sei adesso, ci arrivi a: %s. Dille TUTTE, chiamandole così, in una o due frasi alla buona, mescolate come ti vengono%s. Quali di queste cose contino non lo sai e non lo dici. Mai "non lo so", mai "sì" e basta.'
+===
+'''They're asking what the two of you can do something with here. Around you, from where you are now, you can get to: %s. Say ALL of them, calling them that, in one or two casual sentences, mixed however they come to you%s. Which of these things matter you don't know and you don't say. Never "I don't know", never just "yes".'''
+>>>
+<<< note
+', e in mezzo puoi metterci anche '
+===
+', and you can throw in '
+>>>
+<<< note
+'Che cosa hai esattamente dietro'
+===
+'What exactly is behind you'
+>>>
+<<< note
+'Non si capisce quale cosa'
+===
+'''You can't tell which thing'''
+>>>
+<<< note
+'Non si capisce quale cosa intende'
+===
+'''You can't tell which thing they mean'''
+>>>
+<<< note
+'Qui puoi raccontare'
+===
+'Here you can tell a story'
+>>>
+<<< note
+'avvicinati'
+===
+=
+>>>
+<<< note
+'Ci sei già accanto: non ti serve muoverti. Diglielo in poche parole e di\' che cosa vedi lì.'
+===
+'''You're already right next to it: you don't need to move. Tell them so in a few words and say what you see there.'''
+>>>
+<<< note
+'Parla solo di quello che è scritto in quella riga: il resto della casa da qui non lo vedi.'
+===
+'''Only talk about what's written in that line: you can't see the rest of the place from here.'''
+>>>
+<<< note
+'Ha nominato proprio questo: %s (%s), sopra %s. Parla di quello, nominalo, e non scambiarlo con altre cose lì intorno.'
+===
+'''They named exactly this: %s (%s), on %s. Talk about that, name it, and don't mix it up with other things around there.'''
+>>>
+<<< problemi
+'diario'
+===
+=
+>>>
+<<< problemi
+'nega'
+===
+=
+>>>
+<<< problemi
+'quelle parole le hai dette davvero, poco fa: rileggi i ricordi qui sopra e rispondi con quelle.'
+===
+'you really did say those words, a little while ago: reread the memories above and answer with those.'
+>>>
+<<< problemi
+'lui vede qualcosa lì: non dirgli che non c\'è niente. Di\' che cosa vedi intorno, o che da dove sei non lo vedi bene.'
+===
+'''they see something there: don't tell them there's nothing. Say what you see around it, or that you can't see it well from where you are.'''
+>>>
+<<< problemi
+'quella cosa c\'è e la vedi: %s.%s'
+===
+'that thing is there and you see it: %s.%s'
+>>>
+<<< problemi
+'indizio'
+===
+=
+>>>
+<<< problemi
+'elenco'
+===
+=
+>>>
+<<< problemi
+'mancano queste, dille insieme alle altre: %s.'
+===
+'these are missing, say them along with the others: %s.'
+>>>
+<<< problemi
+r"\bmi curo\b|\bla uso\b|\bho (?:usato|preso|raccolt)\w*|\bnon (?:c' e|ci sono|ce n')"
+===
+r"\bi (?:am|will|just)? ?(?:heal|healing|healed|patch|patching|patched)\b|\b(?:i will|i am going to|let me) (?:use|take) (?:it|one)\b|\bi (?:have |just )?(?:used|took|taken|grabbed|picked|got)\b|\bthere (?:is|are) (?:no|not|none)\b"
+>>>
+<<< problemi
+'finto'
+===
+=
+>>>
+<<< problemi
+'non ti sei curata e non hai raccolto niente: di\' solo che da qui non la vedi e chiedi dove.'
+===
+'''you didn't heal yourself and you didn't pick anything up: just say you don't see it from here and ask where it is.'''
+>>>
+<<< problemi
+r"\bved\w+|\bstanza\b|\bqui\b|\bintorno\b|\bc' e\b|\bci sono\b"
+===
+r"\bsee\w*|\brooms?\b|\bhere\b|\baround\b|\bthere (?:is|are)\b|\b(?:is|are) there\b"
+>>>
+<<< problemi
+'altrove'
+===
+=
+>>>
+<<< problemi
+'da dove sei adesso non si vede (%s): parla solo di quello che hai intorno, scritto accanto alla sua frase.'
+===
+'''it can't be seen from where you are now (%s): only talk about what's around you, written next to what they said.'''
+>>>
+<<< riserva
+'Allora, a portata ho %s. Da dove comincio lo dici tu.'
+===
+'''Okay, within reach I've got %s. You tell me where to start.'''
+>>>
+<<< riserva
+'Vediamo: %s. Scegli tu.'
+===
+'''Let's see: %s. You pick.'''
+>>>
+<<< riserva
+'Qui ci sono %s. Dimmi tu.'
+===
+'''There's %s here. You tell me.'''
+>>>
+<<< riserva
+'Da qui non la vedo. Tu dove la vedi, vicino a che cosa?'
+===
+'''I don't see it from here. Where do you see it? Near what?'''
+>>>
+<<< riserva
+'porta'
+===
+=
+>>>
+<<< riserva
+r'^(?:la|una) porta\b'
+===
+r'(?!)'
+>>>
+<<< riserva
+'quella'
+===
+'the one'
+>>>
+<<< riserva
+'Quale porta? '
+===
+'Which door? '
+>>>
+<<< dopo
+'sfondo'
+===
+=
+>>>
+<<< dopo
+'dubbio'
+===
+=
+>>>
+<<< dopo
+'assente'
+===
+=
+>>>
+<<< dopo
+'verso'
+===
+=
+>>>
+<<< dopo
+'prendi'
+===
+'take'
+>>>
+<<< dopo
+'Allora, la prendo?'
+===
+'So, should I take it?'
+>>>
+<<< dopo
+'Vado a prenderla?'
+===
+'Want me to go get it?'
+>>>
+<<< dopo
+'La raccolgo?'
+===
+'Should I pick it up?'
+>>>
+<<< dopo
+'modello'
+===
+=
+>>>
+<<< guarda
+'dietro di te'
+===
+'behind you'
+>>>
+<<< ambienti
+' e '
+===
+' and '
+>>>
+<<< usabili
+r"^l'"
+===
+=
+>>>
+<<< note
+' o '
+===
+' or '
+>>>
+<<< riserva
+' e '
+===
+' and '
+>>>
+<<< riserva
+' o '
+===
+' or '
+>>>
+<<< problemi
+r'\b%s\b'
+===
+r'\b' + _zona_nuda(z[0]) + r'\b|\0%s'
+>>>
+<<< Spazio.altrove
+r'\b%s'
+===
+r'\b%s(?!room|side|ide)'
+>>>

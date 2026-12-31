@@ -1,0 +1,2322 @@
+# rio_gioco.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+r"^(?:(?:rio|ok|allora|dai|adesso|ora|poi|e|prova a|puoi) )*(?:gira(?! (?:la testa|tutto))|(?:tir|gir(?!a\b)|spost|sollev|alz|abbass|appoggi|sistem|raddrizz|strapp|ruot|bagn)(?:a|are|al[oaie]|arl[oaie])|(?:schiacci|pulisc|sping|prem|raccogl|batt|scuot)(?:i|ere|ire|il[oaie]|erl[oaie]|irl[oaie])|bussa|bussare)\b"
+===
+=
+>>>
+<<< 
+r"(?:(?:e|ma|rio|ok|allora|senti|scusa|ehi) )*(?:(?:di|a|con|da|per|in) )?(?:chi|cosa|che|dove|dov' e|quando|perche|come|quanto|quanta|quanti|quante|quale|quali|qual)\b(?! (?:non|ne|dici|dite|mai non|cosa (?:ne|dici))\b)"
+===
+=
+>>>
+<<< 
+r"\b(?:e |poi |, ?)*(?P<resto>(?:dimmi|descrivi(?:mi)?|raccontami|fammi sapere|spiegami)\b.{4,}|(?:che cosa|cosa|che) (?:vedi|ci vedi|c' e|trovi|ci trovi)\b.*)$"
+===
+=
+>>>
+<<< 
+r"^(?:(?:e |eh |ah |oh )?(?:c|s|si|ci|chi|se|sii|ssi|zi|shi|sci|sea|cy)(?: (?:e|si|c|vi|va|vai|esci|be|bbye|bai|i|ci|a|o)){0,3}|si[a-z]{1,4}|o ?(?:key|kei|kay|k|day|dei|chi|che)|oh? chei|okey|occhei|okei)$"
+===
+=
+>>>
+<<< 
+r"^(?:n|mo|nou|now|nno|non|nono|know|no esta|ne)$"
+===
+=
+>>>
+<<< 
+r"^(?:(?:e|ma|allora|beh|quindi|ok|e quindi) )*(?:che cosa|cosa|che|che cos'|cos') ?(?:dice|dicono|diceva|c'? ?e(?:ra)? scritto|hai letto|racconta|hanno scritto)(?: di (?:bello|interessante|utile))?$"
+===
+=
+>>>
+<<< 
+r"^(?:(?:eh|ma|ah|oh|ehi|rio|si|ok) )*no\b|\b(?:aspett\w*|ferma\w*|fermo|fermiamoci|stop|alt|frena|resta|restiamo|restare|rimani|rimaniamo|rimanere|torna|torniamo|tornare|ritorna|rientra|indietro|non (?:uscire|usciamo|andare|andar\w*|farlo|ancora|adesso|ora|voglio|devi)|lascia (?:stare|perdere)|ripensat\w*|cambiato idea|anzi|(?:un )?(?:attimo|momento|secondo|minuto)|piano|calma|vieni (?:qui|qua))\b"
+===
+=
+>>>
+<<< 
+r"\bnon (?:ti )?(?:ferma\w*|aspett\w*)|\b(?:vai pure|vai avanti|continua|prosegui|va bene esci|esci pure)\b"
+===
+=
+>>>
+<<< 
+'eh si'
+===
+=
+>>>
+<<< 
+'e si'
+===
+=
+>>>
+<<< 
+'esi'
+===
+=
+>>>
+<<< 
+'es'
+===
+=
+>>>
+<<< 
+'e sci'
+===
+=
+>>>
+<<< 
+'eh sci'
+===
+=
+>>>
+<<< 
+'ehi si'
+===
+=
+>>>
+<<< 
+'e je'
+===
+=
+>>>
+<<< 
+'e ci'
+===
+=
+>>>
+<<< 
+'ei si'
+===
+=
+>>>
+<<< 
+r"\b(?:mi fermo|sono ferma|(?:ri)?torno (?:indietro|dentro|qui|subito)|resto (?:qui|dentro|ferma)|rimango|non esco|aspetto)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:torna (?:indietro|qui|qua)|vieni via|allontanati|esci (?:di|da) (?:li|la))\b"
+===
+=
+>>>
+<<< 
+r"\balle (?:tue )?spalle\b|\bdietro (?:di|a) te\b|\b(?:alla|sulla) tua (?:destra|sinistra)\b|\b(?:hai|vedi|c' e|ci sono) (?:a|alla) (?:destra|sinistra)\b|\bdavanti a te\b|\bdi fronte a te\b"
+===
+=
+>>>
+<<< 
+r"(?:ri)?(?:legg|scopr|apr|prend|raccogl|prem|schiacc|compr|bev|spar|gir|accend|nascond|cur|us|entr|esc|usc|salv|guard|controll|esamin|ispezion|sbirci|sfogli|spost|sollev|prov|tent|stacc|port|infil|frug|cerc|tocc|avvicin)"
+          r"(?:o|i|a|ia|hi|ho|iamo|hiamo|are|ere|ire|er|ar|ir)(?:mi|ti|ci|vi|lo|la|li|le|ne|gli|cela|celo|tel[oaie]|tene)?|bere?|berl[oa]|dare un' occhiata|dia un' occhiata|do un' occhiata|dargli un' occhiata|darci un' occhiata|vedere (?:dentro|sotto|che|cosa|se)|metter(?:ci|e) (?:le mani|la mano)|facci[ao]|farlo|farl[ae]|facessi"
+===
+=
+>>>
+<<< 
+r"(?:\b(?:vuoi che|(?:ti )?serve che|preferisci che|hai voglia che|se (?:me lo|mi) (?:dici|chiedi)|se vuoi|se ti va|se me lo (?:dici|chiedi)|basta che|dimmi (?:tu )?(?:se|di)|che dici se|proviamo a|provo a|aspetto (?:solo )?che|mi (?:dici|chiedi) di|conviene|dovremmo|dobbiamo)|(?<!non )(?<!non lo )(?<!non la )(?<!non ci )(?<!non li )(?<!non le )(?<!ne )(?<!cose che )\b(?:posso|potrei|potremmo|possiamo|devo|dovrei))\b(?: \S+){0,4}? (?:"
+===
+=
+>>>
+<<< 
+r"\bse vuoi che\b.*\b(?:dimmelo|dillo|dimmi|chiedimelo|chiedilo|basta (?:dirlo|chiedere|che))\b|^(?:(?:allora|e|ma|quindi|beh) )*(?:lo|la|li|le|ci|ne) (?:leggo|apro|prendo|premo|accendo|entro|guardo|giro|controllo|vado)\b.* o (?:preferisci|vuoi|no|lascio|resto|sto|continuo)\b"
+===
+=
+>>>
+<<< 
+r"(?: (?:a|al|allo|alla|all'|ai|agli|alle|di|del|dello|della|dell'|dei|degli|delle|il|lo|la|l'|i|gli|le|un|una|quel|quello|quella))*$"
+===
+=
+>>>
+<<< 
+r"\b(?:(?:il|lo|la|l'|i|gli|le|un|uno|una|a|al|allo|alla|all'|ai|agli|alle|in|nel|nella|nell'|sul|sulla|del|della|quel|quella|questo|questa) (?!salto|giro|attimo|momento|po|passo|pass|occhiata|sguardo|destra|sinistra)\w{3,}(?: \w+){0,2}|quell[oaie]|qualcosa|cosa|cose|roba) (?:vicino|accanto|affianco|(?:di|a) fianco|di fronte|davanti|dietro|sopra|sotto|oltre|dopo|prima|a (?:destra|sinistra)|tra|fra)"
+===
+=
+>>>
+<<< 
+r"\b(?:allontan\w*|spost\w*|lev\w*|togli\w*|stacc\w*|alz\w*|vieni|via|esci|scendi|torna)(?: \w+)? (?:da|dal|dallo|dalla|dall'|dai|dagli|dalle)$"
+===
+=
+>>>
+<<< 
+r"\b(?:non(?: \w+){0,3}?|invece|anziche|piuttosto che|lascia (?:stare|perdere)|basta(?: con)?)"
+===
+=
+>>>
+<<< 
+'dai su rio ok okay allora adesso ora subito e poi forza senti per favore piacere pure po piu prova provi provaci cerca a ad di da fai il lo la i gli le l un uno una quel quello quella quei quelle questo questa al allo alla ai alle del dello della nel nella sul sulla con in'
+===
+=
+>>>
+<<< 
+r"(?:(?:dai|su|rio|ok|okay|allora|adesso|ora|e|poi|forza|senti) )*(?:(?:prova|provi|provaci|cerca) (?:a|ad|di) \w+r(?:e|l[oaie]|ci)\b|(?:"
+===
+=
+>>>
+<<< 
+r"|fai a pezzi|tira|dai (?:un|una))\b)"
+===
+=
+>>>
+<<< 
+r"(?:(?:dai|su|rio|ok|okay|allora|adesso|ora|e|poi|forza|senti) )*(?:\w{2,}(?:[aei]re|[aei]r(?:l[oaie]|ci|ti))|\w{2,}iamo(?:l[oaie]|ci)?)\b"
+===
+=
+>>>
+<<< 
+r"(?:(?:rio|ok|okay|senti|scusa|ascolta|allora|dai|e|per favore|per piacere) )*(?:potresti|puoi|riusciresti a|ti (?:dispiace|dispiacerebbe|andrebbe di|va di)|mi (?:fai|faresti) il (?:favore|piacere) di) (?!ved|sent|dir|parl|raccont|descri|spieg|capi|aiut|star|esser|aver|far)(?P<fa>\w+r(?:e|l[oaie]|ci|ti)\b.*)"
+===
+=
+>>>
+<<< 
+'andare'
+===
+=
+>>>
+<<< 
+'dare'
+===
+=
+>>>
+<<< 
+'fare'
+===
+=
+>>>
+<<< 
+'salire'
+===
+=
+>>>
+<<< 
+'uscire'
+===
+=
+>>>
+<<< 
+'tornare'
+===
+=
+>>>
+<<< 
+'vai'
+===
+=
+>>>
+<<< 
+'dai'
+===
+=
+>>>
+<<< 
+'fai'
+===
+=
+>>>
+<<< 
+'sali'
+===
+=
+>>>
+<<< 
+'esci'
+===
+=
+>>>
+<<< 
+'torna'
+===
+=
+>>>
+<<< 
+'walk'
+===
+=
+>>>
+<<< 
+'run'
+===
+=
+>>>
+<<< 
+'dash'
+===
+=
+>>>
+<<< 
+'go back'
+===
+=
+>>>
+<<< 
+"let's walk"
+===
+=
+>>>
+<<< 
+'advance'
+===
+=
+>>>
+<<< 
+'advance faster'
+===
+=
+>>>
+<<< 
+'go fast'
+===
+=
+>>>
+<<< 
+'fire at'
+===
+=
+>>>
+<<< 
+'smash'
+===
+=
+>>>
+<<< 
+'shut'
+===
+=
+>>>
+<<< 
+'search'
+===
+=
+>>>
+<<< 
+'look at'
+===
+=
+>>>
+<<< 
+'look in'
+===
+=
+>>>
+<<< 
+'move'
+===
+=
+>>>
+<<< 
+'shoot'
+===
+=
+>>>
+<<< 
+'break'
+===
+=
+>>>
+<<< 
+'close'
+===
+=
+>>>
+<<< 
+'take'
+===
+=
+>>>
+<<< 
+r" ?(?:(?:d'|di|del|dello|della|dell'|dei|degli|delle|a|al|allo|alla|all'|ai|agli|alle|in|nel|nella|nell'|su|sul|sulla|sull'|per|che|va|porta|vicino|accanto|davanti|di fronte|il|lo|la|l'|i|gli|le)(?: |$))+"
+===
+=
+>>>
+<<< 
+'salotto'
+===
+=
+>>>
+<<< 
+'soggiorno'
+===
+=
+>>>
+<<< 
+'letto'
+===
+=
+>>>
+<<< 
+'camera_da_letto'
+===
+=
+>>>
+<<< 
+r"\b(?:vorresti|meglio|preferisci|magari|ti va se)\b(?: \S+){0,4}? (?:"
+===
+=
+>>>
+<<< 
+r"(?:^|\b(?:allora|e|ma|quindi|intanto|adesso|ora|dai|ok) )(?:(?:lo|la|li|le|ci|ne|gli) )?(?:leggo|apro|prendo|premo|compro|bevo|sparo|giro|accendo|entro|esco|guardo|controllo|provo|usciamo|apriamo|leggiamo|entriamo|proviamo|guardiamo|prendiamo)(?: \S+){0,5}$"
+===
+=
+>>>
+<<< 
+r"^(?:(?:ok|va bene|d' accordo|certo|subito|allora|comunque|adesso|ora|si|dai|e va bene|uffa|bene|quindi|e|ma) )+(?:(?:lo|la|li|le|ci|ne|gli) )?(?:leggo|apro|prendo|premo|compro|bevo|sparo|giro|accendo|entro|esco|guardo|controllo|provo|vado|faccio)(?! (?:solo|sempre|mai|fatica|finta)\b)\b"
+===
+=
+>>>
+<<< 
+'prendi'
+===
+=
+>>>
+<<< 
+'leggi'
+===
+=
+>>>
+<<< 
+'apri'
+===
+=
+>>>
+<<< 
+'premi'
+===
+=
+>>>
+<<< 
+'accendi'
+===
+=
+>>>
+<<< 
+'gira'
+===
+=
+>>>
+<<< 
+'bevi'
+===
+=
+>>>
+<<< 
+'compra'
+===
+=
+>>>
+<<< 
+'spara'
+===
+=
+>>>
+<<< 
+'curati'
+===
+=
+>>>
+<<< 
+r"acces[oaie]"
+===
+=
+>>>
+<<< 
+r"\b(?:l'|li|le|ce l'|te l'|me l'|me li|me lo sono|me la sono) ?(?:ho|abbiamo|sono)? ?(?:gia |appena |proprio |ormai )*(?P<p>"
+===
+=
+>>>
+<<< 
+r"\b(?:ecco|detto) fatto\b|^(?:(?:ok|okay|va bene|allora|ecco|bene|si|perfetto|d' accordo|certo) )*fatto(?: capo| operatore)?$|^(?:(?:ok|okay|va bene|allora|ecco|bene|si|perfetto|d' accordo|certo) )*(?:"
+===
+=
+>>>
+<<< 
+r")(?: capo| operatore)?$|\b(?:ora|adesso)(?: che)? (?:e|sta|ce l' ho|ce li ho|li ho|lo tengo|la tengo) ?(?:gia )?(?:in tasca|in mano|con me|al sicuro)\b|\b(?:mess[oaie]|infilat[oaie]) in tasca\b"
+===
+=
+>>>
+<<< 
+r"(?<!non )\b(?:me |ce )?(?:lo|la|li|le) (?:metto|prendo|infilo|tengo|porto|raccolgo|nascondo) (?:\w+ )?(?:in (?:borsa|borsetta|tasca|mano)|nella \w+|con me|via|subito|io)\b|(?<!non )\bme (?:lo|la|li|le) (?:metto|prendo|infilo|tengo|porto)\b"
+===
+=
+>>>
+<<< 
+r"^(?:(?:e|allora|ok|beh|uhm) )*(?:lo|la|li|le|ci|ne) (?:leggo|apro|prendo|premo|accendo|giro|compro|bevo|provo|faccio|entro)\b(?! (?:solo|sempre|mai|amar[oa]|volentieri)\b)"
+===
+=
+>>>
+<<< 
+r"\b(quaderno|giornale|rivista|rapporto|appunto|bicchiere|tastiera)(?: (?:verde|azzurro|elettronico|elettrico|bianco|aperto|di spettacolo|della guardia|delle guardie|della sicurezza|attaccato|appeso|in fondo|di carta|(?:che (?:c' e|sta|hai|ha|vedi|e) )?(?:sul tavolo|sulla scrivania|sull' armadietto|li|la|qui|davanti|davanti a te|di fronte a te|vicino a te)))+$"
+===
+=
+>>>
+<<< 
+r"\bri(?:legg|guard|controll|sfogl)\w*|\bdi nuovo\b|\bun' altra volta\b|\bancora una volta\b|\bda capo\b"
+===
+=
+>>>
+<<< 
+'mai'
+===
+=
+>>>
+<<< 
+'hai'
+===
+=
+>>>
+<<< 
+'ai'
+===
+=
+>>>
+<<< 
+'va'
+===
+=
+>>>
+<<< 
+'vado'
+===
+=
+>>>
+<<< 
+'fate'
+===
+=
+>>>
+<<< 
+'pi'
+===
+=
+>>>
+<<< 
+'esce'
+===
+=
+>>>
+<<< 
+'vaia'
+===
+=
+>>>
+<<< 
+'l all nell a ai al alla alle agli nel nella nello nelle in verso numero n'
+===
+=
+>>>
+<<< 
+r"(?:(?:dai|rio|ok|okay|su|allora|forza|adesso|ora) )*(?:(?:muoviti|spostati|vai|va|cammina|fatti|prosegui|procedi) )?(?:in |piu )?avanti(?: dritto)?(?: (?:rio|dai|su|ancora|un po'?))*|(?:avvicinati|vai li|vacci)(?: (?:rio|dai|su))*"
+===
+=
+>>>
+<<< 
+r"(?i)(?:look|check|search|examine|inspect|investigate|observe|see|watch|find|read)\b.*"
+===
+=
+>>>
+<<< 
+'bev'
+===
+=
+>>>
+<<< 
+'legg'
+===
+=
+>>>
+<<< 
+'mang'
+===
+=
+>>>
+<<< 
+'compr'
+===
+=
+>>>
+<<< 
+r"(?:(?:e|ok|allora|dai|su|rio|va bene|si|adesso|ora) )*(?:aprila|aprirla|apriamola|(?:prova|provi|riesci) (?:ad )?aprirla|(?:puoi|potresti|devi) aprirla|la apri|aprilo)(?: (?:dai|su|pure|allora|un po'|adesso|ora|per favore|rio|tu))*"
+===
+=
+>>>
+<<< 
+"Vuoi che ci dia un'occhiata?"
+===
+=
+>>>
+<<< 
+"Ci do un'occhiata da vicino?"
+===
+=
+>>>
+<<< 
+"Quindi ci do un'occhiata?"
+===
+=
+>>>
+<<< 
+"Vuoi che guardi bene?"
+===
+=
+>>>
+<<< 
+'Ci vado?'
+===
+=
+>>>
+<<< 
+'Allora, ci vado?'
+===
+=
+>>>
+<<< 
+'Vuoi che ci vada?'
+===
+=
+>>>
+<<< 
+'Quindi ci vado?'
+===
+=
+>>>
+<<< 
+'il'
+===
+=
+>>>
+<<< 
+'la'
+===
+=
+>>>
+<<< 
+'le'
+===
+=
+>>>
+<<< 
+'lo'
+===
+=
+>>>
+<<< 
+'alla'
+===
+=
+>>>
+<<< 
+'al'
+===
+=
+>>>
+<<< 
+'quella'
+===
+=
+>>>
+<<< 
+'quello'
+===
+=
+>>>
+<<< 
+'numero'
+===
+=
+>>>
+<<< 
+'nella'
+===
+=
+>>>
+<<< 
+'verso'
+===
+=
+>>>
+<<< 
+r"\s*(?:,\s*(?:e\s+)?(?:(?:poi|dopo|infine|quindi)\s+)?|\.\s+|\s+e\s+(?:poi|dopo|infine|quindi)\s+|\s+(?:poi|infine)\s+|\s+e\s+)"
+===
+=
+>>>
+<<< 
+r"(?:non|basta|sbrigati|muoviti|fai (?:in fretta|presto|attenzione|piano)|stai attenta|corri|via|ciao|grazie)\b"
+===
+=
+>>>
+<<< 
+'guarda'
+===
+=
+>>>
+<<< 
+'entra'
+===
+=
+>>>
+<<< 
+'cerca'
+===
+=
+>>>
+<<< 
+'controlla'
+===
+=
+>>>
+<<< 
+'usa'
+===
+=
+>>>
+<<< 
+'corri'
+===
+=
+>>>
+<<< 
+'avvicinati'
+===
+=
+>>>
+<<< 
+'siediti'
+===
+=
+>>>
+<<< 
+'fermati'
+===
+=
+>>>
+<<< 
+'leggo'
+===
+=
+>>>
+<<< 
+'prendo'
+===
+=
+>>>
+<<< 
+'apro'
+===
+=
+>>>
+<<< 
+'guardo'
+===
+=
+>>>
+<<< 
+'entro'
+===
+=
+>>>
+<<< 
+'torno'
+===
+=
+>>>
+<<< 
+'cerco'
+===
+=
+>>>
+<<< 
+'controllo'
+===
+=
+>>>
+<<< 
+'uso'
+===
+=
+>>>
+<<< 
+'premo'
+===
+=
+>>>
+<<< 
+'corro'
+===
+=
+>>>
+<<< 
+'mi avvicino'
+===
+=
+>>>
+<<< 
+'mi siedo'
+===
+=
+>>>
+<<< 
+'mi fermo'
+===
+=
+>>>
+<<< 
+r"(?:torna|ritorna|tornatene|vai|vieni|rimettiti|spostati)(?: (?:in mezzo|al centro|nel mezzo))(?: (?:alla|della) stanza)?"
+===
+=
+>>>
+<<< 
+'Tu che dici?'
+===
+=
+>>>
+<<< 
+'Decidi tu, operatore.'
+===
+=
+>>>
+<<< 
+'Boh. Pensaci tu.'
+===
+=
+>>>
+<<< 
+'Non lo so, sinceramente.'
+===
+=
+>>>
+<<< 
+'Non ti ho sentito bene. Ripeti?'
+===
+=
+>>>
+<<< 
+'Che hai detto? La radio gracchia.'
+===
+=
+>>>
+<<< 
+'Non ho capito niente. Me lo ripeti?'
+===
+=
+>>>
+<<< 
+'uscita_vaga'
+===
+=
+>>>
+<<< sottotitolo
+r"[,;:]\s|(?<!anche)(?<!proprio)\s(?=(?:e|ma|perché|o|quando|però|così)\s)"
+===
+r"[,;:]\s|(?<!even)(?<!just)\s(?=(?:and|but|because|or|when|so|if|while)\s)"
+>>>
+<<< RioNelGioco.__init__
+'gemma31'
+===
+=
+>>>
+<<< RioNelGioco.__init__
+'domande_in_lista.txt'
+===
+=
+>>>
+<<< RioNelGioco.__init__
+'utf-8-sig'
+===
+=
+>>>
+<<< RioNelGioco._controlli_del_gioco
+'finto'
+===
+=
+>>>
+<<< RioNelGioco._controlli_del_gioco
+'non hai fatto niente adesso e non stai per farlo: non dire che l\'hai fatto, preso, letto o aperto, e non dire che lo fai.'
+===
+'you have not done anything just now and you are not about to: do not say you did it, took it, read it or opened it, and do not say you are doing it.'
+>>>
+<<< RioNelGioco._controlli_del_gioco
+'offerta'
+===
+=
+>>>
+<<< RioNelGioco._controlli_del_gioco
+'non offrirti di fare niente e non proporre mosse, nemmeno con una domanda: rispondi e basta, che cosa fare lo decide lui.'
+===
+'do not offer to do anything and do not suggest moves, not even as a question: just answer, what to do is up to the operator.'
+>>>
+<<< RioNelGioco._controlli_del_gioco
+'problemi'
+===
+=
+>>>
+<<< RioNelGioco
+'usate'
+===
+=
+>>>
+<<< RioNelGioco
+'ultima_registrata'
+===
+=
+>>>
+<<< RioNelGioco
+'in_sospeso'
+===
+=
+>>>
+<<< RioNelGioco
+'chiesta_uscita'
+===
+=
+>>>
+<<< RioNelGioco
+'delicato'
+===
+=
+>>>
+<<< RioNelGioco
+'grave'
+===
+=
+>>>
+<<< RioNelGioco
+'ultimo_attacco'
+===
+=
+>>>
+<<< RioNelGioco
+'modi_usati'
+===
+=
+>>>
+<<< RioNelGioco
+'ultimi_argomenti'
+===
+=
+>>>
+<<< RioNelGioco
+'attesi'
+===
+=
+>>>
+<<< RioNelGioco
+'nuova_luce'
+===
+=
+>>>
+<<< RioNelGioco
+'luce'
+===
+=
+>>>
+<<< RioNelGioco
+'conferma'
+===
+=
+>>>
+<<< RioNelGioco
+'oltre_attesa'
+===
+=
+>>>
+<<< RioNelGioco
+'luogo'
+===
+=
+>>>
+<<< RioNelGioco
+'flag'
+===
+=
+>>>
+<<< RioNelGioco
+'vita'
+===
+=
+>>>
+<<< RioNelGioco
+'capsule'
+===
+=
+>>>
+<<< RioNelGioco
+'chip'
+===
+=
+>>>
+<<< RioNelGioco
+'finita'
+===
+=
+>>>
+<<< RioNelGioco
+'eventi'
+===
+=
+>>>
+<<< RioNelGioco
+'appena'
+===
+=
+>>>
+<<< RioNelGioco.foto
+'moduli'
+===
+=
+>>>
+<<< RioNelGioco.da_testo
+'versione della memoria sconosciuta'
+===
+=
+>>>
+<<< RioNelGioco.da_testo
+'scambi'
+===
+=
+>>>
+<<< RioNelGioco.da_testo
+'riassunto'
+===
+=
+>>>
+<<< RioNelGioco.da_testo
+'op'
+===
+=
+>>>
+<<< RioNelGioco.da_testo
+'non sono ricordi di Rio'
+===
+=
+>>>
+<<< RioNelGioco.da_testo
+'moduli'
+===
+=
+>>>
+<<< RioNelGioco.da_testo
+'contraddice'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'serve un oggetto JSON'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'manca "id" (numero)'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'manca "testo"'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'mancano "contesto" o "scena"'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'mappa'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'parole'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'descrizione'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'comandi'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'gira'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'vista'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'tono'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'interrotta'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'focale'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'mezza_larga'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'mezza_alta'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'occhio'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'mira'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'volume'
+===
+=
+>>>
+<<< RioNelGioco.leggi_richiesta
+'velocita'
+===
+=
+>>>
+<<< RioNelGioco._luogo
+'libera'
+===
+=
+>>>
+<<< RioNelGioco._possibili
+'prima'
+===
+=
+>>>
+<<< RioNelGioco._possibili
+'dopo'
+===
+=
+>>>
+<<< RioNelGioco.sincronizza
+'libera'
+===
+=
+>>>
+<<< RioNelGioco.sincronizza
+'ordine'
+===
+=
+>>>
+<<< RioNelGioco.sincronizza
+'sua'
+===
+=
+>>>
+<<< RioNelGioco.ricordi
+'ricordi'
+===
+=
+>>>
+<<< RioNelGioco.gia_qui
+'vai in mezzo alla stanza'
+===
+'go to the middle of the room'
+>>>
+<<< RioNelGioco._in_fila
+'spara'
+===
+'shoot'
+>>>
+<<< RioNelGioco._in_fila
+r'\bspar\w*|\bfuoco\b|\bcolp[oi]\b|\bpistol\w*'
+===
+r'\bsho[ot]\w*|\bfir(?:e|es|ing)\b|\bguns?\b|\bpistol\w*|\bblast\w*'
+>>>
+<<< RioNelGioco._nominati
+'vai '
+===
+=
+>>>
+<<< RioNelGioco._altrove
+r'\b%s(?: numero)? (\d+|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici)\b'
+===
+r'\b%s(?: number)? (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b'
+>>>
+<<< RioNelGioco._esatta.trova
+'around there'
+===
+=
+>>>
+<<< RioNelGioco._esatta.trova
+'anywhere'
+===
+=
+>>>
+<<< RioNelGioco._esatta.trova
+'somewhere'
+===
+=
+>>>
+<<< RioNelGioco._esatta
+'look in'
+===
+=
+>>>
+<<< RioNelGioco._spostamento.uno
+'go back'
+===
+=
+>>>
+<<< RioNelGioco._quasi_detto
+r'\b(?:ri? io|ryo)\b'
+===
+r'\b(?:ri o|ree o|reo|ryo)\b'
+>>>
+<<< RioNelGioco._quasi_detto
+'vai'
+===
+'go'
+>>>
+<<< RioNelGioco._quasi_detto
+'e'
+===
+'and'
+>>>
+<<< RioNelGioco._quasi_detto
+'articolo'
+===
+=
+>>>
+<<< RioNelGioco._quasi_detto
+'diversa'
+===
+=
+>>>
+<<< RioNelGioco._quasi_detto
+'inizio'
+===
+=
+>>>
+<<< RioNelGioco._quasi_detto
+'nome'
+===
+=
+>>>
+<<< RioNelGioco._quasi_detto
+'esce'
+===
+'leaves'
+>>>
+<<< RioNelGioco._conosciuti
+'conosciuto'
+===
+=
+>>>
+<<< RioNelGioco._conosciuti
+r'\b(?:tutt[iae]|ognuno|ciascuno)\b'
+===
+r'\b(?:all(?! right)|every\w*|each)\b'
+>>>
+<<< RioNelGioco._conosciuti
+r"(?i)^\s*(?:s[ìí]\b[\s,.!]*)+"
+===
+r"(?i)^\s*(?:(?:yes|yeah|yep)\b[\s,.!]*)+"
+>>>
+<<< RioNelGioco._conosciuti
+'poi'
+===
+'then'
+>>>
+<<< RioNelGioco._conosciuti
+'si'
+===
+'and'
+>>>
+<<< RioNelGioco._conosciuti
+r'(?i)^\s*prima,? (?=.*\b(?:poi|dopo)\b)'
+===
+r'(?i)^\s*first,? (?=.*\b(?:then|after)\b)'
+>>>
+<<< RioNelGioco._storpiato
+'diversa: '
+===
+=
+>>>
+<<< RioNelGioco._storpiato
+'inizio: '
+===
+=
+>>>
+<<< RioNelGioco._storpiato
+'re'
+===
+=
+>>>
+<<< RioNelGioco._pezzo
+'Go back'
+===
+=
+>>>
+<<< RioNelGioco._pezzo
+'conosciuto'
+===
+=
+>>>
+<<< RioNelGioco._chiede_davvero
+'ordine'
+===
+=
+>>>
+<<< RioNelGioco._chiede_davvero
+'libera'
+===
+=
+>>>
+<<< RioNelGioco._avvia
+'guarda'
+===
+'look'
+>>>
+<<< RioNelGioco._avvia
+'confermato'
+===
+=
+>>>
+<<< RioNelGioco._avvia
+'conosciuto'
+===
+=
+>>>
+<<< RioNelGioco._avvia
+'E adesso esco?'
+===
+'And now, should I head out?'
+>>>
+<<< RioNelGioco._chiede
+'conferma'
+===
+=
+>>>
+<<< RioNelGioco._chiede
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._da_che_parte
+'uscita'
+===
+=
+>>>
+<<< RioNelGioco._da_che_parte
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._da_che_parte
+'vago'
+===
+=
+>>>
+<<< RioNelGioco._ripeti
+'conferma'
+===
+=
+>>>
+<<< RioNelGioco._ripeti
+'uscita'
+===
+=
+>>>
+<<< RioNelGioco._ripeti
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._ripeti
+'vago'
+===
+=
+>>>
+<<< RioNelGioco._permessi
+'conosciuto'
+===
+=
+>>>
+<<< RioNelGioco._permessi
+'confermato'
+===
+=
+>>>
+<<< RioNelGioco._permessi
+'innocuo'
+===
+=
+>>>
+<<< RioNelGioco.offre
+r"\b(?:vuoi che|se vuoi|posso|preferisci che)\b.*\b(?:ci (?:vada|vado|entri|entro|torni|torno)|andarci|entrarci|(?:vada|vado|entri|entro) (?:li|dentro|nella))\b"
+===
+r"\b(?:want me to|like me to|rather i|if you (?:want|like)|(?:can|could|should|shall|may) i|i (?:can|could))\b.*\b(?:go (?:in|inside|into|there|back)|enter|(?:get|step|walk) (?:in|inside|into))\b"
+>>>
+<<< RioNelGioco.offre
+r"\bcell\w*|\bsalvataggio\b|\bcolonnin\w*"
+===
+r"\bcells?\b|\bsave point\b|\bsaving\b"
+>>>
+<<< RioNelGioco.offre
+r"\b(?:esc[oai]|usc\w*)\b"
+===
+r"\b(?:leav\w*|exit\w*|(?:get|go|walk|head) out)\b"
+>>>
+<<< RioNelGioco.offre
+'vuoi'
+===
+'want'
+>>>
+<<< RioNelGioco.finge
+'ordine'
+===
+=
+>>>
+<<< RioNelGioco.finge
+'conferma'
+===
+=
+>>>
+<<< RioNelGioco.finge
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco.finge
+r"\b(?:puoi|potresti|riesci a|vuoi|te la senti di|ti va di|sapresti) (?:\w+ ){0,2}?\w{2,}(?:ar|er|ir)(?:e|lo|la|li|le|ci|telo|tela)\b"
+===
+r"\b(?:can|could|will|would|do) you (?:\w+ ){0,4}?(?:take|taking|grab|pick|get|open|opening|read|reading|press|push|pull|turn|switch|use|using|move|moving|lift|break|shoot|drink|eat|buy|bring|carry|put|try|check|hide|close|shut|go|enter)\b"
+>>>
+<<< RioNelGioco.finge
+r"^(?:(?:certo|si|ok|okay|va bene|volentieri|subito|d' accordo|come no|tranquillo) )+"
+===
+r"^(?:(?:sure|sure thing|yes|yeah|ok|okay|all right|alright|fine|of course|right away|no problem|absolutely|gladly|relax|got it) )+"
+>>>
+<<< RioNelGioco.finge
+r'\bè fatto\b'
+===
+r"\b(?:it's|it is|that's|all) done\b"
+>>>
+<<< RioNelGioco.finge
+r"\bl' ho (?:gia |qui )?in mano\b"
+===
+r"\bi (?:have (?:got )?|am holding )(?:it|them) (?:\w+ )?(?:in my hands?|with me|right here)\b|\bin my hands? (?:right )?now\b|\bnow that i (?:have(?: got)?|am holding) (?:it|them)\b"
+>>>
+<<< RioNelGioco._e_vero
+r"\bhai (?:gia |poi |anche )*(?:%s)\b"
+===
+r"\byou (?:have |had )?(?:already |then |also |just )*(?:%s)\b"
+>>>
+<<< RioNelGioco._passabile
+'offerta'
+===
+=
+>>>
+<<< RioNelGioco._senza_offerte
+'modello'
+===
+=
+>>>
+<<< RioNelGioco._senza_offerte
+'riserva'
+===
+=
+>>>
+<<< RioNelGioco._senza_offerte
+'offerta o finto (tolto alla fine): '
+===
+=
+>>>
+<<< RioNelGioco.frase
+'programma'
+===
+=
+>>>
+<<< RioNelGioco.frase
+'dopo'
+===
+=
+>>>
+<<< RioNelGioco.frase
+'aiuti'
+===
+=
+>>>
+<<< RioNelGioco._oltre
+r'^(?:(?:e|poi|dopo|quindi|subito) )+'
+===
+r'^(?:(?:and|then|so|next|after that|right away) )+'
+>>>
+<<< RioNelGioco._poi_di_la
+r'(?i)^(?:(?:e|poi|dopo|quindi|subito) )+'
+===
+r'(?i)^(?:(?:and|then|so|next|after that|right away) )+'
+>>>
+<<< RioNelGioco._poi_di_la
+' e poi %s?'
+===
+' and then %s?'
+>>>
+<<< RioNelGioco._poi_di_la
+' e poi faccio il resto?'
+===
+' and then do the rest?'
+>>>
+<<< RioNelGioco._passa
+'si'
+===
+=
+>>>
+<<< RioNelGioco._passa
+'dubbio'
+===
+=
+>>>
+<<< RioNelGioco.aggiorna
+'eseguiti'
+===
+=
+>>>
+<<< RioNelGioco.aggiorna
+'dette'
+===
+=
+>>>
+<<< RioNelGioco.aggiorna
+'prima'
+===
+=
+>>>
+<<< RioNelGioco.iniziativa
+'iniziativa'
+===
+=
+>>>
+<<< RioNelGioco.iniziativa
+'parla'
+===
+=
+>>>
+<<< RioNelGioco.iniziativa
+'sua'
+===
+=
+>>>
+<<< RioNelGioco._protocollo
+'programma'
+===
+=
+>>>
+<<< RioNelGioco._protocollo
+'base'
+===
+=
+>>>
+<<< RioNelGioco._protocollo
+'permessi'
+===
+=
+>>>
+<<< RioNelGioco._protocollo
+'poi'
+===
+=
+>>>
+<<< RioNelGioco._protocollo
+'percezione'
+===
+=
+>>>
+<<< RioNelGioco._protocollo
+'guarda'
+===
+=
+>>>
+<<< RioNelGioco._voce_a_parti
+'voices.tsv'
+===
+=
+>>>
+<<< RioNelGioco._esco
+'uscita'
+===
+=
+>>>
+<<< RioNelGioco._esco
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._esco
+'Esco?'
+===
+'Should I head out?'
+>>>
+<<< RioNelGioco._esco
+'Allora, esco?'
+===
+'So, should I head out?'
+>>>
+<<< RioNelGioco._esco
+'Vuoi che esca?'
+===
+'Want me to leave?'
+>>>
+<<< RioNelGioco._esco
+'Esco in corridoio?'
+===
+'Should I go out into the hallway?'
+>>>
+<<< RioNelGioco._esco
+'corridoio'
+===
+'hallway'
+>>>
+<<< RioNelGioco._esco
+'Quella è la porta del corridoio: se la apro, esco. Vuoi che esca?'
+===
+'That\'s the door to the hallway. If I open it, I\'m out of here. Want me to leave?'
+>>>
+<<< RioNelGioco._esco
+'Dietro quella porta c\'è il corridoio. Aprirla vuol dire uscire da qui: esco?'
+===
+'The hallway is right behind that door. Opening it means walking out of here. Should I leave?'
+>>>
+<<< RioNelGioco._rispondi
+'aiuti'
+===
+=
+>>>
+<<< RioNelGioco._rispondi
+'ascolta'
+===
+=
+>>>
+<<< RioNelGioco._rispondi
+'malessere (controllo)'
+===
+=
+>>>
+<<< RioNelGioco._rispondi
+'programma'
+===
+=
+>>>
+<<< RioNelGioco._non_capito
+'rumore'
+===
+=
+>>>
+<<< RioNelGioco._non_capito
+'vago'
+===
+=
+>>>
+<<< RioNelGioco._non_capito
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._breve
+'chi'
+===
+'who'
+>>>
+<<< RioNelGioco._breve
+'ci'
+===
+'what'
+>>>
+<<< RioNelGioco._breve
+'se'
+===
+'if'
+>>>
+<<< RioNelGioco._breve
+'che'
+===
+'ya'
+>>>
+<<< RioNelGioco._breve
+'Sì.'
+===
+'Yes.'
+>>>
+<<< RioNelGioco._appena_letto
+'leggi'
+===
+=
+>>>
+<<< RioNelGioco._senza_ritorno
+'scena'
+===
+=
+>>>
+<<< RioNelGioco._senza_ritorno
+'uscita'
+===
+=
+>>>
+<<< RioNelGioco._avanti
+'conosciuto'
+===
+=
+>>>
+<<< RioNelGioco._numeri
+'numeri'
+===
+=
+>>>
+<<< RioNelGioco._quale
+'vai '
+===
+=
+>>>
+<<< RioNelGioco._quale
+'quale'
+===
+=
+>>>
+<<< RioNelGioco._all_imperativo
+'fa'
+===
+=
+>>>
+<<< RioNelGioco._all_imperativo
+r'[aei]re$'
+===
+=
+>>>
+<<< RioNelGioco._all_imperativo
+r'[aei]rti$'
+===
+=
+>>>
+<<< RioNelGioco._all_imperativo
+'ati'
+===
+=
+>>>
+<<< RioNelGioco._all_imperativo
+'iti'
+===
+=
+>>>
+<<< RioNelGioco._all_imperativo
+'iamo'
+===
+=
+>>>
+<<< RioNelGioco._nudo
+r"^(?:il|lo|la|i|gli|le|l' ?) ?"
+===
+r"^(?:the|a|an) "
+>>>
+<<< RioNelGioco._non_dice_altro
+r"\btira(?:re)? un colpo\b"
+===
+r"\b(?:take a shot at|open fire (?:on|at)|fire (?:on|at))"
+>>>
+<<< RioNelGioco._non_dice_altro
+'spara'
+===
+'shoot'
+>>>
+<<< RioNelGioco._non_dice_altro
+'fa'
+===
+=
+>>>
+<<< RioNelGioco._chiede_quale
+'conferma'
+===
+=
+>>>
+<<< RioNelGioco._chiede_quale
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._chiede_quale
+'vago'
+===
+=
+>>>
+<<< RioNelGioco._chiede_quale
+'Quale %s?'
+===
+'Which %s?'
+>>>
+<<< RioNelGioco._ordine
+'ordine'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'conosciuto'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'vai '
+===
+'go to '
+>>>
+<<< RioNelGioco._ordine
+r"\bport[ae]\b"
+===
+r"\bdoors?\b"
+>>>
+<<< RioNelGioco._ordine
+'percezione'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'capisci'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'vicina'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'esci nel corridoio'
+===
+'go out to the hallway'
+>>>
+<<< RioNelGioco._ordine
+'si'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'dubbio'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'conferma'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'confermato'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'Ti ha detto di sì, ma adesso da qui non puoi farlo: diglielo in poche parole.'
+===
+'They said yes, but right now you can\'t do it from here: tell them so in a few words.'
+>>>
+<<< RioNelGioco._ordine
+'uscita'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'altro'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'Ti dice di sì per una cosa che ti aveva chiesto prima, ma nel frattempo avete parlato d\'altro e tu NON l\'hai fatta. Digli in poche parole che non l\'hai fatta e che, se la vuole ancora, te la ripeta. Non dire quale cosa e non proporla tu.'
+===
+'They are saying yes to something they asked you for earlier, but in the meantime you talked about something else and you did NOT do it. Tell them in a few words that you haven\'t done it and that, if they still want it, they should say it again. Don\'t say what it was and don\'t suggest it yourself.'
+>>>
+<<< RioNelGioco._ordine
+'porta'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'quella_che_vede'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+r"\b(?:non|lascia|chiud\w*|chius\w*)\b"
+===
+r"\b(?:not|leave|clos\w*|shut\w*)\b"
+>>>
+<<< RioNelGioco._ordine
+r"\bapr\w*|\bvai\b|\bcontroll\w*"
+===
+r"\bopen\w*|\bgo\b|\bcheck\w*"
+>>>
+<<< RioNelGioco._ordine
+'Hai detto di uscire?'
+===
+'Did you say to leave?'
+>>>
+<<< RioNelGioco._ordine
+'fuori'
+===
+'outside'
+>>>
+<<< RioNelGioco._ordine
+'guarda'
+===
+'look'
+>>>
+<<< RioNelGioco._ordine
+r"^(?:(?:no|anzi|aspetta|ferma|fermati|ma|e|dai) )+"
+===
+r"^(?:(?:no|actually|wait|stop|hold on|but|and|rather|come on) )+"
+>>>
+<<< RioNelGioco._ordine
+'go back'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'sua'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'recover'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'use a heal capsule'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'curati con la capsula'
+===
+'heal with the capsule'
+>>>
+<<< RioNelGioco._ordine
+'Vuole che ti curi, ma attaccata a questa porta non ci riesci e non l\'hai fatto: diglielo, e che prima ti serve un posto dove fermarti.'
+===
+'They want you to heal yourself, but pressed up against this door you can\'t, and you haven\'t done it: tell them so, and that first you need a place where you can stop.'
+>>>
+<<< RioNelGioco._ordine
+'istruzioni'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+r"(?:(?:dai|su|rio|ok|forza) )*alzati\b"
+===
+r"(?:(?:come on|rio|ok|okay|now|please) )*(?:get|stand) up\b"
+>>>
+<<< RioNelGioco._ordine
+'Sei già in piedi: diglielo in poche parole.'
+===
+'You are already standing: tell them so in a few words.'
+>>>
+<<< RioNelGioco._ordine
+r"(?:(?:eh|ma|ah|oh|rio) )*(?:no|non (?:ancora|adesso|ora|uscire)|lascia|aspetta|resta|rimani|meglio di no)\b"
+===
+r"(?:(?:eh|but|ah|oh|rio|uh|well) )*(?:no|nope|nah|not (?:yet|now)|do not (?:go|leave|exit)|leave it|wait|stay|hold on|better not|never mind)\b"
+>>>
+<<< RioNelGioco._ordine
+r"\b(?:prima|poi|perche|cosa|che|chi|dove|come|voglio|vorrei)\b"
+===
+r"\b(?:first|then|why|what|which|who|where|how|want|would)\b"
+>>>
+<<< RioNelGioco._ordine
+'aspetta'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'Go back'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'Sei già lì: rispondi alla domanda.'
+===
+'You are already there: answer the question.'
+>>>
+<<< RioNelGioco._ordine
+'vago'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'Vuole sapere che cosa dice quello che hai appena letto (%s). Raccontaglielo a parole tue, senza rileggerlo e senza inventare altro.'
+===
+'They want to know what the thing you have just read says (%s). Tell them in your own words, without reading it again and without making anything up.'
+>>>
+<<< RioNelGioco._ordine
+'vai in mezzo alla stanza'
+===
+'go to the middle of the room'
+>>>
+<<< RioNelGioco._ordine
+'Sei già lì dove ti dice di andare: non ti muovi. Se ti ha chiesto altro rispondi a quello, se no diglielo in tre parole.'
+===
+'You are already where they are telling you to go: you don\'t move. If they asked you something else, answer that; if not, tell them in three words.'
+>>>
+<<< RioNelGioco._ordine
+'libera'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'parere'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+r"(?:(?:e|ma|dai|su|rio|ok|allora) )*(?:vedi|guarda|prova|volta|gira|fa|fai|vai) "
+===
+r"(?:(?:and|but|come on|rio|ok|okay|so|well|now) )*(?:look|check|try|turn|go) "
+>>>
+<<< RioNelGioco._ordine
+r"\bquell[ae]\b|\bstess[ae]\b"
+===
+r"\b(?:that|this|same)\b"
+>>>
+<<< RioNelGioco._ordine
+'sit down'
+===
+=
+>>>
+<<< RioNelGioco._ordine
+'tavolo'
+===
+'table'
+>>>
+<<< RioNelGioco._ordine
+'Sei già seduta per terra e ci resti: diglielo in poche parole.'
+===
+'You are already sitting on the floor and you stay there: tell them so in a few words.'
+>>>
+<<< RioNelGioco._ordine
+'Get up'
+===
+=
+>>>
+<<< RioNelGioco._insieme
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._insieme
+'parere'
+===
+=
+>>>
+<<< RioNelGioco._insieme
+'libera'
+===
+=
+>>>
+<<< RioNelGioco._chiedi
+'dico'
+===
+=
+>>>
+<<< RioNelGioco._tieni_ricordo
+'modello'
+===
+=
+>>>
+<<< RioNelGioco._da_guardare
+'ordine'
+===
+=
+>>>
+<<< RioNelGioco._da_guardare
+'guarda'
+===
+'look'
+>>>
+<<< RioNelGioco._da_guardare
+r"\bguard\w*|\bosserv\w*"
+===
+r"\blook\w*|\bwatch\w*|\bcheck\w*|\bexamin\w*|\binspect\w*"
+>>>
+<<< RioNelGioco._gia_registrata
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._gia_registrata
+'libera'
+===
+=
+>>>
+<<< RioNelGioco._parole
+'uscita'
+===
+=
+>>>
+<<< RioNelGioco._parole
+'resta'
+===
+=
+>>>
+<<< RioNelGioco._parole
+'lascia'
+===
+=
+>>>
+<<< RioNelGioco._parole
+'aspetta'
+===
+=
+>>>
+<<< RioNelGioco._parole
+'Va bene, resto qui.'
+===
+'Okay, I\'ll stay here.'
+>>>
+<<< RioNelGioco._parole
+'D\'accordo, resto.'
+===
+'All right, I\'m staying.'
+>>>
+<<< RioNelGioco._parole
+'Ok, niente corridoio. Resto qui.'
+===
+'Okay, no hallway. I\'m staying put.'
+>>>
+<<< RioNelGioco._parole
+'non partito, ha nominato un altro posto: '
+===
+=
+>>>
+<<< RioNelGioco._chiacchiera
+'percezione'
+===
+=
+>>>
+<<< RioNelGioco._chiacchiera
+'tipo'
+===
+=
+>>>
+<<< RioNelGioco._chiacchiera
+'ordine'
+===
+=
+>>>
+<<< RioNelGioco._chiacchiera
+'conferma'
+===
+=
+>>>
+<<< RioNelGioco._chiacchiera
+'Rispondi solo a quello che ha detto, come in una chiacchierata. Non ti ha dato un ordine: non proporre niente da fare, non dire che cosa potresti fare tu, e non dire di sì come se stessi per farlo.'
+===
+'Just answer what they said, like in a chat. They did not give you an order: don\'t suggest anything to do, don\'t say what you could do, and don\'t say yes as if you were about to do it.'
+>>>
+<<< RioNelGioco._chiacchiera
+'Sembra che ti chieda di fare qualcosa, ma non è una cosa che da qui puoi fare, o non si capisce quale. Non farla e non dire che la fai: digli a parole tue perché, o chiedigli che cosa intende.'
+===
+'It sounds like they are asking you to do something, but it isn\'t something you can do from here, or it isn\'t clear what. Don\'t do it and don\'t say you are doing it: tell them why in your own words, or ask them what they mean.'
+>>>
+<<< RioNelGioco._chiacchiera
+'Dice di sì, ma non c\'era niente da decidere: non hai fatto niente e non stai per fare niente. Non dire che l\'hai fatto e non dire che lo fai: prendila come una chiacchiera.'
+===
+'They are saying yes, but there was nothing to decide: you haven\'t done anything and you are not about to. Don\'t say you did it and don\'t say you are doing it: take it as small talk.'
+>>>
+<<< RioNelGioco._chiacchiera
+'vago'
+===
+=
+>>>
+<<< RioNelGioco._chiacchiera
+'libera'
+===
+=
+>>>
+<<< RioNelGioco._chiacchiera
+'La radio gracchia: forse ha detto "%s". Se ti torna, chiedigli se è questo che vuole.'
+===
+'The radio is crackling: maybe they said "%s". If that makes sense to you, ask them if that is what they want.'
+>>>
+<<< RioNelGioco._chiacchiera
+'La radio gracchia e qualche parola è storpiata: se il senso non c\'è, chiedigli di ripetere, senza tirare a indovinare.'
+===
+'The radio is crackling and some words came out garbled: if it makes no sense, ask them to say it again, without guessing.'
+>>>
+<<< RioNelGioco._chiacchiera
+'non si dice mai'
+===
+=
+>>>
+<<< RioNelGioco._chiacchiera
+'Di quello che ha nominato non sai niente: non confermarlo e non negarlo, di\' che da qui non lo vedi.'
+===
+'You know nothing about what they mentioned: don\'t confirm it and don\'t deny it, say you can\'t see it from here.'
+>>>
+<<< RioNelGioco._note
+r' Se continua l\'ordine di prima.*$'
+===
+r' If (?:it|this|that|they)\b[^.]*\border\b.*$'
+>>>
+<<< RioNelGioco._note
+'Adesso però sei seduta per terra.'
+===
+'Right now, though, you are sitting on the floor.'
+>>>
+<<< RioNelGioco._note
+'Stai camminando.'
+===
+'You are walking.'
+>>>
+<<< RioNelGioco._note
+'mappa'
+===
+=
+>>>
+<<< RioNelGioco._note
+'parole'
+===
+=
+>>>
+<<< RioNelGioco._note
+'Lui ha aperto %s: la vede sullo schermo, tu no.'
+===
+'The operator has opened %s: they see it on their screen, you don\'t.'
+>>>
+<<< RioNelGioco._note
+'la mappa del posto'
+===
+'the map of the place'
+>>>
+<<< RioNelGioco._note
+'la lista delle parole che ha trovato'
+===
+'the list of the words they have found'
+>>>
+<<< RioNelGioco._note
+r"\bquest[oaie]\b"
+===
+r"\b(?:this|these|that|those)\b"
+>>>
+<<< RioNelGioco._note
+'occhi'
+===
+=
+>>>
+<<< RioNelGioco._note
+'voci'
+===
+=
+>>>
+<<< RioNelGioco._note
+'Ti sta indicando una cosa col puntatore. Il suo nome in inglese: "%s". Chiamala in italiano.'
+===
+'They are pointing at something with the cursor. Its name: "%s".'
+>>>
+<<< RioNelGioco._note
+'Stai uscendo dalla stanza, come ti ha detto, e non ti fermi: non dire che ti fermi, che aspetti o che torni indietro.'
+===
+'You are walking out of the room, as they told you, and you are not stopping: don\'t say that you are stopping, waiting or coming back.'
+>>>
+<<< RioNelGioco._note
+'Che cosa hai esattamente dietro, davanti, a destra o a sinistra dipende da come sei girata, e adesso non sapresti dirlo: resta sul vago, senza nominare un mobile preciso da quella parte.'
+===
+'What exactly is behind you, in front of you, on your right or on your left depends on which way you are facing, and right now you couldn\'t say: stay vague, without naming a specific piece of furniture on that side.'
+>>>
+<<< RioNelGioco._note
+'ordine'
+===
+=
+>>>
+<<< RioNelGioco._note
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._note
+'Ti sta dicendo, o ti ha appena detto'
+===
+=
+>>>
+<<< RioNelGioco._note
+'Poco fa ti ha detto una cosa che gli pesa. Adesso però ti chiede altro: rispondi a quello che chiede, con calma e senza ironia, senza dire di nuovo che ti dispiace.'
+===
+'A moment ago they told you something that weighs on them. Now, though, they are asking you something else: answer that, calmly and without irony, without saying again that you are sorry.'
+>>>
+<<< RioNelGioco._note
+'note'
+===
+=
+>>>
+<<< RioNelGioco._poi_racconta
+'resto'
+===
+=
+>>>
+<<< RioNelGioco._seguito
+'domanda'
+===
+=
+>>>
+<<< RioNelGioco._seguito
+'Ci sei appena arrivata, come ti ha chiesto. Adesso rispondi: di\' che cosa vedi da lì.'
+===
+'You have just gotten there, as they asked you. Now answer: say what you see from there.'
+>>>
+<<< RioNelGioco.intanto
+'di_lui'
+===
+=
+>>>
+<<< RioNelGioco.intanto
+'di_te'
+===
+=
+>>>
+<<< RioNelGioco.intanto
+'conserva'
+===
+=
+>>>
+<<< RioNelGioco.intanto
+'intanto'
+===
+=
+>>>
+<<< RioNelGioco._prevista
+'ordine'
+===
+=
+>>>
+<<< RioNelGioco._prevista
+'flag'
+===
+=
+>>>
+<<< RioNelGioco._prevista
+'vita'
+===
+=
+>>>
+<<< RioNelGioco._prevista
+'voce'
+===
+=
+>>>

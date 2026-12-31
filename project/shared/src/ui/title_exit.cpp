@@ -16,7 +16,7 @@ struct TitleExit::Impl {
     FlashPlayer cursor;
     std::map<unsigned,Texture> cursor_textures;
     Texture letters{nullptr,SDL_DestroyTexture};
-    std::map<TitleLabel,Texture> japanese_labels;
+    std::map<TitleLabel,Texture> japanese_labels,italian_labels;
     struct Glyph {char c;unsigned texture,x,y,width;};
     // Keep the authored title's soft white glyphs, native size and tracking.
     static constexpr Glyph glyphs[]{
@@ -56,6 +56,8 @@ struct TitleExit::Impl {
             for(auto label:{TitleLabel::quit_question,TitleLabel::yes,TitleLabel::no})
                 japanese_labels.emplace(label,texture(japanese_title_text(font,label,224,28)));
         }
+        for(auto [label,name]:{std::pair{TitleLabel::quit_question,"title:quit_question"},{TitleLabel::yes,"title:yes"},{TitleLabel::no,"title:no"}})
+            if(const auto* picture=italian_title_label(name))italian_labels.emplace(label,texture(*picture));
         for(const auto& [id,image]:cursor_movie.textures)cursor_textures.emplace(id,texture(image));
         cursor.seek(0);
     }
@@ -63,6 +65,9 @@ struct TitleExit::Impl {
         if(language==TextLanguage::japanese&&!japanese_labels.empty()){
             const SDL_FRect position{208,y-14,224,28};
             check(SDL_RenderTexture(renderer,japanese_labels.at(label).get(),nullptr,&position));
+        }else if(italian_texts_enabled()&&italian_labels.contains(label)){
+            const SDL_FRect position{208,y-14,224,28};
+            check(SDL_RenderTexture(renderer,italian_labels.at(label).get(),nullptr,&position));
         }else text(english,320,y);
     }
     void text(std::string_view value,float x,float y){

@@ -1,0 +1,14 @@
+# OFF STAGE
+Stop for a moment: don't answer the operator. Another program thinks that with the line below they are asking you, and only you, to do this, now: {VOCE}. Check whether that's true.
+YES only if the line really asks you to do it now: a command, a polite request, a wish addressed to you, even in their own way ("give it a read", "see if you can get that open for me", "let me hear what it says", "I'd like you to take it"). Also an incomplete line, but only if it completes what they were asking you in the very last exchange: "the one on the right" after you asked them which one, "and now the other one" after they had you do the same thing.
+NO if:
+- it's a question. The speech recognizer loses the question marks: "you took the notebook and wrote in it", "can anyone read that paper in this light", "does your hand fit in there", "you read the paper every morning" are questions;
+- it's a comment, a thought out loud, a list, a memory, a habit, a joke, something they or somebody else does or would do: "I read the magazine", "Gino opened the locker", "never press the button";
+- it's a hypothesis or a doubt: "what if...", "if you open it...", "this one or that one", "is it worth it";
+- it names the thing but doesn't say what to do with it and a moment ago you were talking about something else, or it's left hanging: "but the button", "and then the locker", "the paper, I mean";
+- it tells you NOT to do it, or to wait.
+When in doubt, NO.
+
+THE OPERATOR SAYS: "{FRASE}"
+
+YES or NO?

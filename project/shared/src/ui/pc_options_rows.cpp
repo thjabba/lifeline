@@ -1,6 +1,7 @@
 #include "ui/menus.hpp"
 #include "ui/settings_typography.hpp"
 #include "ui/menu_text.hpp"
+#include "ui/italian_text.hpp"
 
 namespace lifeline {
 namespace {
@@ -10,6 +11,13 @@ std::string short_device(std::string value){
     return value.substr(0,end)+"...";
 }
 }
+std::string OptionsController::italian_label(std::string text)const{
+    if(pending_graphics_.text_language!=TextLanguage::italian)return text;
+    if(auto exact=italian_table_text(text);!exact.empty())return exact;
+    if(text.starts_with("< ")&&text.ends_with(" >"))
+        if(const auto inner=italian_table_text(std::string_view(text).substr(2,text.size()-4));!inner.empty())return "< "+inner+" >";
+    return text;
+}
 std::optional<unsigned> OptionsController::localized_font(std::string& text)const{
     if(!japanese_font_||pending_graphics_.text_language!=TextLanguage::japanese)return {};
     if(auto localized=japanese_menu_text(text);!localized.empty()){
@@ -18,8 +26,9 @@ std::optional<unsigned> OptionsController::localized_font(std::string& text)cons
     }
     return {};
 }
-std::pair<std::string,std::optional<unsigned>> OptionsController::settings_message(std::string_view help,float width,float size,unsigned lines)const{
+std::pair<std::string,std::optional<unsigned>> OptionsController::settings_message(std::string_view authored_help,float width,float size,unsigned lines)const{
     const auto& font=ui_.fonts.at(body_font_);
+    const auto translated_help=italian_label(std::string(authored_help));const std::string_view help=translated_help;
     if(japanese_font_&&pending_graphics_.text_language==TextLanguage::japanese){
         if(!notice_.empty()){
             if(auto translated=japanese_menu_text(notice_);!translated.empty())
@@ -33,11 +42,11 @@ std::pair<std::string,std::optional<unsigned>> OptionsController::settings_messa
             return {wrap_japanese_menu_text(translated,width,size,lines),japanese_font_};
         }
     }
-    if(!notice_.empty())return {wrap_settings_message(notice_,font,width,size,lines),{}};
+    if(!notice_.empty())return {wrap_settings_message(italian_label(notice_),font,width,size,lines),{}};
     if(page_==Page::microphone&&!microphone_error_.empty())
         return {wrap_settings_message("Microphone unavailable: "+microphone_error_,font,width,size,lines),{}};
     if(row_==0&&(page_==Page::sound||page_==Page::microphone))
-        return {wrap_settings_message(help,font,width,size,lines-1)+"\nLeft / Right: choose device.",{}};
+        return {wrap_settings_message(help,font,width,size,lines-1)+"\n"+italian_label("Left / Right: choose device."),{}};
     return {wrap_settings_message(help,font,width,size,lines),{}};
 }
 std::vector<OptionsController::SettingsRow> OptionsController::settings_rows()const{
@@ -50,6 +59,7 @@ std::vector<OptionsController::SettingsRow> OptionsController::settings_rows()co
         {"GRAPHICS",{},"Balance image quality and performance.\nCompare changes in the scene."},
         {"MICROPHONE",{},"Choose your microphone and check its live level.\nAdjust gain while speaking normally."},
         {panel?"RETURN TO GAME":"BACK",{},panel?"Close Settings and resume the game.":"Return to the title screen."}};
+    const bool in_italian=pending_graphics_.text_language==TextLanguage::italian;
     if(page_==Page::display){std::vector<SettingsRow> rows{
         {"DISPLAY MODE",pending_graphics_.mode==WindowMode::windowed?"Windowed":pending_graphics_.mode==WindowMode::borderless?"Borderless":"Fullscreen","Windowed, Borderless or Fullscreen.\nChanges apply and save immediately."},
         {"RESOLUTION",std::to_string(pending_graphics_.width)+" x "+std::to_string(pending_graphics_.height),(pending_graphics_.mode==WindowMode::borderless||(pending_graphics_.mode==WindowMode::fullscreen&&platform::profile().fullscreen_render_resolution))?"Choose the game's rendering resolution.\nThe game fills the display.":"Choose a resolution for this monitor.\nChanges apply immediately."},
@@ -57,8 +67,20 @@ std::vector<OptionsController::SettingsRow> OptionsController::settings_rows()co
         {"ASPECT RATIO",pending_graphics_.aspect_ratio==AspectRatio::automatic?"Auto":aspect_ratio_name(pending_graphics_.aspect_ratio),"4:3, 16:9 or match the display.\nBlack bars preserve the selected view."},
         {"RESTORE DEFAULTS",{},"Restore display settings only.\nGraphics quality stays unchanged."},
         {"BACK",{},back}};
-        if(japanese_font_)rows.insert(rows.begin()+4,{"TEXT LANGUAGE",pending_graphics_.text_language==TextLanguage::japanese?"Japanese":"English",
+        if(japanese_font_)rows.insert(rows.begin()+4,{"TEXT LANGUAGE",pending_graphics_.text_language==TextLanguage::japanese?"Japanese":pending_graphics_.text_language==TextLanguage::italian?"Italiano":"English",
+            pending_graphics_.text_language==TextLanguage::italian?"Testi, sottotitoli e comandi vocali\nin italiano.":
+            pending_graphics_.text_language==TextLanguage::english&&pending_graphics_.rio_libera&&english_rio_installed()?"Menus, subtitles, voice commands and Rio.\nThe spoken voice is set under Audio.":
             "Choose the language of menus and prompts.\nVoice and command languages are separate."});
+        if(japanese_font_)rows.insert(rows.begin()+5,{in_italian?"RIO LIBERA":"FREE RIO",pending_graphics_.rio_libera?"On":"Off",
+            pending_graphics_.text_language==TextLanguage::italian?"Parla con Rio con parole tue.\nNo: il gioco com'era.":
+            !english_rio_installed()?"Its English files are missing:\nthe game stays the original one.":
+            pending_graphics_.text_language!=TextLanguage::english||pending_graphics_.command_language!=CommandLanguage::english?"Talk to Rio in your own words.\nIt needs English texts and commands.":
+            "Talk to Rio in your own words.\nOff: the original game."});
+        if(japanese_font_)rows.insert(rows.begin()+6,{in_italian?"RIO PARLA DA SOLA":"RIO SPEAKS FIRST",pending_graphics_.rio_iniziativa?"On":"Off",
+            pending_graphics_.text_language==TextLanguage::italian?"Ogni tanto, se taci, comincia lei.\nNo: parla solo se le parli.":
+            "If you are silent, Rio may speak first.\nOff: only when spoken to."});
+        if(names_offered())rows.insert(rows.begin()+7,{in_italian?"NOMI DELLE COSE":"NAMES OF THINGS",pending_graphics_.rio_nomi?"On":"Off",
+            (in_italian?"Tieni premuto ":"Hold ")+binding_label(settings_->bindings.keyboard[unsigned(InputAction::names)])+(in_italian?": i nomi delle cose\nche puoi usare da qui. No: mai.":": the names of the things\nyou can use from here. Off: never.")});
         if(platform::profile().fullscreen_only)rows.erase(rows.begin());
         return rows;
     }
@@ -103,7 +125,7 @@ std::vector<OptionsController::SettingsRow> OptionsController::settings_rows()co
         {"MICROPHONE DEVICE",short_device(device),device},
         {"MICROPHONE GAIN",std::to_string(pending_graphics_.devices.microphone_gain)+"%","Speak normally and watch Input Level.\nLeft / Right: gain in 5% steps. 100%: normal.\nLower gain if the meter says Too Loud."}};
         if(japanese_commands_)
-            rows.push_back({"COMMAND LANGUAGE",pending_graphics_.command_language==CommandLanguage::japanese?"Japanese":"English",
+            rows.push_back({"COMMAND LANGUAGE",pending_graphics_.command_language==CommandLanguage::japanese?"Japanese":pending_graphics_.command_language==CommandLanguage::italian?"Italiano":"English",
                 "Choose the language you speak.\nEnglish is used in unsupported scenes."});
         rows.push_back({"RESTORE DEFAULTS",{},"Restore the microphone and command language."});
         rows.push_back({"BACK",{},back});

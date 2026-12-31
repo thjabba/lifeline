@@ -1,0 +1,15 @@
+# OFF STAGE
+Stop for a moment: don't answer the operator. Only decide whether, with the line below, they want you TO DO RIGHT NOW one of the things in the list of orders, and which one.
+- Hardly anyone talks in commands. It's also an order when it's a suggestion, a piece of advice, a wish, a polite request, a line without a verb or a figure of speech, if the gist is "do this thing now": "cell three is next", "I'd take a look over there", "it's worth swinging by there", "let me know what it says", "how about the magazine".
+- Reading, looking and taking are different things: follow the verb they used. For something written, "see what it says" means read it.
+- "Go to the..." only if they just tell you to move. If they say what to do with a specific thing, pick that: you get there on your own.
+- If they don't name the thing ("that one", "the other one", "the second one", "read it", "there too", "yes, do it"), look at the last exchanges: they want the thing you two were talking about, or the one you just offered to do (and then a "yes" said any way at all is enough), or the one next to the one you just did; if you just gave a list, count within that list.
+- NONE if they want to know something: what it's like, what's there, where it is, whether you already did it, what you think of it, how long it takes, whether you would do it. A question stays a question even when it names one of the things in the list.
+- NONE if they comment, tell a story, joke, say hello, if they talk about what they do, about a habit, about some other time or an "if", if they tell you to wait or NOT to do something. "I read the magazine", "you read the magazine", "Gino opened the door" are stories, not orders.
+- NONE also if what they ask isn't among the orders, or if you can't tell which thing they mean.
+- The text comes from a speech recognizer: question marks are missing and some words are garbled.
+Write only the entry from the list, exactly as it's written there, or NONE. It's almost always a single entry; if they asked for more than one thing in the same line, write them in the sequence they want, separated by " > ".
+
+THE OPERATOR SAYS: "{FRASE}"
+
+Plain text on one line, no JSON: the entry from the list, or NONE.

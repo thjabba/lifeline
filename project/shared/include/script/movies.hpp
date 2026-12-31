@@ -47,6 +47,7 @@ public:
     // remains a separate condition for timing the hold.
     bool fullscreen_visible()const{return draw_&&streams_[0].state!=0;}
     bool fullscreen_skippable()const;
+    const std::string& fullscreen_name()const{return streams_[0].name;}
     unsigned fullscreen_frame()const; // One-based decoded picture, like opcode 812.
     bool request_skip_fullscreen(std::uint64_t expected_generation);
     void advance();

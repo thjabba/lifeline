@@ -1,0 +1,26 @@
+# innocui.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'ordini_innocui.json'
+===
+=
+>>>
+<<< _leggi
+'innocui.json'
+===
+=
+>>>
+<<< _leggi
+'non e\' della scena %d'
+===
+=
+>>>
+<<< _distinte
+'gioco.json'
+===
+=
+>>>
+<<< scegli
+'ordini innocui della scena %s non si leggono (%r): ogni ordine vorra\' una conferma'
+===
+=
+>>>

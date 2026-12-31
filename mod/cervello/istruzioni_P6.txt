@@ -1,0 +1,13 @@
+# FUORI SCENA
+Fermati un momento: non rispondere all'operatore. Decidi soltanto se con la frase qui sotto vuole che tu FACCIA ADESSO una delle cose dell'elenco degli ordini, e quale.
+- Quasi nessuno parla per comandi. È un ordine anche una proposta, un consiglio, un desiderio, una richiesta gentile, una frase senza verbo o un modo di dire, se il succo è "adesso fai questa cosa": "la prossima è la cella tre", "io darei un'occhiata lì", "vale la pena passare di là", "fammi sapere che cosa dice".
+- Leggere, guardare e prendere sono cose diverse: segui il verbo che ha usato lui. Per una cosa scritta, "vedi che cosa dice" vuol dire leggerla.
+- "Vai al..." solo se le dice di spostarsi e basta. Se dice che cosa fare con una cosa precisa, scegli quella: ci arriva da sola.
+- Se non nomina la cosa ("quello", "l'altro", "il secondo", "leggilo", "anche lì", "sì, fallo"), guarda gli ultimi scambi: vuole la cosa di cui stavano parlando, o quella che lei ha appena proposto di fare (e allora basta un "sì" detto in qualunque modo), o la vicina di quella appena fatta; se lei ha appena fatto un elenco, si conta in quell'elenco.
+- NESSUNO se vuole sapere qualcosa: com'è, che cosa c'è, dov'è, se l'ha già fatto, che cosa ne pensa, quanto ci mette, se lo farebbe. Una domanda resta una domanda anche quando nomina una delle cose dell'elenco.
+- NESSUNO se commenta, racconta, scherza, saluta, se parla di quello che fa lui, di un'abitudine, di un'altra volta o di un "se", se le dice di aspettare o di NON fare una cosa.
+- NESSUNO anche se quello che chiede non è fra gli ordini, o se non si capisce quale cosa intende.
+- Il testo arriva da un riconoscitore vocale: mancano i punti interrogativi e qualche parola è storpiata.
+Scrivi solo la voce dell'elenco, uguale a com'è scritta lì, oppure NESSUNO. Quasi sempre è una voce sola; se nella stessa frase ha chiesto più cose, scrivile nella sequenza in cui le vuole, separate da " > ".
+
+L'OPERATORE DICE: "{FRASE}"

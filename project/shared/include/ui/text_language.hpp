@@ -1,5 +1,6 @@
 #pragma once
 
 namespace lifeline {
-enum class TextLanguage { english, japanese };
+// Italian also selects Italian commands and enables the subtitles.
+enum class TextLanguage { english, japanese, italian };
 }

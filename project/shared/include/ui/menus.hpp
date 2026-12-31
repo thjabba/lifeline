@@ -5,6 +5,7 @@
 #include <string_view>
 #include "platform/bindings.hpp"
 #include "app/config.hpp"
+#include "app/rio_language.hpp"
 
 namespace lifeline {
 struct MenuSettings {
@@ -57,12 +58,16 @@ private:
     void refresh_panel();
     std::pair<std::string,std::optional<unsigned>> settings_message(std::string_view help,float width,float size,unsigned lines)const;
     std::optional<unsigned> localized_font(std::string& text)const;
+    std::string italian_label(std::string text)const;
     struct SettingsRow {std::string label,value,help;};
     std::vector<SettingsRow> settings_rows()const;
     void open(Page);
     bool select_fullscreen_resolution();
     void select_window_resolution();
     unsigned row_count() const;
+    // The names of the things exist only with the free Rio: without them these pages are as they were.
+    bool names_offered()const{return japanese_font_&&pending_graphics_.rio_libera&&(pending_graphics_.text_language==TextLanguage::italian||rio_language(pending_graphics_)=="en");}
+    unsigned action_count()const{return names_offered()?input_action_count:unsigned(InputAction::names);}
     void reveal_selection();
 public:
     OptionsController(const OptionsAssets&,MenuSettings&,AppConfig graphics={},SDL_DisplayID display=0,Layout layout=Layout::full_screen,std::size_t japanese_voices=0,bool japanese_commands=false,const AssetDirectory* data=nullptr);

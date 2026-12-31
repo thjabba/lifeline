@@ -308,6 +308,16 @@ public:
     void advance_skeletal_attachments(std::span<const math::Matrix4>);
     void command_owner(std::function<void(State*)> callback){command_owner_=std::move(callback);}
     void command_input(int value){command_input_=value;}
+    // Read only: the event this command would start now, -1 for none.
+    int action_for(int command)const{return automatic_commands_&&actor_commands_enabled_?actions_.event(route_mode_,routes_.segment(),command):-1;}
+    bool automatic_commands()const{return automatic_commands_&&actor_commands_enabled_;}
+    // 0 standing, 1 walking, 2 running, 4 crouched, 5 seated, 7 changing.
+    int route_mode()const{return route_mode_;}
+    bool travelling()const{return navigation_target_.has_value()||actor_motion_.moving();}
+    bool clip_finished()const{return actor_cursor_&&!actor_cursor_->playing();}
+    struct PlayingClip {unsigned id=0,mode=1;float speed=.5f;};
+    PlayingClip playing_clip()const{return {actor_clip_,actor_cursor_?actor_cursor_->mode():1u,actor_cursor_?actor_cursor_->speed():.5f};}
+    void gesture(unsigned id,unsigned mode,float speed,float blend){animate(id,mode,speed,blend);}
     // Keeps a completed object's final pose visible while an authored close-up
     // finishes. A same-clip restart is applied when the owning view closes.
     void hold_completed_object_animation(unsigned object,bool hold);

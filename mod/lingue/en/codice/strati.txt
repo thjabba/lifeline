@@ -1,0 +1,276 @@
+# strati.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'scheda'
+===
+=
+>>>
+<<< 
+'successo'
+===
+=
+>>>
+<<< 
+'operatore'
+===
+=
+>>>
+<<< 
+'chi_sei'
+===
+=
+>>>
+<<< 
+'non_racconti'
+===
+=
+>>>
+<<< 
+'# DOVE SEI'
+===
+'# WHERE YOU ARE'
+>>>
+<<< 
+"# L'OPERATORE"
+===
+'# THE OPERATOR'
+>>>
+<<< 
+'# CHI SEI'
+===
+'# WHO YOU ARE'
+>>>
+<<< 
+'# DI TE'
+===
+'# ABOUT YOU'
+>>>
+<<< 
+'# QUELLO CHE NON RACCONTI'
+===
+"# WHAT YOU DON'T TELL"
+>>>
+<<< 
+'# LA STANZA'
+===
+'# THE ROOM'
+>>>
+<<< dati
+'ANTICIPAZIONI_momenti.json'
+===
+=
+>>>
+<<< dati
+'fatti_di_rio.jsonl'
+===
+=
+>>>
+<<< dati
+'fatti_mondo.jsonl'
+===
+=
+>>>
+<<< dati
+'ANTICIPAZIONI_strati.jsonl'
+===
+=
+>>>
+<<< dati
+'ANTICIPAZIONI_consulto.json'
+===
+=
+>>>
+<<< _sentito
+'voce'
+===
+=
+>>>
+<<< _sentito
+'filmato'
+===
+=
+>>>
+<<< _sentito
+'flag'
+===
+=
+>>>
+<<< _sentito
+'stato'
+===
+=
+>>>
+<<< momenti_aperti
+'voce'
+===
+=
+>>>
+<<< momenti_aperti
+'filmato'
+===
+=
+>>>
+<<< scelti
+'argomento:'
+===
+=
+>>>
+<<< scelti
+'successo'
+===
+=
+>>>
+<<< scelti
+'oltre il tetto, lasciato fuori: '
+===
+=
+>>>
+<<< 
+'mostri'
+===
+=
+>>>
+<<< 
+r'\bmostr(?:o|i|ic\w*|uos\w*)\b'
+===
+r'\bmonster\w*'
+>>>
+<<< 
+'terra'
+===
+=
+>>>
+<<< 
+r'\bterra\b'
+===
+r'\bearth\b'
+>>>
+<<< 
+r'\bterra\b|\bsulla terra\b'
+===
+r'\bearth\b'
+>>>
+<<< testi
+'vesti'
+===
+=
+>>>
+<<< testi
+'%s: la frase da togliere non c\'e\''
+===
+=
+>>>
+<<< testi
+r'(?m)^se: .*$'
+===
+=
+>>>
+<<< testi
+'sai'
+===
+=
+>>>
+<<< testi
+'modi'
+===
+=
+>>>
+<<< testi
+r'(?m)^se: (?!@)(.*)$'
+===
+=
+>>>
+<<< testi
+'se: '
+===
+=
+>>>
+<<< testi
+r'(?m)^voce: *(\d+)'
+===
+=
+>>>
+<<< testi
+'voce'
+===
+=
+>>>
+<<< testi
+'subito'
+===
+=
+>>>
+<<< testi
+'se: %s\nsai: %s\n%sstrato: %s\n\n'
+===
+=
+>>>
+<<< testi
+'modi: %s\n'
+===
+=
+>>>
+<<< testi
+'%s: argomento nuovo senza "parole"'
+===
+=
+>>>
+<<< 
+'STA-011'
+===
+=
+>>>
+<<< 
+'Operatore: ci sono piante lì?'
+===
+'Operator: are there any plants in there?'
+>>>
+<<< 
+'Operatore: a me manca il mare\nPiatto: Anche a me manca il mare.\nRio: Il mare? Qui fuori c\'è solo il vuoto. Un filo meno balneabile.\n'
+===
+'Operator: i miss the ocean\nFlat: I miss the ocean too.\nRio: The ocean? Out here there\'s just the void. Not much of a beach.\n'
+>>>
+<<< 
+'Operatore: ma le guardie dove sono finite'
+===
+'Operator: so where did all the guards go'
+>>>
+<<< esempi
+r'(?m)^%s\nPiatto:.*\nRio:.*\n?'
+===
+r'(?m)^%s\nFlat:.*\nRio:.*\n?'
+>>>
+<<< vesti
+'vesti'
+===
+=
+>>>
+<<< vesti
+'OGG-005'
+===
+=
+>>>
+<<< vesti
+'la tuta corazzata da combattimento, la pistola, il mitra'
+===
+'the armored combat suit, the gun, the machine gun'
+>>>
+<<< 
+'monitor_room'
+===
+=
+>>>
+<<< 
+'cerchi'
+===
+=
+>>>
+<<< orecchio
+'ANTICIPAZIONI_orecchio.tsv'
+===
+=
+>>>
+<<< 
+r'\bmostr\w*'
+===
+r'\bmonster\w*'
+>>>

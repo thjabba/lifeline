@@ -1,0 +1,386 @@
+# motore_locale.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'gemma31'
+===
+=
+>>>
+<<< 
+'gemma12'
+===
+=
+>>>
+<<< 
+'top_p'
+===
+=
+>>>
+<<< 
+'top_k'
+===
+=
+>>>
+<<< posto
+'id_slot'
+===
+=
+>>>
+<<< Lavoro.annulla
+'nuova'
+===
+=
+>>>
+<<< Lavoro.controlla
+'tempo'
+===
+=
+>>>
+<<< _job
+'kernel32'
+===
+=
+>>>
+<<< _job.Esteso
+'base'
+===
+=
+>>>
+<<< _job.Esteso
+'io'
+===
+=
+>>>
+<<< _job
+'job di Windows non creato'
+===
+=
+>>>
+<<< memoria_video
+'nvidia-smi'
+===
+=
+>>>
+<<< memoria_video
+'--query-gpu=memory.free,memory.total'
+===
+=
+>>>
+<<< memoria_video
+'--format=csv,noheader,nounits'
+===
+=
+>>>
+<<< Server.riga
+'modelli.conf'
+===
+=
+>>>
+<<< Server.riga
+'modello sconosciuto: '
+===
+=
+>>>
+<<< Server.accendi
+'-np'
+===
+=
+>>>
+<<< Server.accendi
+'-cram'
+===
+=
+>>>
+<<< Server.accendi
+'-md'
+===
+=
+>>>
+<<< Server.accendi
+'llama'
+===
+=
+>>>
+<<< Server.accendi
+'llama-server.exe'
+===
+=
+>>>
+<<< Server.accendi
+'manca il file '
+===
+=
+>>>
+<<< Server.accendi
+'-ngl'
+===
+=
+>>>
+<<< Server.accendi
+'-fa'
+===
+=
+>>>
+<<< Server.accendi
+'-fit'
+===
+=
+>>>
+<<< Server.accendi
+'-lm'
+===
+=
+>>>
+<<< Server.accendi
+'dio'
+===
+=
+>>>
+<<< Server.accendi
+'--jinja'
+===
+=
+>>>
+<<< Server.accendi
+'--no-ui'
+===
+=
+>>>
+<<< Server.accendi
+'--offline'
+===
+=
+>>>
+<<< Server.accendi
+'--host'
+===
+=
+>>>
+<<< Server.accendi
+'--port'
+===
+=
+>>>
+<<< Server.accendi
+'modello.log'
+===
+=
+>>>
+<<< Server.accendi
+'wb'
+===
+=
+>>>
+<<< Server.accendi
+'il modello non e\' entrato nel job: non lo lascio acceso'
+===
+=
+>>>
+<<< Server.pronto
+'/health'
+===
+=
+>>>
+<<< _legge
+'POST'
+===
+=
+>>>
+<<< _legge
+'/v1/chat/completions'
+===
+=
+>>>
+<<< _legge
+'Content-Type'
+===
+=
+>>>
+<<< _legge
+'Connection'
+===
+=
+>>>
+<<< _legge
+'application/json'
+===
+=
+>>>
+<<< _legge
+'close'
+===
+=
+>>>
+<<< _legge
+'il modello ha risposto %d: %s'
+===
+=
+>>>
+<<< _legge
+'replace'
+===
+=
+>>>
+<<< _righe
+'lavoro'
+===
+=
+>>>
+<<< _righe
+'il modello non risponde: %s'
+===
+=
+>>>
+<<< _righe
+'replace'
+===
+=
+>>>
+<<< _righe
+'data: [DONE]'
+===
+=
+>>>
+<<< _righe
+'riga del modello illeggibile'
+===
+=
+>>>
+<<< _righe
+'error'
+===
+=
+>>>
+<<< _righe
+'errore del modello: '
+===
+=
+>>>
+<<< _righe
+'risposta interrotta'
+===
+=
+>>>
+<<< chiedi
+'messages'
+===
+=
+>>>
+<<< chiedi
+'stream'
+===
+=
+>>>
+<<< chiedi
+'stream_options'
+===
+=
+>>>
+<<< chiedi
+'max_tokens'
+===
+=
+>>>
+<<< chiedi
+'cache_prompt'
+===
+=
+>>>
+<<< chiedi
+'include_usage'
+===
+=
+>>>
+<<< chiedi
+'type'
+===
+=
+>>>
+<<< chiedi
+'json_schema'
+===
+=
+>>>
+<<< chiedi
+'strict'
+===
+=
+>>>
+<<< chiedi
+'schema'
+===
+=
+>>>
+<<< chiedi
+'lavoro'
+===
+=
+>>>
+<<< chiedi
+'sente'
+===
+=
+>>>
+<<< chiedi
+'si'
+===
+=
+>>>
+<<< chiedi
+'forse'
+===
+=
+>>>
+<<< chiedi
+'basso'
+===
+=
+>>>
+<<< chiedi
+'medio'
+===
+=
+>>>
+<<< chiedi
+'alto'
+===
+=
+>>>
+<<< chiedi
+'"umore"'
+===
+=
+>>>
+<<< chiedi
+'"dico"'
+===
+=
+>>>
+<<< chiedi
+'scritti'
+===
+=
+>>>
+<<< 
+r'"gesto"\s*:\s*"[^"\\]*"'
+===
+=
+>>>
+<<< Corsa.__init__
+'lavoro'
+===
+=
+>>>
+<<< Corsa._sente
+', "ricorda": ""}'
+===
+=
+>>>
+<<< Corsa.aspetta
+'scritti'
+===
+=
+>>>
+<<< Corsa.butta
+'buttata'
+===
+=
+>>>

@@ -1,0 +1,799 @@
+# diario.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+r"\bricord\w*|\bdiment\w*|\b(?:cosa|che) (?:abbiamo|hai|avete|avevi|avevamo) (?:gia )?(?:fatto|visto|trovato|scoperto|letto|preso|combinato|controllato|guardato)|\b(?:cosa|che) (?:e|era) (?:gia )?(?:successo|capitato|accaduto)|\bfinora\b|\bfin qui\b|\briassu\w*|\bprima (?:cosa|che cosa|hai|abbiamo)\b|\b(?:cosa|che) (?:hai|abbiamo) .{0,25}\bprima\b|\bgia (?:fatto|visto|stat[aoi]|letto|preso|guardato|controllato)\b"
+===
+r"\bremember\w*|\bforg[eo]t\w*|\brecall\b|\bwhat (?:have|had|did|all did) (?:we|you|i) (?:\w+ )?(?:done|do|did|seen|see|found|find|discover\w*|read|taken|take|check\w*|look\w*|figure\w*)\b|\bwhat (?:has |had |all )?(?:\w+ )?happened\b|\b(?:so|thus) far\b|\b(?:until|till|up to) now\b|\brecap\b|\bsum (?:it |things |everything )?up\b|\bsummar\w*|\bwhat did (?:we|you) .{0,25}\b(?:before|first|earlier|last)\b|\balready (?:done|do|did|seen|see|been|read|taken|take|look\w*|check\w*)\b|\b(?:did|have) (?:you|we) already\b"
+>>>
+<<< 
+r"\b(?:hai|avevi|abbiamo) (?:\w+ ){0,2}?(?:detto|letto|pronunciat\w*|recitat\w*|risposto)\b|\b(?:quali|che) (?:erano|parole|frase)\b|\ble parole\b|\bpass ?w\w*\b|\bparola d' ordine\b|\b(?:ripeti|ridimmi|ridillo|ripetimi)\b|\bcosa (?:ti )?(?:ha|aveva|diceva)\b[^?]{0,20}\b(?:voce|port[ae]|altoparlant\w*)\b"
+===
+r"\b(?:did|have|had) (?:you|we) (?:\w+ ){0,2}?(?:say|said|read|pronounce\w*|recite\w*|answer\w*|reply|replied)\b|\byou (?:just |had |have )?(?:said|read out|recited|pronounced)\b|\b(?:the|those|which|exact|what) (?:\w+ )?(?:words|phrase|sentence)\b|\bpass ?(?:word|phrase)s?\b|\b(?:repeat|say (?:it|that|them) again|tell me again)\b|\bwhat (?:did|does|was) .{0,20}\b(?:voice|doors?|speakers?|loudspeaker\w*|intercom)\b"
+>>>
+<<< 
+r"\bnon (?:ho|avevo) (?:mai )?(?:detto|letto|pronunciato|recitato) (?:niente|nulla|nessuna|una parola|alcuna)|\bnon (?:mi ricordo|ricordo|so) (?:di aver|cosa ho|che cosa ho)\b|\bnon l' ho (?:mai )?(?:dett|lett)\w+|\bnon ho parlato\b"
+===
+r"\bi (?:did not|have not|had not|never) (?:\w+ )?(?:say|said|read|recite\w*|pronounce\w*) (?:anything|any|a (?:single )?word|it|that|nothing)\b|\bi (?:said|read) nothing\b|\bi do not (?:\w+ )?(?:remember|recall|know) (?:saying|reading|what i (?:said|read))\b|\bi (?:did not|never) (?:speak|spoke|talk)\b"
+>>>
+<<< 
+r"\b(?:mostr|creatur|scontr|combatt|batta?gli|lott|nemic|bestia|bestion)\w*|\b(?:hai|abbiamo|ti ha|mi hai) (?:uccis|ammazz|sparat|colpit|ferit|salvat|battut)\w*|\bferit[aeo]\b|\bspar(?:ato|avi|avo)\b|\bpaura (?:hai avuto|avevi)|\bquanti colpi\b"
+===
+r"\b(?:monsters?|creatures?|fight\w*|fought|battles?|combat|enem(?:y|ies)|beasts?)\b|\b(?:you|we|it|i|they) (?:\w+ )?(?:kill|killed|shot|shoot|hit|hurt|wounded|saved?|beat|defeat\w*)\b|\b(?:wounded|injured|wounds?)\b|\bwere you (?:\w+ )?(?:scared|afraid|terrified)\b|\bhow many (?:shots|bullets|rounds|times)\b"
+>>>
+<<< 
+r"\b(?:cosa|che) (?:c' ?era|c' ?e|diceva|dice|dicevano|dicono|hai letto) ?(?:scritto)?|\bscritt[oaie]\b|\blett[oaie]\b|\bparlava(?:no)?\b|\bdi (?:cosa|che) parla(?:va)?\b"
+===
+r"\bwhat (?:was|is|does|did|do) .{0,25}?\b(?:written|say|says|said)\b|\bwrit(?:ten|ing)\b|\bread\b|\btalk(?:s|ed|ing)? about\b|\bwhat (?:was|is) it about\b"
+>>>
+<<< piatta
+'Mn'
+===
+=
+>>>
+<<< forma
+'take '
+===
+=
+>>>
+<<< forma
+'look in '
+===
+=
+>>>
+<<< forma
+'look at '
+===
+=
+>>>
+<<< forma
+'search '
+===
+=
+>>>
+<<< forma
+'walk'
+===
+=
+>>>
+<<< forma
+'run'
+===
+=
+>>>
+<<< pulito
+r'@c[0-9a-fA-F]{8}\d?|@[a-z]{1,2}-?\d+|\|'
+===
+=
+>>>
+<<< voci
+'voices.tsv'
+===
+=
+>>>
+<<< voci
+'voci_consulto.tsv'
+===
+=
+>>>
+<<< scritto
+'appunto'
+===
+=
+>>>
+<<< scritto
+'leggi'
+===
+=
+>>>
+<<< scritto
+'leggendo hai detto: «%s»'
+===
+'reading it you said: «%s»'
+>>>
+<<< scritto
+'sulla pagina c\'è: «%s»'
+===
+'on the page it says: «%s»'
+>>>
+<<< _ricordi
+'stanze'
+===
+'stanze_en'
+>>>
+<<< _ricordi
+'ricordi.json'
+===
+=
+>>>
+<<< _in_scontro
+'os_btl'
+===
+=
+>>>
+<<< quanto
+'pochi secondi'
+===
+=
+>>>
+<<< quanto
+'una ventina di secondi'
+===
+=
+>>>
+<<< quanto
+'circa mezzo minuto'
+===
+=
+>>>
+<<< quanto
+'circa un minuto'
+===
+=
+>>>
+<<< quanto
+'circa un minuto e mezzo'
+===
+=
+>>>
+<<< quanto
+'circa %s minuti'
+===
+=
+>>>
+<<< quanto
+'due'
+===
+=
+>>>
+<<< quanto
+'tre'
+===
+=
+>>>
+<<< quanto
+'quattro'
+===
+=
+>>>
+<<< quanto
+'cinque'
+===
+=
+>>>
+<<< quando
+'un attimo fa'
+===
+=
+>>>
+<<< quando
+'poco fa'
+===
+=
+>>>
+<<< quando
+'qualche minuto fa'
+===
+=
+>>>
+<<< quando
+'una mezz\'ora fa'
+===
+=
+>>>
+<<< quando
+'circa un\'ora fa'
+===
+=
+>>>
+<<< quando
+'ore fa'
+===
+=
+>>>
+<<< volte
+'una volta'
+===
+=
+>>>
+<<< volte
+'%s volte'
+===
+=
+>>>
+<<< volte
+'due'
+===
+=
+>>>
+<<< volte
+'tre'
+===
+=
+>>>
+<<< volte
+'quattro'
+===
+=
+>>>
+<<< volte
+'cinque'
+===
+=
+>>>
+<<< volte
+'sei'
+===
+=
+>>>
+<<< volte
+'sette'
+===
+=
+>>>
+<<< volte
+'otto'
+===
+=
+>>>
+<<< volte
+'nove'
+===
+=
+>>>
+<<< volte
+'dieci'
+===
+=
+>>>
+<<< Diario.leggi
+'rb'
+===
+=
+>>>
+<<< Diario.leggi
+'replace'
+===
+=
+>>>
+<<< Diario.leggi
+'senza_passato'
+===
+=
+>>>
+<<< Diario.scene
+'stato'
+===
+=
+>>>
+<<< Diario.scene
+'scena'
+===
+=
+>>>
+<<< Diario.flag
+'stato'
+===
+=
+>>>
+<<< Diario.flag
+'flag'
+===
+=
+>>>
+<<< Diario.ordini
+'ordine'
+===
+=
+>>>
+<<< Diario.scontri
+'scontro'
+===
+=
+>>>
+<<< Diario.scontro
+'un mostro'
+===
+'a monster'
+>>>
+<<< Diario.scontro
+'%s mostri'
+===
+'%s monsters'
+>>>
+<<< Diario.scontro
+'due'
+===
+'two'
+>>>
+<<< Diario.scontro
+'tre'
+===
+'three'
+>>>
+<<< Diario.scontro
+'quattro'
+===
+'four'
+>>>
+<<< Diario.scontro
+'cinque'
+===
+'five'
+>>>
+<<< Diario.scontro
+'%s%s contro %s, %s'
+===
+'%s%s against %s, %s'
+>>>
+<<< Diario.scontro
+'Scontro'
+===
+'Fight'
+>>>
+<<< Diario.scontro
+'vinto'
+===
+=
+>>>
+<<< Diario.scontro
+'perso'
+===
+=
+>>>
+<<< Diario.scontro
+': l\'hai ucciso'
+===
+': you killed it'
+>>>
+<<< Diario.scontro
+': li hai uccisi tutti'
+===
+': you killed them all'
+>>>
+<<< Diario.scontro
+': ne hai uccisi %s'
+===
+': you killed %s of them'
+>>>
+<<< Diario.scontro
+': è finita male'
+===
+': it ended badly'
+>>>
+<<< Diario.scontro
+': è finito'
+===
+': it\'s over'
+>>>
+<<< Diario.scontro
+'durata'
+===
+=
+>>>
+<<< Diario.scontro
+', è durato '
+===
+', it lasted '
+>>>
+<<< Diario.scontro
+'ferite'
+===
+=
+>>>
+<<< Diario.scontro
+' Non ti ha mai toccata.'
+===
+' It never touched you.'
+>>>
+<<< Diario.scontro
+' Ti ha colpita %s%s.'
+===
+' You got hit %s%s.'
+>>>
+<<< Diario.scontro
+', e hai rischiato di morire'
+===
+', and you almost died'
+>>>
+<<< Diario.scontro
+', e ti ha fatto molto male'
+===
+', and it hurt you badly'
+>>>
+<<< Diario.scontro
+', e ti ha fatto male'
+===
+', and it hurt'
+>>>
+<<< Diario.scontro
+', ma niente di grave'
+===
+', but nothing serious'
+>>>
+<<< Diario.scontro
+' Nel mezzo ti sei curata con %s.'
+===
+' In the middle of it you healed yourself with %s.'
+>>>
+<<< Diario.scontro
+'una capsula'
+===
+'one capsule'
+>>>
+<<< Diario.scontro
+'%d capsule'
+===
+'%d capsules'
+>>>
+<<< Diario.scontro
+' Gli ordini di lui, dal più ripetuto: '
+===
+' The operator\'s orders, from the most repeated: '
+>>>
+<<< Diario.scene_parlate
+'ordine'
+===
+=
+>>>
+<<< Diario.scene_parlate
+'scena'
+===
+=
+>>>
+<<< Diario.scene_parlate
+'scontro'
+===
+=
+>>>
+<<< Diario.scene_parlate
+'morta'
+===
+=
+>>>
+<<< Diario.scene_parlate
+'voce'
+===
+=
+>>>
+<<< Diario.dette_da_lei
+'voce'
+===
+=
+>>>
+<<< Diario.detto_prima
+'questa'
+===
+'these'
+>>>
+<<< Diario.detto_prima
+'questo'
+===
+'those'
+>>>
+<<< Diario.detto_prima
+'quella'
+===
+'there'
+>>>
+<<< Diario.detto_prima
+'quello'
+===
+'where'
+>>>
+<<< Diario.detto_prima
+'dalla'
+===
+'about'
+>>>
+<<< Diario.detto_prima
+'della'
+===
+'which'
+>>>
+<<< Diario.detto_prima
+'davanti'
+===
+'front'
+>>>
+<<< Diario.detto_prima
+'erano'
+===
+'would'
+>>>
+<<< Diario.detto_prima
+'quali'
+===
+'exact'
+>>>
+<<< Diario.detto_prima
+'detto'
+===
+'spoke'
+>>>
+<<< Diario.detto_prima
+'letto'
+===
+'reading'
+>>>
+<<< Diario.detto_prima
+'parole'
+===
+'words'
+>>>
+<<< Diario.detto_prima
+'prima'
+===
+'before'
+>>>
+<<< Diario.detto_prima
+'stanza'
+===
+'again'
+>>>
+<<< Diario.detto_prima
+'adesso'
+===
+'right'
+>>>
+<<< Diario.detto_prima
+'stata'
+===
+'could'
+>>>
+<<< Diario.detto_prima
+'fatto'
+===
+'doing'
+>>>
+<<< Diario.detto_prima
+'quando'
+===
+'while'
+>>>
+<<< Diario.detto_prima
+'tu'
+===
+'you'
+>>>
+<<< Diario.detto_prima
+'la voce'
+===
+'the voice'
+>>>
+<<< Diario.detto_prima
+'Le parole dette davvero ad alta voce, in ordine, %s (%s): %s. Quelle con "tu" le hai dette tu: se te lo chiede, ridille.'
+===
+'The words really said out loud, in order, %s (%s): %s. The ones marked "you" were said by you: if they ask, say them again.'
+>>>
+<<< Diario.ultime_sue
+'Nell\'ultima scena, %s (%s), hai detto ad alta voce: %s.'
+===
+'In the last scene, %s (%s), you said out loud: %s.'
+>>>
+<<< Diario.passato
+'Scontri finora: %d.'
+===
+'Fights so far: %d.'
+>>>
+<<< Diario.passato
+' È il primo, e finora l\'unico.'
+===
+' It\'s the first one, and the only one so far.'
+>>>
+<<< Diario.passato
+'In questa stanza, in ordine, lui ti ha fatto fare: '
+===
+'In this room, in order, the operator had you: '
+>>>
+<<< Diario.passato
+'. L\'ultima cosa: '
+===
+'. The last thing: '
+>>>
+<<< Diario.passato
+'Prima sei stata qui: %s.%s'
+===
+'Before this you were here: %s.%s'
+>>>
+<<< Diario.dialoghi
+'ordine'
+===
+=
+>>>
+<<< Diario.dialoghi
+'voce'
+===
+=
+>>>
+<<< Diario.dialoghi
+'lui: "%s" - tu: "%s"'
+===
+'operator: "%s" - you: "%s"'
+>>>
+<<< Diario.dialoghi
+'Nei vostri primi discorsi: '
+===
+'In your first conversations: '
+>>>
+<<< persone
+'scheda'
+===
+=
+>>>
+<<< persone
+'ANTICIPAZIONI_persone.json'
+===
+=
+>>>
+<<< incontrate
+'Chi avete incontrato: '
+===
+'Who you two have met: '
+>>>
+<<< nominate
+'chiede'
+===
+=
+>>>
+<<< nominate
+'re'
+===
+=
+>>>
+<<< 
+r"(?:(?:a|ad|con|di|da|il|lo|la|l'|al|alla|del|della|dal|dalla|col|signor|signora|direttore|capitano|povero|povera|vecchio|premier) )*"
+===
+=
+>>>
+<<< 
+r"(?:{N})(?P<buco>(?: \w+'?){0,5}?) (?:(?:e|sta|sara|stara|resta|stia|sia) (?:(?:ancora|gia|sicuramente|di sicuro|certo|per fortuna|comunque|proprio) )*(?:viv[oa]|bene|benissimo|meglio|al sicuro|in salvo|in giro|da qualche parte)\b|"
+         r"(?:sta|stara) (?!riposando|marcendo)\w+(?:ando|endo)\b|(?:arrivera|tornera|verra|ci raggiung\w+|ci aiut\w+|ci dara|(?:ci|mi|ti) aspetta|puo aiutarci|ci puo aiutare|se la cav\w+|lo sapra|la sapra)\b)"
+===
+=
+>>>
+<<< 
+r"\b(?P<buco>)(?:(?:cerco|cerchiamo|cercare|cercheremo|trovo|troviamo|trovare|troveremo|trovero|ritroviamo|ritroveremo|ritrovare|avviso|avvisiamo|avvisare|avvertiamo|avvertire|chiedo|chiediamo|chiedere|chiederlo|chiedilo|chiediamolo|"
+         r"aspetto|aspettiamo|aspettare|raggiungiamo|raggiungere|salviamo|salvare|salveremo|parlo|parliamo|parlare|parlero|chiamo|chiamiamo|chiamare)|(?:e|sara|sia) (?:ancora )?viv[oa]) "
+===
+=
+>>>
+<<< 
+r"(?:{N})(?! (?:mort|in quel|cosi|senza))"
+===
+=
+>>>
+<<< 
+r"(?:{N})(?P<buco>(?: \w+'?){0,5}?) (?:(?:e|sara|sia) (?:(?:gia|ormai|proprio|davvero|purtroppo|sicuramente|di sicuro) )*(?:mort[oa]|spacciat[oa]|stat[oa] (?:uccis|ammazzat|divorat|mangiat|sbranat)[oa])\b|non c' e piu\b|non ce l' ha fatta\b|"
+          r"ci ha lasciat[oi]\b|riposi in pace\b|(?:l'|lo|la) (?:ho|ha|hanno|abbiamo|avete) (?:uccis|ammazzat|divorat|mangiat|sbranat)[oa]\b)"
+===
+=
+>>>
+<<< 
+r"\b(?P<buco>)(?:(?<!l' )(?<!lo )(?<!la )(?:ho|ha|hanno|abbiamo|avete) (?:uccis|ammazzat|divorat|mangiat|sbranat)[oa]|e mort[oa]|pace all' anima|cadavere|corpo|funerale|morte|vendicare) "
+===
+=
+>>>
+<<< 
+r"\b(?:non|nemmeno|neanche|se|fosse|fossi|era|erano|magari|volevo|voleva|dovevo|avrei|avrebbe|potevo|vorrei|prima|senza|mai|finche|credevo|pensavo)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:forse|spero|speriamo|penso|credo|non so|chissa|puo darsi|secondo me|probabil\w+|immagino|temo|sara|stara)\b"
+===
+=
+>>>
+<<< _dice
+'buco'
+===
+=
+>>>
+<<< 
+'padre'
+===
+=
+>>>
+<<< 
+'madre'
+===
+=
+>>>
+<<< 
+'mostro_umano'
+===
+=
+>>>
+<<< 
+'moglie'
+===
+=
+>>>
+<<< 
+'mio padre'
+===
+'my father'
+>>>
+<<< 
+'mia madre'
+===
+'my mother'
+>>>
+<<< 
+'mostro umano'
+===
+'human monster'
+>>>
+<<< 
+'moglie del premier'
+===
+'the prime minister s wife'
+>>>
+<<< sorte
+r"^(?:(?:no|si|beh|mah|ma|e(?! (?:mort|viv|stat|in|al|gia|ancora))|certo|tranquillo|operatore|purtroppo) )+"
+===
+r"^(?:(?:no|nah|yes|yeah|well|so|but|and|sure|relax|do not worry|operator|sadly|unfortunately|of course|oh) )+"
+>>>
+<<< sorte
+'morto'
+===
+=
+>>>
+<<< sorte
+': non c\'è più, e lo sai. Non parlarne come se fosse in vita.'
+===
+': dead, and you know it. Don\'t talk as if they were alive.'
+>>>
+<<< sorte
+'mostro'
+===
+=
+>>>
+<<< sorte
+': ormai è un mostro, e lo sai. Non parlarne come se fosse quella di prima.'
+===
+': a monster by now, and you know it. Don\'t talk as if they were still the person they were.'
+>>>
+<<< sorte
+'vivo'
+===
+=
+>>>
+<<< sorte
+': per quello che sai è in vita. Non parlarne come se non ci fosse più.'
+===
+': alive, as far as you know. Don\'t talk as if they were gone.'
+>>>
+<<< sorte
+'ignota'
+===
+=
+>>>
+<<< sorte
+r'viv[oa]|bene|al sicuro|in salvo'
+===
+r'\b(?:alive|well|fine|okay|ok|all right|alright|safe|good|survived|made it)\b'
+>>>
+<<< sorte
+': che fine abbia fatto non lo sai. Non darlo per certo, né in bene né in male.'
+===
+': what became of them you don\'t know. Don\'t state it as certain, one way or the other.'
+>>>
+<<< 
+r"\b(?:cosa|che|quello che) (?:e che )?(?:ti |vi |ci )?(?:ha|aveva|hanno|avevano) (?:mai |gia )?(?:detto|raccontato|risposto|chiesto|spiegato)\b|\b(?:cosa|che) (?:ti |vi |ci )?diceva\b|\bdi (?:cosa|che) avete parlato\b|\b(?:sue|le) (?:ultime )?parole\b|\bcom' e andata con\b"
+===
+r"\bwhat (?:\w+ )?(?:did|has|had|does) .{0,25}?\b(?:say|said|tell|told|answer\w*|ask\w*|explain\w*|mention\w*)\b|\bwhat (?:\w+ ){0,3}?(?:told|said to|asked) you\b|\bwhat did you (?:two |guys )?talk about\b|\b(?:his|her|their|last|final|s) (?:last |final |exact )?words\b|\bhow did it go with\b"
+>>>
+<<< parole_di
+'voce'
+===
+=
+>>>
+<<< parole_di
+'%s ti ha detto, parola per parola: %s. Riferiscilo con parole tue, senza rifare la sua voce.'
+===
+'%s told you, word for word: %s. Pass it on in your own words, without imitating their voice.'
+>>>
+<<< parole_di
+'%s: non ci hai ancora parlato. Non inventare che cosa ti ha detto.'
+===
+'%s: you haven\'t talked with them yet. Don\'t make up what they told you.'
+>>>

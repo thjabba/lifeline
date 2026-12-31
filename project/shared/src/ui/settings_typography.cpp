@@ -118,7 +118,11 @@ unsigned add_settings_caption_font(FlashMovie& movie,unsigned body_font){
 }
 std::string settings_caption(std::string value){
     const auto dimension=value.find(" x ");
-    for(auto& c:value)c=char(std::toupper(static_cast<unsigned char>(c)));
+    for(auto& c:value){
+        c=char(std::toupper(static_cast<unsigned char>(c)));
+        // Accented letters of the Italian texts: lower case 0xA1.., capitals 0xA7..
+        if(const auto code=static_cast<unsigned char>(c);code>=0xa1&&code<=0xa6)c=char(code+6);
+    }
     if(dimension!=std::string::npos)value[dimension+1]='x';
     return value;
 }

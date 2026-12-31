@@ -56,6 +56,8 @@ public:
     // simultaneous exhibit-door switches). Only modal standalone choices
     // own input exclusively. Script speech-enable gates still apply.
     bool blocks_speech()const{return active_&&standalone_&&type_!=5;}
+    // An ON/OFF switch of the scene. The exhibit door gives it nine updates.
+    bool timed_switch()const{return active_&&!standalone_&&(type_==1||type_==2);}
     int state()const{return state_;}
     int type()const{return type_;}
     int selection()const{return selection_;}

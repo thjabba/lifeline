@@ -19,6 +19,7 @@ class MenuInput {
     bool fixed_navigation_=false;
     bool analog_navigation_=false;
     bool any_button_=false;
+    bool press_confirms_=false,confirm_spent_=false;
     std::array<int,2> direction_{};
     std::array<std::uint64_t,2> next_repeat_{};
     std::unique_ptr<SDL_Gamepad,decltype(&SDL_CloseGamepad)> gamepad_{nullptr,SDL_CloseGamepad};
@@ -33,6 +34,9 @@ public:
     void event(const SDL_Event&,std::uint64_t now,bool any_button=false);
     std::vector<MenuAction> take(std::uint64_t now);
     void reset();
+    // A switch that must be pressed in time answers when the button goes down, as
+    // on the console; its release then does nothing.
+    void press_confirms(bool value){press_confirms_=value;}
     void discard_confirmation(){std::erase(actions_,MenuAction::confirm);}
     void fixed_navigation(bool value){if(value!=fixed_navigation_){reset();fixed_navigation_=value;}}
     void analog_navigation(bool value){if(value!=analog_navigation_){reset();analog_navigation_=value;}}

@@ -55,5 +55,5 @@ SpeechBackendConfiguration speech_backend_configuration(){
 void speech_backend_configuration(SpeechBackendConfiguration value){
     std::scoped_lock lock(configuration_mutex);configured=std::move(value);
 }
-const char* speech_backend_name(SpeechBackendKind){return "Original";}
+const char* speech_backend_name(SpeechBackendKind kind){return kind==SpeechBackendKind::italian?"Italian":"Original";}
 }

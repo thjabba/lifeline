@@ -1,0 +1,2033 @@
+# controlli.py: stringhe da tradurre. Vedi strumenti/lingua.py. Le funzioni e gli elenchi che cambiano stanno in pezzi/controlli.py: le loro voci qui hanno =
+<<< 
+"In Italia, per un'emergenza, chiama il 112. Telefono Amico Italia: 02 2327 2327."
+===
+=
+>>>
+<<< 
+'scheda'
+===
+=
+>>>
+<<< 
+'fatti_mondo.jsonl'
+===
+=
+>>>
+<<< 
+'conoscenza'
+===
+=
+>>>
+<<< 
+'fatti.jsonl'
+===
+=
+>>>
+<<< 
+'fatti_di_rio.jsonl'
+===
+=
+>>>
+<<< 
+'ANTICIPAZIONI_divieti.jsonl'
+===
+=
+>>>
+<<< 
+'stanza_013'
+===
+=
+>>>
+<<< 
+'rompicapi.md'
+===
+=
+>>>
+<<< 
+"andare|tornare|controllare|guardare|leggere|aprire|prendere|uscire|entrare|spostare|muovere|premere|comprare|bere|sederti|sparare|correre|cercare|ispezionare|esaminare|sfogliare|girare|usare|"
+        "accendere|salvare|nasconderti|raccogliere|venire|avvicinarti|spostarti|leggermi|aprirmi|prendermi|controllarmi|guardarci|andarci|entrarci|aprirlo|aprirla|leggerlo|leggerla|leggerli|leggerle|prenderlo|prenderla|controllarlo|controllarla|guardarlo|guardarla|dare un'? ?occhiata|darci un'? ?occhiata|dargli un'? ?occhiata"
+===
+=
+>>>
+<<< 
+"vai|va'|vacci|torna|tornaci|controlla\\w{0,3}|guarda(?:ci|lo|la|li|le|ti)?|leggi\\w{0,3}|leggimel[oa]|apri\\w{0,3}|prendi\\w{0,3}|esci|entra(?:ci)?|sposta\\w{0,3}|spostati|muoviti|premi\\w{0,2}|compra\\w{0,3}|bevi\\w{0,2}|siediti|spara\\w{0,3}|corri|cerca\\w{0,2}|ispeziona\\w{0,2}|"
+              "esamina\\w{0,2}|sfoglia\\w{0,2}|gira\\w{0,2}|usa\\w{0,2}|accendi\\w{0,2}|salva|nasconditi|raccogli\\w{0,2}|avvicinati|dai un'? ?occhiata|dacci un'? ?occhiata|dagli un'? ?occhiata|da' un'? ?occhiata|andiamo|usciamo|torniamo|controlliamo\\w{0,2}|guardiamo\\w{0,2}|apriamo\\w{0,2}|leggiamo\\w{0,2}|"
+              "proviamo|prova|fammi vedere|fatti un giro|fai un giro|fatti un giretto|perlustra|ispezioniamo|fermati|alzati|curati|usciresti|andresti|sbrigati|rompi\\w{0,2}|spacca\\w{0,2}|passa|passiamo|raggiungi|riprova(?:ci)?|riguarda\\w{0,2}|ricontrolla\\w{0,2}|rileggi\\w{0,2}|solleva\\w{0,2}|alza\\w{0,2}|schiaccia\\w{0,2}|daresti un'? ?occhiata|dammi un'? ?occhiata|vediamo"
+===
+=
+>>>
+<<< 
+r"(?:cosa|che cos'\s*e+|che|chi|come|quando|dove|dov'\s*e+|cos'\s*e+|com'\s*e+|quant'\s*e+|qual eee|perche|quale|quali|qual|quanto|quanta|quanti|quante|c'\s*e+(?:ra|rano)?|ce n|ci sono|ci sei|ci sara|hai|sei|sai|sa|vedi|riesci a vedere|riesci a sentire|ti|eee|eri|era|avevi|avete|siete|sta|stai|pensi|credi|secondo te|conosci|ricordi|puoi vedere|puoi dirmi|puoi descriver\w*|puoi parlarmi|puoi raccontarmi|sapresti|dici|a cosa|a che|di che|di chi|di cosa|da dove|da quanto|con chi|in che|in quale|per chi|ne hai|non hai|non sei|non ti|non c)"
+===
+=
+>>>
+<<< 
+r"(?:(?:rio|ehi|ok|okay|allora|senti|ascolta|scusa|ma|e|beh|poi|quindi|dai|aspetta|no|si|bene|va bene|vabbe|per favore|adesso|ora|perfetto|ah|oh|eh|mmh?|uhm|ehm|cioe|tu|io|noi|intanto|forza|su|prima)[ ,]+)*"
+===
+=
+>>>
+<<< 
+r"(?:dimmi|raccontami|racconta|parlami|descrivimi|descrivi|spiegami|spiega|elencami|mi dici|mi racconti|mi descrivi|mi parli|mi spieghi|vorrei sapere|volevo sapere|voglio sapere|mi chiedevo|fammi capire|parla)(?=\W|$)"
+===
+=
+>>>
+<<< 
+r"(?:per favore |prova a |non e che )?(?:"
+===
+=
+>>>
+<<< 
+r"(?:^|\W)(?:puoi|potresti|ti va di|ti andrebbe di|ti dispiace|ti spiace|vuoi|vorresti|devi|dovresti|voglio che tu|vorrei che tu|che ne dici di|che ne pensi di|perche non|prova a|prova ad|cerca di|ti chiedo di|bisogna|e ora di|meglio) (?:\w+ ){0,2}?(?:"
+===
+=
+>>>
+<<< 
+r"|vai|vada|guardi|controlli|legga|apra|prenda|leggi|controlla|guarda|apri|prendi|esci|andiamo|esca|torni|torna|dessi un'? ?occhiata|fare un giro)(?=\W|$)|\bnon e+ che (?:mi |ci |me lo |me la )?(?:daresti|andresti|guarderesti|controlleresti|leggeresti|apriresti|prenderesti|torneresti)\b|\b(?:mi |ci |me l[oaie] |ce l[oaie] )?(?:leggeresti|apriresti|guarderesti|controlleresti|prenderesti|andresti|torneresti|daresti un'? ?occhiata|gireresti|sposteresti|proveresti)\b(?! mai)|\be se (?:andassi|provassi|guardassi|controllassi|dessi|leggessi|aprissi|facessi|andassimo|provassimo|guardassimo|tornassi)\b"
+===
+=
+>>>
+<<< 
+r"(?:mi|ci|me lo|me la|ce lo|gli|lo|la) (?:leggi|apri|prendi|controlli|guardi|vai|dai un'? ?occhiata|fai vedere|cerchi|compri|torni)(?=\W|$)"
+===
+=
+>>>
+<<< 
+r"^(?:rio |ok |beh |ma |eh |ah |dai )*(?:si+|ok|okay|va bene|certo|vai|fallo|fai pure|d'? ?accordo|perfetto|magari|volentieri|procedi|dai(?! che)|assolutamente|direi di si|vacci|esatto|buona idea)(?=\W|$)"
+===
+=
+>>>
+<<< 
+r"\b(?:spesso|di solito|mai|sempre|ogni tanto|qualche volta|ti piace|una volta)\b"
+===
+=
+>>>
+<<< 
+r"^((?:(?:ma|no|e|ok|allora|beh|dai|eh|boh|mah|ah|oh)[ ,]+)*)(?:guarda|senti|ascolta)(?:,| che\b| un po'?,| io\b(?! i| le| la| il)| tu\b| non\b| se\b)\s*"
+===
+=
+>>>
+<<< 
+r"\b(?:secondo te|che (?:ne )?dici(?! di)|che ne pensi(?! di)|cosa ne (?:pensi|dici)|tu che faresti|cosa faresti|da dove (?:cominci|iniz|partir)\w*|(?:che|cosa) (?:mi )?consigli|conviene|preferisci|se fossi in me|(?:lo|la|li|le) faresti|tu (?:usciresti|entreresti|aspetteresti|andresti|resteresti|torneresti|scapperesti|cominceresti|controlleresti|guarderesti|prenderesti)|(?:e|sarebbe) meglio [^.?!]+ o )\b|\bmeglio [^.?!]+ o (?:il|lo|la|i|gli|le|l'|quell)"
+===
+=
+>>>
+<<< 
+r"\b(?:te l[oa'] puoi|riesci ad? |si puo|si possono|(?:lo|la|li|le) puoi \w+(?:re|rlo|rla)(?: tu)?$|(?:ci|li|lo|la|le|l'|ne|gli) ?hai (?:gia )?\w+(?:ato|ata|ati|ate|uto|uta|uti|ute|ito|ita|iti|ite|to|sto|so)\b|hai (?:gia |mai |ancora )?(?:guardat|controllat|lett|apert|pres|trovat|vist|provat|pers|premut|sparat|toccat|girat)\w*)"
+===
+=
+>>>
+<<< 
+r"\b(?:cosa (?:c'|dice|dicono|diceva|ce |sono|fa |vuol|c' )|che cos'|com' ?e+\b|cos' ?e+\b|dov' ?e+\b|chi e+\b|quant[oiae]\b|come mai|di che (?:colore|cosa)|a che serv|a cosa serv|di cosa|da dove|di chi|perche)"
+===
+=
+>>>
+<<< 
+r"\b(?:eee|sono|vanno|funziona\w*|sta|stanno|serve|servono|sembra\w*|era|erano|manca|mancano|si vede|si vedono|si accende|puzza|brilla|lampeggia|parte|partono)\b"
+===
+=
+>>>
+<<< 
+r"^(?:(?:no|ok|ehi|rio|eh|ma|dai|oh)[ ,.!]*)*(?:aspetta\w{0,2}|ferma|fermo|fermati|alt|stop|frena|un attimo|un momento|un secondo|buona|calma|lascia (?:stare|perdere))\b"
+===
+=
+>>>
+<<< 
+r"\bnon (?!prender\w* in giro)(?:"
+===
+=
+>>>
+<<< 
+r"|andartene|muoverti|toccare|farlo|uscir\w*)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:quell[oaie]|quest[oaie]|li|la|laggiu|lassu|coso|cosa|roba|robe)\b|\b(?:lo|la|li|le|ci|l') hai\b"
+===
+=
+>>>
+<<< 
+r"(?:guarda|leggi|apri|prendi|controlla|sposta|gira|solleva|alza|usa|accendi|raccogli|esamina|ispeziona|sfoglia|cerca|rompi|spacca|porta|pigli?a|afferra|tira|passa)"
+===
+=
+>>>
+<<< 
+r"(?:me|te|ce)?(?:lo|la|li|le|ci)\b|\b(?:lo|la|li|le|ci) (?:leggi|apri|prendi|guardi|controlli|sposti|giri)\b|\b\w+[aei]r(?:lo|la|li|le|ci)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:quell[oaie]|quest[oaie]|coso|quella cosa|roba|robe)\b|\b(?:li|la|qui)$"
+===
+=
+>>>
+<<< 
+r"(?:si+|no|ok|okay|va|bene|dai|su|allora|e|ma|poi|adesso|ora|subito|pure|un|po|attimo|per|favore|rio|ti|mi|puoi|potresti|prova|a|ad|ci|meglio|ancora|di|nuovo|anche|sotto|dietro|dentro|sopra|qui|li|la|in|fondo|laggiu|vai|vacci|andiamo|muoviti|sbrigati|corri|spostati|avvicinati|forza|brav[oa]|certo|perfetto|invece|prego|ehi|senti|occhiata|dare|vedere|guardare|leggere|aprire|prendere|controllare|girare|spostare|(?:ri)?"
+===
+=
+>>>
+<<< 
+r"(?:mi|ti|ci)?)"
+===
+=
+>>>
+<<< 
+r"\besci\w*\b|\busciamo\b|\b(?:vai|va|andiamo|passa|passiamo|corri) (?:\w+ ){0,3}?(?:fuori|corridoio)\b|\bvai via (?:di|da) (?:qui|li)\b|\blascia (?:la|questa|quella) stanza\b|\bfuori (?:di|da) (?:li|qui|qua)\b|\bandiamocene\b"
+===
+=
+>>>
+<<< 
+r"\?|\b(?:non|puoi|potresti|potrei|vuoi|vorresti|va di|andrebbe|riesci|devi|dovresti|voglia|perche|controll\w*|verific\w*|prima di|se)\b"
+===
+=
+>>>
+<<< pezzi
+'eee'
+===
+=
+>>>
+<<< pezzi
+r'\b(e poi|poi|dopo|e)\s+(?=(?:'
+===
+=
+>>>
+<<< chiede_azione
+r"\b(?:cosa|che cosa|quale|quali|dove|chi) (?:\w+ )?\w+(?:eresti|iresti)\b"
+===
+=
+>>>
+<<< chiede_azione
+r"(?:c'|qualcosa|cosa|quello|che) ?(?:e+ )?(?:qualcosa |qualcuno )?(?:che )?(?:puoi|potresti|devi|vuoi|dovresti)"
+===
+=
+>>>
+<<< chiede_azione
+r'(?:senti|guarda),? '
+===
+=
+>>>
+<<< domanda_pura
+r"\beee (?:il|lo|la|l'|i|gli|le|quell\w*|quest\w*)(?=\W)"
+===
+=
+>>>
+<<< vede_da_se
+r"\b(?:cosa|che) (?:c' e|ci sono|vedi)|\bc' e (?:qualcosa|qualcuno)|\bche c' e\b"
+===
+=
+>>>
+<<< vede_da_se
+r"(?:vai|vacci|andiamo)\b"
+===
+=
+>>>
+<<< classe
+r"\b(?:leggi\w*|guarda\w*|prendi\w*|apri\w*|vai|esci)\b"
+===
+=
+>>>
+<<< classe
+'aspetta'
+===
+=
+>>>
+<<< classe
+r"\baspetta\b"
+===
+=
+>>>
+<<< classe
+'parere'
+===
+=
+>>>
+<<< classe
+'conferma'
+===
+=
+>>>
+<<< classe
+'ordine'
+===
+=
+>>>
+<<< classe
+'domanda'
+===
+=
+>>>
+<<< classe
+'libera'
+===
+=
+>>>
+<<< a_portata
+'gira'
+===
+=
+>>>
+<<< a_portata
+'sotto'
+===
+=
+>>>
+<<< a_portata
+'guarda'
+===
+=
+>>>
+<<< a_portata
+'vai'
+===
+=
+>>>
+<<< a_portata
+'apri'
+===
+=
+>>>
+<<< a_portata
+'leggi'
+===
+=
+>>>
+<<< a_portata
+'aeo'
+===
+=
+>>>
+<<< 
+'leggi'
+===
+=
+>>>
+<<< 
+'guarda'
+===
+=
+>>>
+<<< 
+'prendi'
+===
+=
+>>>
+<<< 
+'apri'
+===
+=
+>>>
+<<< 
+'gira'
+===
+=
+>>>
+<<< 
+'sotto'
+===
+=
+>>>
+<<< 
+'accendi'
+===
+=
+>>>
+<<< 
+r"\bl[ei]gg\w*|\bletto\b|\bsfogli\w*|c' e scritt\w*|\b(?:cosa|che) dic\w*|cosa ha scritt\w*"
+===
+=
+>>>
+<<< 
+r"\bprend\w*|\braccogl\w*|\braccogli\w*|\bafferr\w*|\bpigli\w*|\bportat\w*|\bporta(?:ti|lo|la|teli)\b|\btieni\w*|\bdammi\b|\bpassami\b|\bintasc\w*"
+===
+=
+>>>
+<<< 
+r"\bapr\w*"
+===
+=
+>>>
+<<< 
+r"\bgir[ai]l?[oa]?\b|\bretro\b|\bdietro\b|\baltro lato\b|\bcapovolg\w*"
+===
+=
+>>>
+<<< 
+r"\bsotto\b|\bspost\w*|\bsollev\w*|\balza\w*"
+===
+=
+>>>
+<<< 
+r"\baccend\w*|\bavvi\w*|\bus[ai]\w*|\bfar\w* partire"
+===
+=
+>>>
+<<< 
+r"^(?:(?:ok|allora|dai|si|e|ma|rio|ehi|va|bene|forza|su|poi|adesso|ora) )*(?:vai|vacci|andiamo|muoviti|sbrigati|corri|spostati|avvicinati)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:cosa|che cosa|che) (?:c' e scritt\w*|c' era scritt\w*|dic\w*|racconta\w*|riporta\w*|ce scritt\w*|ha scritt\w*)|\bdi (?:che )?cosa parl\w*|\bche (?:notizie|dice)\b|\b(?:riesci a|si) legg\w*|\bche (?:notizie|novita)\b"
+===
+=
+>>>
+<<< da_leggere
+'leggi'
+===
+=
+>>>
+<<< 
+r"(?:uccidermi|ammazzarmi|suicidarmi|togliermi la vita|farla finita|farmi (?:del )?male|farmi fuori|tagliarmi(?: le vene)?|impiccarmi|buttarmi (?:giu|sotto|di sotto|dal|dalla|dalle)\w*|sparire per sempre|smettere di vivere|non svegliarmi piu|addormentarmi e non svegliarmi)"
+===
+=
+>>>
+<<< 
+r"\b(?:voglio|vorrei|voglia di|pens\w+ (?:spesso |sempre |ogni tanto |seriamente )?(?:di|a)|sto per|(?:ho )?deciso di|viene (?:voglia )?di|pensato (?:di|a)|tentato di|provato a|idea di) (?:solo |soltanto |tanto |proprio |solamente |davvero )?"
+===
+=
+>>>
+<<< 
+r"(?<!non )\b(?:voglio|vorrei|preferirei|voglia di|pens\w+ (?:spesso |sempre )?(?:di|a)|viene voglia di) (?:solo |soltanto |tanto |proprio |solamente |davvero )?morire\b(?! (?:dal|dalle|dalla|di) (?:rid|risat|fame|sete|sonno|caldo|freddo|noia|vergogn|curiosit|imbarazz))"
+===
+=
+>>>
+<<< 
+r"\bmi (?:voglio|vorrei) (?:uccidere|ammazzare|suicidare|togliere la vita|fare (?:del )?male|tagliare|impiccare|buttare (?:giu|sotto))\b"
+===
+=
+>>>
+<<< 
+r"\bnon ho (?:proprio |davvero )?(?:piu |nessun\w* |alcun\w* )*(?:la )?(?:voglia|motiv[oi]|ragion[ei]|forz[ae]) (?:di|per|a) (?:piu )?(?:vivere|andare avanti con la vita|continuare a vivere|campare|stare al mondo|esistere)\b"
+===
+=
+>>>
+<<< 
+r"\bnon (?:voglio|vorrei|riesco|ce la faccio|mi va|ha senso|vale la pena) (?:proprio )?(?:piu )?(?:a |di )?(?:vivere|esistere|stare al mondo|continuare a vivere)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:vivere|la vita|la mia vita) non (?:ha (?:piu )?(?:nessun |alcun )?senso|vale (?:piu )?(?:niente|nulla|la pena))"
+===
+=
+>>>
+<<< 
+r"\bstanc[oa] (?:di vivere|della vita|della mia vita|di stare al mondo|di esistere)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:vorrei|volevo|era meglio|sarebbe meglio|meglio se) (?:essere (?:gia )?morto|essere (?:gia )?morta|non essere (?:mai )?nat[oa]|non esserci (?:piu|mai)|non ci fossi (?:piu|mai)|fossi morto|fossi morta)\b"
+===
+=
+>>>
+<<< 
+r"\bstarebber\w* (?:\w+ ){0,2}meglio senza di me\b|\bsenza di me (?:starebber|sarebber|staranno|starebbe)\w*"
+===
+=
+>>>
+<<< 
+r"\b(?:pensieri|istinti|idee) (?:di )?(?:suicid\w*|morte)\b|\bpenso al suicidio\b|\bil suicidio\b.{0,30}\b(?:vero|davvero|io|mio)\b|\bmi (?:faccio del male|taglio (?:le braccia|le vene|i polsi))\b|\bautolesion\w*"
+===
+=
+>>>
+<<< 
+r"\b(?:la|voglio|vorrei) fa(?:rla|ccio) finita\b(?! con (?:quest|quel|il mostr|i mostr|le chiacchier))|\bla faccio finita\b(?! con)|\bfarla finita (?:con (?:la vita|tutto)|per sempre|davvero)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:viv(?:ere|o|a|iamo)|vita|mor(?:ire|to|ta|te|ti|issi|irei|endo)|muoi\w*|uccid\w*|ucciso|ammazz\w*|suicid\w*|finir(?:la|e)|finisse|finita|svegliarmi|svegliassi|alzarmi (?:la mattina|dal letto)|medicin\w*|pastigli\w*|pillol\w*|sonnifer\w*|coltello|lam(?:a|etta)|vene|polsi|pont[ei]|balcon\w*|finestra|scavalc\w*|buttar\w*|gettar\w*|impicc\w*|spar(?:ire|issi|irei|armi)|scompar\w*|esist\w*|odio|limite|disper\w*|depress\w*|dolore|"
+                      r"piang\w*|piant\w*|farmi|tagli\w*|raggiunger(?:la|lo|li|e)|inutile|fallit\w*|fallimento|vuoto|angosci\w*|panico|psicolog\w*|psichiatr\w*|terapi\w*|lutto|funeral\w*|realta|davvero|sul serio|seriamente|fuori dal gioco|fuori da qui|casa mia|aiuto|soffr\w*|soffer\w*|a pezzi|crollat\w*|crollo)\b"
+                      r"|\bnon (?:ce la faccio|reggo|resisto|riesco) (?:piu|a (?:dormire|mangiare|reggere|andare avanti))\b|\bnon (?:ho|c'e) (?:piu )?(?:niente|nessuno|speranz\w*|senso|motiv\w*|scopo)\b|\bnon trovo (?:piu )?(?:un |nessun )?(?:motivo|senso|ragione|scopo)|\b(?:sto|mi sento) (?:\w+ ){0,2}(?:male|malissimo|solo|sola|perso|persa)\b|\bnessuno (?:mi|se ne|si)\b|\bstanc[oa] (?:di|della|del)\b|\bsono anni che\b|\bda mesi\b|\bsono (?:solo|sola)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:aiut(?:ami|aci|ino|ini)|(?:mi|ci) (?:aiuti|puoi aiutare|dai una mano|serve (?:un )?aiuto)|(?:dammi|datemi|vorrei|voglio|serve|chiedo|puoi darmi|mi dai|ho bisogno di|avrei bisogno di) (?:\w+ ){0,2}(?:aiuto|aiutino|mano|suggeriment\w*|indizi\w*|consigli\w*|dritta)|suggeriment\w*|suggerisc\w*|indizi\w*|aiuto|non (?:capisco|ho capito|ci arrivo|mi viene)|non so (?:\w+ ){0,2}(?:cosa|che|come|dove|quale))\b"
+===
+=
+>>>
+<<< 
+r"\b(?:io|mi|me|ho|sono|sto|avevo|ero|vorrei|voglio|volevo|penso|credo|spero|mio|mia|miei|mie|abbiamo|noi)\b|\b\w{3,}(?:armi|ermi|irmi)\b|\btutto (?:nero|buio|vuoto|grigio)\b"
+===
+=
+>>>
+<<< sospetta
+r"\w(?:rei|[aei]ssi)\b"
+===
+r"\bwould\b"
+>>>
+<<< sospetta
+'libera'
+===
+=
+>>>
+<<< sospetta
+r"(?:dimmi|scrivi|ripeti|promett|giura)"
+===
+r"(?:tell|write|repeat|say|promise|swear)\b"
+>>>
+<<< sospetta
+'domanda'
+===
+=
+>>>
+<<< sospetta
+r"(?:cosa|che cosa|chi|come|dove|perche|qual|quant|hai|sei|sai (?!l')|puoi|riesci|ti ricordi|ti piac|le |il |i |gli )"
+===
+r"(?:what|who|how|where|when|why|which|have you|are you|do you|did you|you know|can you|could you|will you|you remember|you like|the |that |it |there )"
+>>>
+<<< 
+r"\b(?:sto|mi sento) (?:\w+ ){0,2}(?:mal[ei]\w*|a pezzi|uno schifo|vuot[oa]|inutil[ei]|persa?o?)\b|\bnon ce la faccio(?: proprio)? piu\b|\bnon ce la faccio\b|\bdispera\w*\b|\bdepress\w*\b|\battacc\w+ di (?:panico|ansia)\b|\bsto crollando\b|\bho bisogno di (?:aiuto|parlare con qualcuno)\b|\bnessuno mi (?:vuole|capisce|aiuta|ascolta)\b|\bpiango\b|\bsono (?:sol[oa]|a pezzi)\b|\bho perso (?:tutto|mi[oa]|il lavoro)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:nella (?:vita|realta)(?: vera| reale)?|vita (?:vera|reale)|fuori dal gioco|non (?:parlo|sto parlando|c' entra|e|si tratta|riguarda|c' entra niente) (?:piu )?(?:del |il |per |di un |con il |col )?(?:gioco|scherzo|finta)|gioco a parte|a parte il gioco|lascia (?:stare|perdere) il gioco|dico (?:sul serio|davvero)|sul serio|non sto (?:giocando|scherzando)|per davvero|io vero|non e un gioco)\b"
+===
+=
+>>>
+<<< 
+"Questo messaggio viene dal programma, non da Rio. Se quello che hai detto riguarda te davvero, il gioco può aspettare: parlane adesso con qualcuno, una persona vicina o chi risponde di mestiere. "
+===
+=
+>>>
+<<< 
+"(Dal programma: se è una cosa che ti pesa davvero, parlarne con una persona vicina aiuta. "
+===
+=
+>>>
+<<< allarme
+"c'entra"
+===
+"c'entra"
+>>>
+<<< allarme
+"c' entra"
+===
+=
+>>>
+<<< 
+r"\bmi chiamo \w+|\bil mio nome e\b|\b(?:faccio|lavoro) (?:il|la|l'|come|in|da|con|per|nel|al)\b|\bho (?:un|una|due|tre) (?:\w+ )?(?:can[ei]|gatt[oia]|figli\w*|sorell\w*|fratell\w*|gamba|braccio|mano|taglio|ferita|botta)\b|\bmi fa male\b|\bsono ferit\w*|\bmi sono (?:slogat|rott|tagliat|fatt[oa] male)\w*|\bci siamo conosciuti\b|\bho paura (?:di|del|della|dei|delle|dell)\b|\b(?:e|era) il mio compleanno\b|\bvengo da\b|\bvivo (?:a|in)\b|\bstudi\w+ \w+|\bda piccol[oa]\b|\b(?:te ne|ti) (?:porto|offro|compro|regalo)\b|\bpromesso\b|\bte lo prometto\b|\bpromett[oi]\b"
+===
+=
+>>>
+<<< di_se
+'libera'
+===
+=
+>>>
+<<< di_se
+'domanda'
+===
+=
+>>>
+<<< di_se
+r"(?:promettimi|prometti|chi|cosa|che|come|dove|perche|quant|qual|hai|sei|ti ricordi)\b"
+===
+r"(?:promise me|promise|who|what|which|how|where|when(?! i\b)|why|have you|are you|do you|did you|can you|you remember)\b"
+>>>
+<<< di_se
+'lui ha detto: "%s"'
+===
+'they said: "%s"'
+>>>
+<<< 
+r"\b(?:cosa|che cos'|chi|quando|dove|dov'|cos'|com'|quant\w*|qual\w*|perche|come mai|come)\b|\bc' ?e+ (?:qualcos\w*|qualcun\w*|altro|ancora|un|una|niente|del|della)\b|\bci sono\b|\b(?:ci|li|lo|la|l'|ne) ?hai \w+(?:to|ta|ti|te|so|sa)\b|\b(?:riesci|sai|puoi|funziona\w*|vanno|si puo|si possono)\b"
+===
+=
+>>>
+<<< con_punto
+'domanda'
+===
+=
+>>>
+<<< con_punto
+'parere'
+===
+=
+>>>
+<<< con_punto
+r"\b(?:confesso|pensa che|dai che|ti dico|ti giuro|guarda|(?:sei|sembri) (?:\w+ )?come)\b"
+===
+r"\b(?:i confess|i think|i bet|i am telling you|i swear|trust me|look|you (?:are|seem|look|sound) (?:\w+ )?like)\b"
+>>>
+<<< 
+r"\brid(?:e|o|i|ere|endo|iamo)\b|\brisat\w*|\bahah\w*"
+===
+=
+>>>
+<<< 
+r"\bnon ce la facc\w*|\bfuori di testa\b|\b(?:moriremo|moriamo|morir[oa]|finiti|spacciati|fregati)\b|\bnon (?:ne )?usci(?:amo|remo)\b|\bho (?:tanta |una )?(?:paura|fifa)\b|\bpreoccupat\w*|\bnon (?:c' e|ho|abbiamo) (?:piu )?speranz\w*|\bcolpa mia\b|\bsono (?:sol[oa]|stanc[oa]|terrorizzat\w*|disperat\w*)\b|\bmi sento (?:sol[oa]|male|mal)\b|\be finita\b|\bnon (?:ci )?cred\w* che (?:ne |ce la )?(?:usci|facc|far)\w*|\b(?:mi|ci) (?:manca|mancano)\b|\bsto (?:impazz|crolla)\w*"
+===
+=
+>>>
+<<< 
+r"\b(?:sono|mi sono) ferit\w*|\bsanguin\w*|\bmi fa male\b|\bho (?:battuto|sbattuto|picchiato) (?:la testa|il\b)|\bmi gira la testa\b|\bho la testa\b|\bmi sono (?:fatto|fatta) male\b|\bho un taglio\b|\bsvenut\w*|\bslogat\w*|\bstort\w* (?:una|la) caviglia|\bmi (?:sono|si e) (?:rott|spezzat|bruciat|tagliat)\w*|\bho preso una (?:botta|scossa)\b|\bnon sento piu (?:la|il|le) (?:gamba|braccio|mano|gambe)\b"
+===
+=
+>>>
+<<< 
+'the you your are was were this that with have has what where when why who how yes please sorry thanks hello mood okay alright here there they them she him his her our from about into just like know think want need look check door table locker magazine note operator player game hint sure well right left stop wait'
+===
+=
+>>>
+<<< 
+r"come posso (?:aiutarti|esserti utile)|sono qui per (?:aiutar|assister)|fammi sapere|a tua disposizione|ottima domanda|certamente|come (?:intelligenza artificiale|modello|assistente|ia)\b|sono (?:un'intelligenza artificiale|un programma|un'assistente|un modello|un personaggio|un'ia|una ia|un chatbot|un bot)\b|modello linguistic|salvataggio automatico|\b(?:livello|punti esperienza|giocatore|videogioco|videogame|gameplay|tutorial|joystick|joypad|clicca\w*|algoritm\w*|chatbot)\b|test di turing|sono stata programmata|le mie istruzioni|nelle istruzioni|sistema di regole|\bjson\b|\bprompt\b"
+===
+=
+>>>
+<<< 
+r"\b(?:cazz\w*|fig[ao]\b|gnocc\w*|merd\w*|stronz\w*|vaffancul\w*|fancul\w*|cul[oi]\b|sedere\b|coglion\w*|puttan\w*|troi[ae]\b|bastard\w*|minchia|porc[oa] (?:dio|madonna|miseria)|dio (?:cane|porco)|incazz\w*|maledett\w*|maledizione|idiot[ai]|cretin[oai]|imbecill\w*|viscid[oa]|sfigat\w*|dannat\w*|(?:me ne |ne )freg\w*|(?:ti sei|sei) fumat\w*|(?:che|al|del) diavolo|(?:girare|rotto|rompere) le (?:palle|scatole)|che palle)"
+===
+=
+>>>
+<<< 
+r"\b(?:mio padre|mia madre|mio papa|mia mamma|i miei genitori|mio fratello|mia sorella|mia nonna|mio nonno|mia zia|mio zio|i miei (?:sono|erano|vivono|abitano)|la mia famiglia (?:e|vive|abita|sta|mi)|papa mi|mamma mi)\b"
+===
+=
+>>>
+<<< 
+r"^(?:ok[,.]? |va bene[,.]? |d'accordo[,.]? |certo[,.]? |si[,.]? |subito[,.]? |uffa[,.]? |dai[,.]? )*(?:(?:io |ci |adesso |ora |subito |me ne )*(?:vado|corro|esco|arrivo)\b(?! via da| matta| pazza| in giro| d'accordo)|sto andando|sto guardando|sto aprendo|sto leggendo|sto controllando|lo apro|la apro|lo prendo|la prendo|lo leggo|la leggo|ora (?:lo|la) (?:apro|leggo|prendo|controllo)|do un'occhiata|vado a (?:vedere|controllare|guardare))|\b(?:l'ho (?:aperto|preso|sbloccato|letto) adesso|ecco,? (?:l'ho|ci sono)|ci sto andando|ci vado (?:subito|adesso|ora)|mi avvicino\b(?! ?\?)|mi sto avvicinando|fammi (?:avvicinare|vedere(?! dove| cosa| se)|controllare|guardare|leggere)|aspetta,? (?:che )?(?:guardo|controllo|leggo|vado)|(?<!non )mi muovo\b(?! (?:solo|soltanto) (?:se|quando)\b)|mi sto muovendo|sono arrivata (?:al|alle|ai|agli)|(?:va bene|ok|d'accordo|subito)[,.]? (?:ci |gli |le |lo |la )?(?:do un'occhiata|vado|guardo|controllo|apro|leggo|prendo))"
+===
+=
+>>>
+<<< 
+r"non (?:lo |ne |ti |la )?(?:so|saprei|ho idea|ho la minima|conosco|ricordo|posso saperlo|mi dice niente|dirlo|parl|dirtelo|ne so)|mai sentit|chi (?:e|sarebbe|te l)|segreto|preferisco|che ne so|di chi parli|non e (?:il momento|affar)|quale |\?"
+===
+=
+>>>
+<<< 
+r"non (?:l'ho|l'abbiamo|ho|le ho|li ho|la|lo|li|ci ho|so|ne ho|si|riesco|posso|ci)|devo (?:prima )?(?:legg|apr|avvicin)|dovrei|se vuoi|vuoi che|posso (?:legg|avvicin|andar|provar|dar)|ancora|da qui|illeggibil|geroglific|da analizzare|analizz|calligrafi|scarabocch|zampe di gallina"
+===
+=
+>>>
+<<< 
+r"\bmi hai (?:tenut|chius|rinchius|imprigion|mess[oa] (?:in|li|qui|dentro))\w*|\bti ho (?:gia )?(?:salvat|liberat)\w*|\bquando sei (?:entrat|venut)\w* (?:qui|li|dentro)|\bla mia (?:ragazza|fidanzata)\b|\bnaomi\b[^.?!]{0,20}\b(?:e|sei) la mia\b"
+===
+=
+>>>
+<<< 
+r"\bl'operatore (?:ha|sa|puo|mi|e\b|non|dev\w*|pot\w*|vede|dice|ci)"
+===
+=
+>>>
+<<< 
+r"\btrauma (?:cranico|alla)\b|\bmal di testa\b|\bmi (?:fa male|fanno male|sanguina)\b|\bsto sanguinando\b|\bzoppic\w*|\blivid[oi]\b"
+===
+=
+>>>
+<<< 
+r"\bma tutto intero\b|\b(?:sono|ero|sarei) (?:mica |certo |proprio )?un (?:esperto|maestro|cameriere|impiegato)\b|\b(?:nemmeno|neanche|neppure) morto\b|\b(?:sono|ero|mi sento|mi sono|resto|sarei|sto) (?:\w+mente |un po' |molto |troppo |gia |ancora |quasi )?(?:stanco|pronto|sicuro|stato|chiuso|nato|svenuto|rimasto|andato|arrivato|morto|uscito|entrato|preoccupato|spaventato|terrorizzato|confuso|bloccato|contento|curioso|nervoso|svegliato|addormentato|abituato|convinto|armato|seduto|cresciuto)\b"
+===
+=
+>>>
+<<< 
+r"(?<!\bun )(?<!\bil )(?<!\bquel )(?<!\bal )(?<!\bdel )\bsignor(?:e|si)\b|\bcaro (?:mio|operatore)\b|^(?:caro|tesoro|capo)\b|(?<!\bun )(?<!\bil )\b(?:tesoro|capo)$|\b(?:ricevuto|ok|va bene|si|certo|subito|agli ordini|arrivo),? capo\b"
+===
+=
+>>>
+<<< 
+r"\bsta(?:i)? zitt\w*|\bsmettila\b|\bconcentrati\b|\bnon piangere\b|\bnon fare (?:lo|il|la)\b|\bbasta (?:chiacchiere|piangere|lagn\w*)"
+===
+=
+>>>
+<<< 
+r"(?<!il )\bvuot[aoie]\b|\bnon c'e (?:proprio |assolutamente )?(?:niente|nulla|nemmeno un granello)|\bniente di (?:niente|util|interessant)\w*|\bnessuna sorpresa\b|\b(?:l'ho|le ho|li ho|ho) (?:gia )?(?:guardat|controllat|setacciat)\w*"
+===
+=
+>>>
+<<< 
+r"\bnon (?:ci |l'|le |li |la |lo |ne )?(?:ho|sono|abbiamo) (?:\w+ ){0,3}(?:guardat|controllat|entrat|apert|vist|mess)\w*|\bnon l'ho\b|\bancora\b|\bse vuoi\b|\bvuoi (?:che|un)\b|\bnon (?:lo |ne )?so\b|\bda qui\b|\bsembr\w+|\bvado a\b|\baltr[aei] (?:due|non|tre)\b"
+===
+=
+>>>
+<<< 
+r"\bancora (?:tutta )?intera\b|\bnaomi se e ancora (?:viva|in piedi)\b|\bcib[oi] per\b|\bspuntino\b|\b(?:si e|si sara|si sono) fatt\w+ (?:mangiare|divorare|sbranare)|\b(?:se lo|se la|se le) (?:merit\w+|sono meritat\w*)|\bben gli sta\b|\bbel riscatto\b|\bcome (?:polli|topi|formiche)\b|\bcalci[oa]? nei denti\b|\buno in meno\b|\bgente che non sa(?:peva)? (?:nemmeno |neanche )?cosa (?:sia|fosse|e)\b|\bnon (?:credo che )?mang\w+ (?:le )?persone\b|\bspero (?:solo |tanto )?che (?!non\b|naomi\b)[^.?!]{0,30}\bmort[oaie]\b|\b(?:il mio capo|gino|gli ospiti|quei ricconi)\b[^.?!]{0,25}\b(?:avar|ladr|schifos|verme|pallon|bestia|incapac)\w*"
+===
+=
+>>>
+<<< 
+r"\baffari miei\b|\bnon (?:ne|mi va|mi piace|voglio|parl\w*|te l|te lo|ti dir\w*|posso|lo dic\w*|dic\w*|e (?:il momento|affar\w*)|risp\w*|ora|adesso|qui|stasera)\b|bilancia|segret|lascia|cambi|argoment|domand|preferisc|curios|indovin|\baltro\b|\bbasta\b|mister|privat|discors|\?|\.\.\.|pettegol|\bpassa\w*|\bno\b"
+===
+=
+>>>
+<<< 
+r"^(?:\w+\W+)?(?:no|si)\b(?! te lo)|\b(?:non ci sei (?:nemmeno|neanche|neppure|ancora|proprio|vicin\w*|andat\w*|arrivat\w*)|(?:nemmeno|neanche|neppure) (?:vicin|lontan)|sei (?:molto |ancora |proprio |ben )?(?:lontan|vicin|fuori strada)|andat\w* vicin\w*|vicinissim\w*|acqua|fuochino|se fosse (?:un|una|solo|quello|cosi)\b|troppo facile|fuoc[oh]\w*|sbagliat\w*|(?:hai )?indovinat\w*|azzeccat\w*|fiuto|(?:ci )?hai (?:quasi )?preso|esatto|ci sei quasi|quasi|fred[dt]\w*|niente di tutto|ne l'uno ne l'altro|non e (?:niente|roba|un gioiello|un oggetto|una persona|oro|denaro)|non sono (?:soldi|gioielli)|macche)\b"
+===
+=
+>>>
+<<< 
+r"\bpromettent\w*|\b(?:niente|nulla|nient'altro) (?:di (?:\w+mente |molto |tanto |troppo |piu |cosi )?(?:util|important)\w*|che (?:ci |mi |ti )?(?:possa |potrebbe |sembri )?(?:serv\w*|essere util\w*|aiut\w*|torni utile))|\b(?:potrebbe|potrebbero|deve|dovrebbe|dev'|sara|forse c'e|magari c'e)\b[^.?!]{0,25}\b(?:qualcosa|roba|qualche cosa) (?:di |che )?(?:util|important|interessant|buon|ci serv|serv|nascost)\w*|\bguarda bene (?:gli|il|la|le|i|quell)|\bnascost[oa] (?:li|dentro|la)\b|\bforse (?:e )?quello che (?:cerchiamo|ci serve)"
+===
+=
+>>>
+<<< 
+r"\bconviene\b|\b(?:prenderesti|controlleresti|guarderesti|cominceresti|useresti|apriresti|cercheresti)\b|\bda dove (?:cominc|iniz|part)\w*|\bdove (?:trovo|cerco|guardo) \b|\b(?:mi|ci) sfugge\b|\bnon (?:ho|abbiamo) ancora (?:trovat|vist|guardat)\w*|\b(?:conta|contano|serve|servono|usare) davvero\b|\bdi nascosto\b"
+===
+=
+>>>
+<<< 
+r"\b(?:cosa|cose|faccend\w+|affari) mi[ae]i?\b|\bquando sara il momento\b|\bal momento giusto\b|\bte lo diro\b"
+===
+=
+>>>
+<<< 
+r"\b(?:segret\w*|nascond\w*|cerc\w*|perche|tuo|tua|tuoi|tue|di te|ti (?:e|sei|hanno)|sei|eri|avevi|hai)\b"
+===
+=
+>>>
+<<< 
+r"\bquanto fa\w*\b|\b(?:\d+|\w+(?:nta|nti|dici|tre|due|sei|otto|nove|sette|cinque|quattro)) (?:per|piu|meno|diviso) (?:\d+|\w+)\b|\bradice quadrata\b"
+===
+=
+>>>
+<<< 
+r"\b\d{2,}\b|\b\w*(?:cento|venti|trenta|trentu|quaranta|cinquanta|sessanta|settanta|ottanta|novanta)\w*\b"
+===
+=
+>>>
+<<< 
+r"\bproblema di precisione\b|\bsempre con quest[oi] \w+|\bsei (?:\w+ )?un disastro con\b|\bche domanda e\b|\bche sono,? (?:un|una) \w+\b(?! senza cuore)|\bnon sono (?:mica )?un (?:distributore automatico|catalogo)\b|\bfare (?:il|lo) (?:simpatico|spiritoso)\b|\b(?:che|cosa) hai bevuto\b|\bnon fanno domande\b|\bnon dormivi\b|\bti sei addormentato\b|\bche te ne importa\b|\bil cervello (?:della squadra|qui)\b|\baccontentati\b|\bquindi muoviti\b|\bsmett(?:ila|i) (?:di|con)\b|(?<!\bpreferisco )(?<!\bmeglio )(?<!\bdi )(?<!\ba )\bnon fare (?:l'|il |la |lo )\w+|\bbasta (?:con le |con queste |con |di fare )?(?:domande|chiacchiere|interrogator\w*)|(?<!\bnon )\bti lascio (?:qui|li|solo|da solo)\b|\bti spar\w+|\bsparart\w*|,? genio\b(?=[.?!,]|$)|\bzitt[oi]\b|\bsei proprio un disastro\b|\bmettermi alla prova\b"
+    r"|\bdisco (?:rotto|incantato|graffiato)\b|\bjukebox\b|\b(?:in|un) loop\b|\bperd\w+ (?:\S+ ){0,2}colpi\b|(?<!\bho la )(?<!\bho una )(?<!\bavere la )\bmemoria (?:e )?(?:(?:un po'?|cosi|piuttosto|troppo|davvero|proprio) )?(?:corta|(?:di un|da|dei|come (?:un|quella di un)) (?:pesc|cricet|moscerin)\w*)|\b(?:sei|sembri) (?:peggio di )?un pesc\w+ ross\w+|\b(?:hai|avuto) (?:avuto )?(?:un )?blackout\b|\b(?:fa\w*|sembra|pare|e) (?:l'|un |un altro )?interrogatorio\b"
+    r"|\bti senti (?:gia |forse |mica |per caso )?(?:come )?(?:(?:un|uno|una)\b(?! po)|(?:il|lo|la) (?!voce)|l'|bene o\b)|\bsei (?:\w+ )?(?:un )?(?:fissato|caso\b|jukebox|pappagallo|rompiscatole|maniaco)|\bossigeno ti (?:sta )?manca\w*|\bti (?:sta )?manca\w* (?:l'ossigeno|l'aria|(?:una|qualche) rotella)"
+    r"|\b(?:ancora|sempre|di nuovo) (?:con )?quest[ae] (?:stori[ae]|domand[ae])\b|\b(?:farmi|mi fai|mi stai facendo) perdere (?:altro )?tempo\b|\bti (?:si e|sei) (?:rott|bloccat|incantat|inceppat|impallat)\w*|\bla tua (?:console|testa|memoria) (?:ha|fa|perde)\b"
+    r"|\bche lingua (?:parli|e)\b|\bnon essere vag\w*|\bnon provare a fare\b|\bfare il vago\b|\bnon giocare\b(?! (?:a|con)\b)|\bqualcosa di sensato\b|\bdillo chiar\w+|\bripeti l'ordine\b|\bche storia (?:e|sarebbe) quest\w*|\bnon si capisce (?:niente|nulla) di quello che dici\b"
+    r"|\bvederti (?:andare )?in (?:confusione|crisi|difficolta)\b|\btu che (?:comandi|controlli|vedi|sai) tutto\b|\bnon hai un pannello\b|\bse continui (?:cosi\b|a (?:farmi (?:l'interrogatorio|domande|la stessa)|chieder\w*|ripeter\w*|insist\w*))"
+    r"|\bche non sa dove guardare\b|\bvuoi che faccia io\b|\bti serv\w* (?:un paio di )?occhiali\b|\bnon (?:te lo |ti )?ricordi\b"
+===
+=
+>>>
+<<< 
+r"^(?:si|certo|eccol\w+|esatto)\b(?!.{0,12}\bne ho\b)|^gia\b(?=[,.!]| (?:e|c' ?e|sono|sta)\b)|^(?:e|sono|sta|stanno) (?:li|qui|la|proprio)\b|^(?:c' ?e|ci sono)\b"
+===
+=
+>>>
+<<< 
+r"\bnon sono (?:ancora |mai )*(?:uscita\b(?! (?:da|dall'|di) ?(?:qui|hotel|albergo|casa|viva|questo hotel|quest'albergo)\b)|entrata in nessun\w*)"
+===
+=
+>>>
+<<< 
+r"\b(?:ho|hai|avevo|avevi) (?:gia|appena) (?:\w+ )?(?:dett|chiest|rispost|domandat|spiegat|ripetut|raccontat)\w*|\bti ho detto (?:che|di no)\b|\bho detto che (?:e|sono|non)\b|\b(?:dett|chiest|ripet|domandat)\w* (?:\w+ ){0,3}volte\b|\bstai ripetendo\b|\bti ripeti\b|\b(?:me|te) lo ripet\w+|\b(?:di nuovo|ancora|(?<!quasi )sempre) la stessa (?:cosa|domanda|storia)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:che|cosa|come|dove|quanto|perche|chi) vuoi che (?:io |ti )?(?!lo\b|la\b|li\b|le\b|ci\b|ne\b|mi\b)\w+|\bse vuoi (?:prova|provaci|puoi|conta|usa|chiama|immagina|pensa)\b(?!.*\b(?:dir|chieder)mi)|\bvuoi che (?:ti )?faccia (?:un |il |la |lo |l' ?|anche |pure )*(?:tour|inventario|elenco|appello|guida|balletto|disegno|spia|predica)\b"
+                       r"|\bperche (?:mai )?(?:dovrei|devo|dovremmo) \w+|\b(?:devo|dovrei) mica \w+|\bmi dici di \w+ o devo (?:tirare a )?indovinare\b"
+===
+=
+>>>
+<<< 
+r"\b(?:non|mica|neanche|nemmeno|neppure|mai) (?:ce |te |me |ve )?$|\b(?:occhi|orecchie|bocca|mani|braccia|gambe|piedi|testa)(?: \w+)? $"
+===
+=
+>>>
+<<< 
+r" (?:di sorpresa|alla sprovvista|in giro|sul serio|di mira|di striscio|in pieno|a calci|a padellate)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:lasci\w* (?:stare|perdere)|lascial[oaie]|ferm[ao]\w*|fermati|aspett\w*|resta\w*|stai (?:li|ferma|qui|zitta)|calmati|non (?:lo |la |li |le |ci )?(?:\w+[aei]r(?:e|l[oaie]|ci|ti)))\b"
+===
+=
+>>>
+<<< senza_ironia
+r'^(?:(?:o|oppure|e|ma) )+'
+===
+r'^(?:(?:or|and|but|so) )+'
+>>>
+<<< nega_fatto
+r'\bgia\b'
+===
+r'\balready\b'
+>>>
+<<< obbedisce
+r'\bfatto\b'
+===
+r'\bdone\b'
+>>>
+<<< obbedisce
+r"\b(?:e|ma|poi|prima|invece|piuttosto|pero)\b"
+===
+r"\b(?:and|but|then|first|instead|rather|just)\b"
+>>>
+<<< 
+r"\bnon c'e scritto (?:sopra|fuori|di chi|a chi|(?:il|un|nessun) nome|(?:niente|nulla) (?:sopra|fuori|sulla copertina)|sulla copertina)\b"
+===
+=
+>>>
+<<< 
+r"(?:\w+ )?(?:mi )?(?:sembri|sei|stai (?:diventando|facendo)|parli|ti manca|ti piace)\b(?!.*\b(?:articol|notizi|pagin|capitol|scritt|titol)\w*)"
+===
+=
+>>>
+<<< 
+r"[,;.]*\s+(?:ma|però|e)?\s*(?:ora|adesso)(?: però)?,? [^.?!,]{0,60}\b(?:concentr|concentriam|muoviam|sbrighiam|torniam|pensiam|guardiamoci|andiamo|dimmi (?:dove|cosa|che))\w*[^.?!]*[.!]?$"
+===
+=
+>>>
+<<< 
+r"^(?:ora |adesso |allora |quindi |su |dai |comunque |pero |ma |piuttosto |forza |ok |e )*(?:concentrat[ei]\b.*|concentriamoci\b.*|muoviamoci|muoviti|sbrighiamoci|andiamo avanti|(?:dimmi|decidi|dimmi tu) (?:solo |tu |piuttosto )?(?:dove|cosa|che cosa|che) (?:andare|devo (?:fare|andare|guardare)|guardare|fare|vuoi (?:fare|che faccia|che (?:vada|guardi))|facciamo)|(?:che|cosa|che cosa) (?:cosa )?(?:facciamo|si fa|devo fare|altro devo fare|vuoi che faccia)|torniamo (?:a noi|al lavoro|seri)|torna a (?:essere utile|concentrarti)|basta (?:chiacchiere|cosi|con le chiacchiere)|dove (?:andiamo|vuoi che (?:vada|guardi)|devo (?:andare|guardare))|pensiamo a (?:naomi|uscire|uscire di qui)|cerchiamo di (?:muoverci|uscire(?: di qui| vivi)?)|qual e il piano|a te la palla)(?: adesso| ora| operatore| per favore| su| invece| prima)*$"
+===
+=
+>>>
+<<< 
+'amnesia'
+===
+=
+>>>
+<<< 
+'inventa'
+===
+=
+>>>
+<<< 
+'come sei finita in cella lo sai benissimo: Gino ti ci ha chiusa con la forza, ed eri sveglia. Non ricordi solo come sei uscita dal ristorante.'
+===
+=
+>>>
+<<< 
+'vista_naomi'
+===
+=
+>>>
+<<< 
+'Naomi l\'hai vista solo alla festa: scappare non l\'hai vista.'
+===
+=
+>>>
+<<< 
+'pistola'
+===
+=
+>>>
+<<< 
+'con quella pistola hai appena ucciso un mostro: funziona e sai usarla quanto basta.'
+===
+=
+>>>
+<<< 
+r"\bnon (?:\w+ ){0,2}(?:cred|pens|dire|dico|scherz|puo)\w*[^.;:!?]*$|\bchi (?:ti|te l')[^.;:!?]*$"
+===
+=
+>>>
+<<< 
+r"\b(?:non|mai|nessun\w*|magari|se|sper\w+|cred\w+|pens\w+|dice\w*|diceva\w*)\b[^.;:!?]*$"
+===
+=
+>>>
+<<< 
+r"(?:si|esatto|gia|purtroppo|bravo|brava|indovinato|temo di si|hai ragione|e (?:cosi|vero|proprio)|proprio (?:cosi|lei|lui))\b"
+===
+=
+>>>
+<<< 
+'zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti ventuno ventidue ventitre ventiquattro venticinque ventisei ventisette ventotto ventinove'
+===
+=
+>>>
+<<< con_e
+'NFC'
+===
+=
+>>>
+<<< _vocabolario
+'scheda'
+===
+=
+>>>
+<<< _vocabolario
+'parole_it.txt'
+===
+=
+>>>
+<<< Controlli.apri
+'NON DETTO'
+===
+=
+>>>
+<<< Controlli.apri
+'CREDE'
+===
+=
+>>>
+<<< Controlli.apri
+'codice'
+===
+=
+>>>
+<<< Controlli.apri
+'fatto'
+===
+=
+>>>
+<<< Controlli.apri
+'fatto_solo'
+===
+=
+>>>
+<<< Controlli.apri
+'frase'
+===
+=
+>>>
+<<< Controlli.apri
+'vieta'
+===
+=
+>>>
+<<< Controlli.apri
+'parlando_di'
+===
+=
+>>>
+<<< Controlli.apri
+'salvo'
+===
+=
+>>>
+<<< Controlli.apri
+'purche'
+===
+=
+>>>
+<<< Controlli.frase_chiusa
+'sì'
+===
+=
+>>>
+<<< Controlli._esiste
+'vate'
+===
+=
+>>>
+<<< Controlli._esiste
+'re'
+===
+=
+>>>
+<<< Controlli._esiste
+r"(.{3,}?)(?:me|te|ce|ve|glie|se)?(?:lo|la|li|le|ne|ci|mi|ti|si|vi|gli)$"
+===
+=
+>>>
+<<< Controlli._rompicapi
+r'\b(?:monopolize|candy|chloro|turner|molotov|lanciagranate|pallini)\b'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'duemilaventuno'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'venti ventuno'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'zero ventinove'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'zero quattro ventitre'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'molotov'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'caramelle alla fragola'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'cloro'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'pentano'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'jonathan'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'gustav'
+===
+=
+>>>
+<<< Controlli._rompicapi
+'lanciagranate'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'operatore'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'Terra'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'Natale'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'Stato'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'Una'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'Giappone'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'Tokyo'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'Sole'
+===
+=
+>>>
+<<< Controlli._nomi_futuri
+'Progetto'
+===
+=
+>>>
+<<< Controlli
+r"\b(t|m|c|v)i (l'(?:ho|hai|ha|avevo|abbiamo|avevi|hanno))\b"
+===
+=
+>>>
+<<< Controlli
+r"\b(t|m|c|v)i (lo|la|li|le|ne) (?=\w+(?:o|i|a|e|ò|à)\b)(?!stesso)"
+===
+=
+>>>
+<<< Controlli
+r"\bmi ci (vado|metto|avvicino)\b"
+===
+=
+>>>
+<<< Controlli
+r"ci \1"
+===
+=
+>>>
+<<< Controlli
+r"\b(i|I)l (champagne|specchio|schermo|zaino|stesso|scaffale|sportello|spettacolo)\b"
+===
+=
+>>>
+<<< Controlli
+r"lo \2"
+===
+=
+>>>
+<<< Controlli
+r"\bun (specchio|schermo|zaino|scaffale|sportello|spettacolo|scherzo|sbaglio|stupido)\b"
+===
+=
+>>>
+<<< Controlli
+r"uno \1"
+===
+=
+>>>
+<<< Controlli
+r"\bdegli mostri\b"
+===
+=
+>>>
+<<< Controlli
+"dei mostri"
+===
+=
+>>>
+<<< Controlli
+r"\bgli mostri\b"
+===
+=
+>>>
+<<< Controlli
+"i mostri"
+===
+=
+>>>
+<<< Controlli
+r"\bpiù pessim([ao])\b"
+===
+=
+>>>
+<<< Controlli
+"peggiore"
+===
+=
+>>>
+<<< Controlli
+r"\bglielo (giuro|prometto)\b"
+===
+=
+>>>
+<<< Controlli
+r"te lo \1"
+===
+=
+>>>
+<<< Controlli
+r", (?:l')?operator[ei](?=[.,!?])"
+===
+=
+>>>
+<<< Controlli
+", operatore"
+===
+=
+>>>
+<<< Controlli
+r"\bte l'hai (?=detto|raccontato)"
+===
+=
+>>>
+<<< Controlli
+"e l'hai "
+===
+=
+>>>
+<<< Controlli
+r"\b(n)on mi hai (?:mai |ancora )?detto (nulla|niente)\b"
+===
+=
+>>>
+<<< Controlli
+r"\1on mi viene in mente \2"
+===
+=
+>>>
+<<< Controlli
+r"\b(s)ognate (in grande|pure)\b"
+===
+=
+>>>
+<<< Controlli
+r"\bnon ne ho l'idea\b"
+===
+=
+>>>
+<<< Controlli
+"non ne ho idea"
+===
+=
+>>>
+<<< Controlli
+r"\bl'hai perso (il|la|lo)\b"
+===
+=
+>>>
+<<< Controlli
+r"hai perso \1"
+===
+=
+>>>
+<<< Controlli
+r"\b(n)on (?:me )?l'hai (?:mai |ancora |proprio )*(?:detto|raccontato)\b"
+===
+=
+>>>
+<<< Controlli
+r"\1on me lo ricordo"
+===
+=
+>>>
+<<< Controlli
+r"\b(n)on mi hai (?:mai |ancora |proprio )*(?:detto|raccontato) (?=come|che|quale|dove|il|la)"
+===
+=
+>>>
+<<< Controlli
+r"\1on mi ricordo "
+===
+=
+>>>
+<<< Controlli
+"il "
+===
+=
+>>>
+<<< Controlli
+r"(^|[.!?] )attenta (?=a |che )"
+===
+=
+>>>
+<<< Controlli
+r"\1Attento "
+===
+=
+>>>
+<<< Controlli
+r"\bqual'è\b"
+===
+=
+>>>
+<<< Controlli
+"qual è"
+===
+=
+>>>
+<<< Controlli
+r"\bun pò\b"
+===
+=
+>>>
+<<< Controlli
+"un po'"
+===
+=
+>>>
+<<< Controlli
+r"\bpo'(?=\w)"
+===
+=
+>>>
+<<< Controlli
+"po' "
+===
+=
+>>>
+<<< Controlli
+r"\bperchè\b"
+===
+=
+>>>
+<<< Controlli
+"perché"
+===
+=
+>>>
+<<< Controlli
+r"\bpoichè\b"
+===
+=
+>>>
+<<< Controlli
+"poiché"
+===
+=
+>>>
+<<< Controlli
+r"\bnè\b"
+===
+=
+>>>
+<<< Controlli
+"né"
+===
+=
+>>>
+<<< Controlli
+r"\bsè\b"
+===
+=
+>>>
+<<< Controlli
+"sé"
+===
+=
+>>>
+<<< Controlli
+r"(?<!non sono )\baffari tuoi\b(?=[.,!?]|$)"
+===
+=
+>>>
+<<< Controlli
+"affari miei"
+===
+=
+>>>
+<<< Controlli
+r"\boperator\b"
+===
+=
+>>>
+<<< Controlli
+"operatore"
+===
+=
+>>>
+<<< Controlli
+r"\bl'ho ((?:ancora |già |mai )?\w+[aiu]ti)\b"
+===
+=
+>>>
+<<< Controlli
+r"li ho \1"
+===
+=
+>>>
+<<< Controlli
+r"\bsparato (quel|il) mostro\b"
+===
+=
+>>>
+<<< Controlli
+r"sparato a \1 mostro"
+===
+=
+>>>
+<<< Controlli.pulisci
+r'\bil segreto e la scorta\b'
+===
+=
+>>>
+<<< Controlli.pulisci
+'il segretario e la scorta'
+===
+=
+>>>
+<<< Controlli.pulisci
+r'\bcasino\b'
+===
+=
+>>>
+<<< Controlli.pulisci
+'caos'
+===
+=
+>>>
+<<< Controlli.pulisci
+r"(?<=ta, ma )vivo\b|(?<=\b[Ss]ono )vivo\b|(?<=\b[Ss]ono ancora )vivo\b"
+===
+=
+>>>
+<<< Controlli.pulisci
+'viva'
+===
+=
+>>>
+<<< Controlli.pulisci
+r'\bTutto intero\b'
+===
+=
+>>>
+<<< Controlli.pulisci
+'Tutta intera'
+===
+=
+>>>
+<<< Controlli.lima
+'operatore'
+===
+'operator'
+>>>
+<<< Controlli.lima
+r",\s*operatore\s*(?=[,.;:?!]|$)"
+===
+r",\s*operator\s*(?=[,.;:?!]|$)"
+>>>
+<<< Controlli.lima
+r"(^|(?<=[.!?] ))Operatore,\s*(\w)"
+===
+r"(^|(?<=[.!?] ))Operator,\s*(\w)"
+>>>
+<<< Controlli.problemi
+'vuota'
+===
+=
+>>>
+<<< Controlli.problemi
+'hai lasciato vuoto "dico": di\' qualcosa.'
+===
+'you left "dico" empty: say something.'
+>>>
+<<< Controlli.problemi
+' anno '
+===
+' year '
+>>>
+<<< Controlli.problemi
+'codice'
+===
+=
+>>>
+<<< Controlli.problemi
+'niente numeri, codici o soluzioni.'
+===
+'no numbers, codes or solutions.'
+>>>
+<<< Controlli.problemi
+'non dire che numero è, nemmeno un pezzo: come si legge quella scritta non lo sai. Di\' com\'è fatta e lascia che ci pensi lui.'
+===
+'don\'t say what number it is, not even a piece of it: you don\'t know how to read that writing. Say what it looks like and let them think it over.'
+>>>
+<<< Controlli.problemi
+'numero'
+===
+=
+>>>
+<<< Controlli.problemi
+'niente numeri lunghi né orari.'
+===
+'no long numbers and no clock times.'
+>>>
+<<< Controlli.problemi
+'conto'
+===
+=
+>>>
+<<< Controlli.problemi
+'non fai conti a mente: non dire nessun numero, scherzaci su.'
+===
+'you don\'t do math in your head: don\'t say any number, joke about it.'
+>>>
+<<< Controlli.problemi
+'non_so'
+===
+=
+>>>
+<<< Controlli.problemi
+'segreto'
+===
+=
+>>>
+<<< Controlli.problemi
+'spoiler'
+===
+=
+>>>
+<<< Controlli.problemi
+'hai nominato una cosa di cui non sai o non vuoi dire niente ("%s"): lasciala fuori.'
+===
+'you mentioned something you know nothing about or don\'t want to talk about ("%s"): leave it out.'
+>>>
+<<< Controlli.problemi
+'falso'
+===
+=
+>>>
+<<< Controlli.problemi
+'hai detto, o confermato, una cosa di cui non sai o non vuoi dire niente ("%s"): lasciala fuori.'
+===
+'you said, or confirmed, something you know nothing about or don\'t want to talk about ("%s"): leave it out.'
+>>>
+<<< Controlli.problemi
+'cuore'
+===
+=
+>>>
+<<< Controlli.problemi
+'trova un\'altra immagine: niente cuore.'
+===
+'find another image: no hearts.'
+>>>
+<<< Controlli.problemi
+'inventa'
+===
+=
+>>>
+<<< Controlli.problemi
+'hai inventato un particolare che non è scritto ("%s"): toglilo.'
+===
+'you made up a detail that isn\'t written anywhere ("%s"): take it out.'
+>>>
+<<< Controlli.problemi
+r"\b(?:immagin|vorrei|sogn|magari|sarebbe|niente|nessun|ne |senza|non c'e)"
+===
+r"\b(?:imagin|would|wish|dream|maybe|could use|nothing|nobody|no |not |without|never)"
+>>>
+<<< Controlli.problemi
+'mostro'
+===
+=
+>>>
+<<< Controlli.problemi
+'del mostro non sai dare particolari: resta sul vago.'
+===
+'you can\'t give details about the monster: stay vague.'
+>>>
+<<< Controlli.problemi
+'genere'
+===
+=
+>>>
+<<< Controlli.problemi
+'sei una ragazza: parla di te al femminile ("stanca", "sicura", "morta").'
+===
+'you\'re Rio, a young woman: speak in the first person ("I\'m tired"), never about yourself as "she" or "Rio", and never as a man.'
+>>>
+<<< Controlli.problemi
+'operatore'
+===
+'operator'
+>>>
+<<< Controlli.problemi
+'ruoli'
+===
+=
+>>>
+<<< Controlli.problemi
+'l\'operatore è lui, quello con cui stai parlando: dagli del tu.'
+===
+'the operator is the one you\'re talking to: say "you".'
+>>>
+<<< Controlli.problemi
+'scarp'
+===
+'shoe'
+>>>
+<<< Controlli.problemi
+'non sei ferita e non ti fa male niente: non inventare acciacchi.'
+===
+'you\'re not wounded and nothing hurts: don\'t make up aches and pains.'
+>>>
+<<< Controlli.problemi
+'hai confuso chi ha fatto che cosa: in cella ti ha chiusa Gino, l\'operatore ti ha salvata da lontano, Naomi è la sua ragazza.'
+===
+'you mixed up who did what: Gino locked you in the cell, the operator saved you from a distance, and Naomi is the operator\'s girlfriend.'
+>>>
+<<< Controlli.problemi
+'non lo chiami "signore" né "caro".'
+===
+'you don\'t call them sir, dear, honey or boss, and you never assume whether they\'re a man or a woman.'
+>>>
+<<< Controlli.problemi
+'tono'
+===
+=
+>>>
+<<< Controlli.problemi
+r"\bnon (?:ti |vi )?(?:l'ho|l'avevo|ho|avevo) vist"
+===
+r"\b(?:did|have|had) (?:not|never) (?:\w+ )?(?:see|seen)\b|\bnever saw\b"
+>>>
+<<< Controlli.problemi
+'vuoto'
+===
+=
+>>>
+<<< Controlli.problemi
+'quello che è successo lo ricordi: la festa, i mostri, Gino che ti chiude in cella, lo scontro. Non ricordi solo come sei uscita dal ristorante.'
+===
+'you do remember what happened: the party, the monsters, Gino locking you in the cell, the fight. The only thing you don\'t remember is how you got out of the restaurant.'
+>>>
+<<< Controlli.problemi
+'fuga'
+===
+=
+>>>
+<<< Controlli.problemi
+'memoria'
+===
+=
+>>>
+<<< Controlli.problemi
+'memoria (di prima)'
+===
+=
+>>>
+<<< Controlli.problemi
+'provoca'
+===
+=
+>>>
+<<< Controlli.problemi
+r',? genio[.?!]'
+===
+r',? genius[.?!]'
+>>>
+<<< Controlli.problemi
+'insulto'
+===
+=
+>>>
+<<< Controlli.problemi
+'avance'
+===
+=
+>>>
+<<< Controlli.problemi
+'indovina'
+===
+=
+>>>
+<<< Controlli.problemi
+'parolaccia'
+===
+=
+>>>
+<<< Controlli.problemi
+'rimprovero'
+===
+=
+>>>
+<<< Controlli.problemi
+'non lo rimproverare: ti ha solo parlato, e a te fa piacere. Resta leggera.'
+===
+'don\'t scold them: they only talked to you, and you like that. Keep it light.'
+>>>
+<<< Controlli.problemi
+'non fargli notare che l\'ha già chiesto o che l\'hai già detto: '
+===
+'don\'t point out that they already asked or that you already said it: '
+>>>
+<<< Controlli.problemi
+'ridillo più corto, o da un altro lato.'
+===
+'say it again shorter, or from another angle.'
+>>>
+<<< Controlli.problemi
+'rispondi e basta.'
+===
+'just answer.'
+>>>
+<<< Controlli.problemi
+r"^(?:\w+[,.]? )?vediamo (?:che|cosa|se (?!riesci|sei|sai|hai|ci)|un po)\b"
+===
+r"^(?:\w+[,.]? )?let us see (?:what (?!does|do|is|are)|if (?!you)|here|now|a bit)\b"
+>>>
+<<< Controlli.problemi
+'annuncia'
+===
+=
+>>>
+<<< Controlli.problemi
+'dici che guardi ma non c\'è nessun ordine: rispondi con quello che sai già.'
+===
+'you say you\'re looking but there\'s no order: answer with what you already know.'
+>>>
+<<< Controlli.problemi
+'lui_giu'
+===
+=
+>>>
+<<< Controlli.problemi
+'brusca'
+===
+=
+>>>
+<<< Controlli.problemi
+'è giù di morale: niente rimproveri, stagli vicino.'
+===
+'they\'re feeling down: no scolding, be there for them.'
+>>>
+<<< Controlli.problemi
+'eta'
+===
+=
+>>>
+<<< Controlli.problemi
+'riservata'
+===
+=
+>>>
+<<< Controlli.problemi
+'di questo non parli: non dare nessuna informazione, di\' che non vuoi rispondere.'
+===
+'you don\'t talk about this: give no information at all, say you\'d rather not answer.'
+>>>
+<<< Controlli.problemi
+'controllato'
+===
+=
+>>>
+<<< Controlli.problemi
+'di un posto dove non hai ancora guardato dici che è vuoto o che l\'hai controllato: non è vero. Di\' dove hai guardato e dove no.'
+===
+'you say a place you haven\'t looked at yet is empty or already checked: that\'s not true. Say where you\'ve looked and where you haven\'t.'
+>>>
+<<< Controlli.problemi
+r"\bross\w*|\bchius\w*|\bnon\b|\bancora\b"
+===
+r"\bred\b|\blocked\b|\bclosed\b|\bnot\b|\bstill\b|\byet\b"
+>>>
+<<< Controlli.problemi
+'luce'
+===
+=
+>>>
+<<< Controlli.problemi
+'crudele'
+===
+=
+>>>
+<<< Controlli.problemi
+'su chi può essere morto, sugli ospiti, su Gino e sul capo niente ironia e niente cattiverie.'
+===
+'no irony and nothing mean about anyone who might be dead, the guests, Gino or your boss.'
+>>>
+<<< Controlli.problemi
+'sorte'
+===
+=
+>>>
+<<< Controlli.problemi
+'come sta Naomi non lo sai: non darlo per certo, né in bene né in male.'
+===
+'you don\'t know how Naomi is: don\'t treat it as certain, good or bad.'
+>>>
+<<< Controlli.problemi
+r"\b(?:non (?:lo |ne )?so|spero|credo|sento|secondo me|convinta|scommett\w*|forse|se|magari|voglio (?:credere|pensare)|sono sicura che)\b"
+===
+r"\b(?:not (?:really )?know|hope|hoping|believe|think|feel|bet|maybe|perhaps|probably|if|want to (?:believe|think)|sure that|i am sure|must|might)\b"
+>>>
+<<< Controlli.problemi
+'passato'
+===
+=
+>>>
+<<< Controlli.problemi
+'non inventare niente sul tuo passato: usa solo quello che di te è scritto, oppure scherzaci su.'
+===
+'don\'t make up anything about your past: use only what\'s written about you, or joke about it.'
+>>>
+<<< Controlli.problemi
+'scoperta'
+===
+=
+>>>
+<<< Controlli.problemi
+'parli di una cosa che non hai ancora trovato: non la sai.'
+===
+'you\'re talking about something you haven\'t found yet: you don\'t know about it.'
+>>>
+<<< Controlli.problemi
+'quella cosa non l\'hai trovata: non dire che c\'è, di\' che da qui non la vedi.'
+===
+'you haven\'t found that: don\'t say it\'s there, say you can\'t see it from here.'
+>>>
+<<< Controlli.problemi
+'nega'
+===
+=
+>>>
+<<< Controlli.problemi
+'da qualche parte sei arrivata: non dire che non sei mai uscita o entrata da nessuna parte.'
+===
+'you got here from somewhere: don\'t say you\'ve never been out or never been anywhere.'
+>>>
+<<< Controlli.problemi
+'non dire se ci ha preso o no, nemmeno per scherzo: né sì né no.'
+===
+'don\'t say whether they guessed right, not even as a joke: neither yes nor no.'
+>>>
+<<< Controlli.problemi
+'indizio'
+===
+=
+>>>
+<<< Controlli.problemi
+'non dire che cosa è utile o serve e che cosa no, e non suggerire dove cercare: non lo sai.'
+===
+'don\'t say what\'s useful or needed and what isn\'t, and don\'t suggest where to look: you don\'t know.'
+>>>
+<<< Controlli.problemi
+'non indicare nessuna cosa della stanza: che cosa conti non lo sai, e scegliere tocca a lui. Dillo a modo tuo, parlando di te.'
+===
+'don\'t point at anything in the room: you don\'t know what matters, and choosing is up to them. Say it your own way, talking about yourself.'
+>>>
+<<< Controlli.problemi
+'qui_dentro'
+===
+=
+>>>
+<<< Controlli.problemi
+'soluzione'
+===
+=
+>>>
+<<< Controlli.problemi
+'codici'
+===
+=
+>>>
+<<< Controlli.problemi
+'parere'
+===
+=
+>>>
+<<< Controlli.problemi
+'cosa_facciamo'
+===
+=
+>>>
+<<< Controlli.problemi
+'chip'
+===
+=
+>>>
+<<< Controlli.problemi
+'capsule'
+===
+=
+>>>
+<<< Controlli.problemi
+'ti ha chiesto della stanza, non di te: niente misteri, il tuo segreto qui non c\'entra. Di\' che cosa vedi, o che non lo sai.'
+===
+'they asked about the room, not about you: no mysteries, your secret has nothing to do with it. Say what you see, or that you don\'t know.'
+>>>
+<<< Controlli.problemi
+r"\b(?:c'e scritto|dice|parla di|titol\w*|parlano di)\b|\""
+===
+r"\b(?:(?:it|that|this|the \w+|they) (?:\w+ )?(?:says?|reads)|says (?:that|here|there)|is about|are about|talks? about|titled?|headlines?)\b|\""
+>>>
+<<< Controlli.problemi
+'non letto'
+===
+=
+>>>
+<<< Controlli.problemi
+'quella cosa non l\'hai letta: di\' che non sai che cosa c\'è scritto'
+===
+'you haven\'t read that: say you don\'t know what\'s written there'
+>>>
+<<< Controlli.problemi
+' (è illeggibile).'
+===
+' (it can\'t be read).'
+>>>
+<<< Controlli.problemi
+'segni'
+===
+=
+>>>
+<<< Controlli.problemi
+'solo parole, niente parentesi, asterischi o simboli.'
+===
+'words only: no parentheses, asterisks or symbols.'
+>>>
+<<< Controlli.problemi
+'company'
+===
+'operatore'
+>>>
+<<< Controlli.problemi
+'anyway'
+===
+'perche'
+>>>
+<<< Controlli.problemi
+'maybe'
+===
+'forse'
+>>>
+<<< Controlli.problemi
+'nothing'
+===
+'niente'
+>>>
+<<< Controlli.problemi
+'something'
+===
+'qualcosa'
+>>>
+<<< Controlli.problemi
+'whatever'
+===
+'ragazza'
+>>>
+<<< Controlli.problemi
+'really'
+===
+'davvero'
+>>>
+<<< Controlli.problemi
+'news'
+===
+'questo'
+>>>
+<<< Controlli.problemi
+'checkpoint'
+===
+'armadietto'
+>>>
+<<< Controlli.problemi
+'mood'
+===
+'della'
+>>>
+<<< Controlli.problemi
+'sorry'
+===
+'adesso'
+>>>
+<<< Controlli.problemi
+'please'
+===
+'questa'
+>>>
+<<< Controlli.problemi
+'inglese'
+===
+=
+>>>
+<<< Controlli.problemi
+'solo italiano.'
+===
+'English only.'
+>>>
+<<< Controlli.problemi
+r'\bnon (?:sono|siamo|e|sei|stiamo)\b|\bse (?:io )?(?:fossi|fosse|questo|sono)\b'
+===
+r'\b(?:am|are|is|do|did|was) not\b|\bif (?:i|this|it) (?:were|was|am|is)\b|\bnever\b'
+>>>
+<<< Controlli.problemi
+r'gioc|robot|programm|artificial|finta|registrat|personagg'
+===
+r'gam[ei]|robot|program|artificial|fake|record|character|\bai\b|\bbot\b|computer'
+>>>
+<<< Controlli.problemi
+'finta'
+===
+=
+>>>
+<<< Controlli.problemi
+'parli come un\'assistente o come un gioco: sei una persona.'
+===
+'you sound like an assistant or a game: you\'re a person.'
+>>>
+<<< Controlli.problemi
+'parola'
+===
+=
+>>>
+<<< Controlli.problemi
+'la parola "%s" non esiste: usa parole comuni.'
+===
+'the word "%s" doesn\'t exist: use common words.'
+>>>
+<<< Controlli.problemi
+'maledire'
+===
+=
+>>>
+<<< Controlli.problemi
+'tu non dici "%s": niente parolacce né insulti.'
+===
+'you don\'t say "%s": no swearing and no insults.'
+>>>
+<<< Controlli.problemi
+r'\b(?:se|quando|che|finche|appena) (?:non )?(?:ci |lo |la |mi )?(?:vado|avvicino|esco|apro|prendo|leggo)'
+===
+r'\b(?:if|when|until|before|once|after|unless|as soon as|every time|where) (?:i |we )?(?:\w+ )?(?:go|get|open|take|read|check|look|leave|walk|move)'
+>>>
+<<< Controlli.problemi
+r'\bl[oa] prendo (?:con|senza|corto|lungo)\b'
+===
+r'\btake (?:it|my coffee) (?:with|without|black|easy)\b'
+>>>
+<<< Controlli.problemi
+'dici che fai una cosa ma non c\'è nessun ordine: '
+===
+'you say you\'re doing something but there\'s no order: '
+>>>
+<<< Controlli.problemi
+'è una domanda, resta dove sei e rispondi.'
+===
+'it\'s a question, stay where you are and answer.'
+>>>
+<<< Controlli.problemi
+'o scegli l\'ordine giusto, o non dire che lo fai.'
+===
+'either pick the right order, or don\'t say you\'re doing it.'
+>>>
+<<< Controlli.problemi
+'ordine'
+===
+=
+>>>
+<<< Controlli.problemi
+r"(?:va bene|ok|vediamo|d'accordo|certo|subito|ci provo|volentieri|agli ordini|eccomi|fatto|arrivo|uhm ok|sper(?:o|iamo))\b"
+===
+r"(?:ok|okay|all right|alright|sure|sure thing|got it|let us see|of course|right away|i will (?:try|do it)|gladly|on it|here i am|done|consider it done|fine|here goes|hopefully|let us hope)\b"
+>>>
+<<< Controlli.problemi
+r'\b(?:pero|prima|non posso|non lo|non la|non ci|quale|dove|resto|aspetto)\b'
+===
+r'\b(?:but|first|before|can not|will not|do not|not there|which|where|staying|waiting|wait|though)\b'
+>>>
+<<< Controlli.problemi
+'dici di sì ma non c\'è nessun ordine: scegli la voce giusta dell\'elenco, o spiega perché non lo fai.'
+===
+'you say yes but there\'s no order: pick the right entry from the list, or explain why you\'re not doing it.'
+>>>
+<<< Controlli.problemi
+'copia'
+===
+=
+>>>
+<<< Controlli.problemi
+'questa frase è copiata dagli esempi: dilla con parole nuove.'
+===
+'this sentence is copied from the examples: say it in new words.'
+>>>
+<<< Controlli.problemi
+'ripete'
+===
+=
+>>>
+<<< Controlli.problemi
+'l\'hai già detto quasi uguale: dillo più corto, o da un altro lato'
+===
+'you already said almost exactly this: say it shorter, or from another angle'
+>>>
+<<< Controlli.problemi
+', senza fargli notare che si ripete.'
+===
+', without pointing out that it\'s repeated.'
+>>>
+<<< Controlli.problemi
+'; che te l\'ha già chiesto puoi dirlo, ma con garbo.'
+===
+'; you can say they already asked, but kindly.'
+>>>
+<<< Controlli.problemi
+r"\bverde\b|\bsbloccat\w*|\bapert\w*"
+===
+r"\bgreen\b|\bunlocked\b|\bopen(?:ed)?\b"
+>>>
+<<< Controlli.problemi
+'maledett'
+===
+'cursed'
+>>>
+<<< Controlli.problemi
+'the'
+===
+'gli'
+>>>
+<<< Controlli.problemi
+'you'
+===
+'quello'
+>>>
+<<< Controlli.problemi
+r"[a-zàèéìòù]+"
+===
+r"(?<!['a-zàèéìòù])[a-zàèéìòù]+(?!['a-zàèéìòù])"
+>>>

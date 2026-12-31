@@ -67,8 +67,8 @@ bool OptionsController::select_fullscreen_resolution(){
 unsigned OptionsController::row_count()const{
     switch(page_){
     case Page::main:return 6;
-    case Page::controls:return input_action_count+2;
-    case Page::display:return (platform::profile().fullscreen_only?5:6)+unsigned(japanese_font_.has_value());
+    case Page::controls:return action_count()+2;
+    case Page::display:return (platform::profile().fullscreen_only?5:6)+3*unsigned(japanese_font_.has_value())+unsigned(names_offered());
     case Page::graphics:return 10;
     case Page::sound:return japanese_voices_?8:7;
     case Page::microphone:return japanese_commands_?5:4;
@@ -114,6 +114,7 @@ void OptionsController::refresh(){
     const auto outline=[&](float x,float y,float w,float h,math::Vector4 c){shape(x,y,w,1,c);shape(x,y+h,w,1,c);shape(x,y,1,h,c);shape(x+w,y,1,h,c);};
     std::vector<std::pair<std::string,FlashTextValue>> values;
     const auto text=[&](std::string value,float x,float y,float w,float width,float height,math::Vector4 color=teal,bool caption=true,bool fit=true,std::optional<unsigned> font_override={}){
+        value=italian_label(std::move(value));
         const auto translated=font_override?font_override:localized_font(value);
         const auto font=translated.value_or(caption?caption_font_:body_font_);
         if(caption&&!translated)value=settings_caption(std::move(value));
@@ -138,11 +139,11 @@ void OptionsController::refresh(){
     }
     if(page_==Page::controls){
         text("ACTION",70,68,204,25,17);text("KEYBOARD",290,68,135,25,17);text("JOYSTICK",440,68,155,25,17);
-        for(unsigned i=0;i<input_action_count;++i)labels.push_back(upper(input_action_label(InputAction(i))));
+        for(unsigned i=0;i<action_count();++i)labels.push_back(upper(input_action_label(InputAction(i))));
         labels.insert(labels.end(),{"RESTORE DEFAULTS","BACK"});
         description=capturing_?(column_?"Press a joystick button or move an axis.\nEscape: cancel capture.":"Press a keyboard key.\nEscape: cancel capture. Delete: clear binding."):
-            row_<input_action_count?"Left/Right or Tab: choose input. Enter: rebind.\nDelete: clear. Conflicting inputs swap.\nBindings take effect and save immediately.":
-            row_==input_action_count?"Restore all keyboard and joystick bindings.\nThe defaults take effect immediately.":"Return to Options. Your bindings are already saved.";
+            row_<action_count()?"Left/Right or Tab: choose input. Enter: rebind.\nDelete: clear. Conflicting inputs swap.\nBindings take effect and save immediately.":
+            row_==action_count()?"Restore all keyboard and joystick bindings.\nThe defaults take effect immediately.":"Return to Options. Your bindings are already saved.";
     }
     const auto end=std::min(unsigned(labels.size()),first_row_+visible_rows);
     if(end>first_row_)shape(39,56,1,settings_row_y(end-1)+12-56,teal);
@@ -150,7 +151,7 @@ void OptionsController::refresh(){
         const float py=settings_row_y(i);const bool selected=i==row_;
         shape(39,py+12,10,1,teal);outline(49,py+3,14,14,selected?white:teal);if(selected)shape(54,py+8,5,5,white);
         text(labels[i],70,py,page_==Page::controls?204.f:(page_==Page::graphics||page_==Page::display||page_==Page::sound||page_==Page::microphone)?245.f:510.f,32,24,selected?white:teal);
-        if(page_==Page::controls&&i<input_action_count){
+        if(page_==Page::controls&&i<action_count()){
             for(unsigned col=0;col<2;++col){
                 const float px=col?440.f:290.f,w=col?153.f:135.f;
                 if(selected&&column_==col)outline(px-5,py-2,w+5,27,white);
@@ -211,7 +212,7 @@ void OptionsController::move(int horizontal,int vertical){
         if(page_==Page::microphone&&row_==0)cycle(pending_graphics_.devices.microphone,microphone_devices_);
         if(page_==Page::microphone&&row_==1)pending_graphics_.devices.microphone_gain=unsigned(std::clamp(int(pending_graphics_.devices.microphone_gain)+direction*5,0,200));
         if(page_==Page::microphone&&japanese_commands_&&row_==2)
-            pending_graphics_.command_language=pending_graphics_.command_language==CommandLanguage::english?CommandLanguage::japanese:CommandLanguage::english;
+            pending_graphics_.command_language=CommandLanguage((int(pending_graphics_.command_language)+direction+3)%3);
         if(page_==Page::sound&&row_>=2&&row_<=4){
             auto& audio=pending_graphics_.audio;
             auto& volume=row_==2?audio.fmv:row_==3?audio.dialogue:audio.music;
@@ -235,7 +236,15 @@ void OptionsController::move(int horizontal,int vertical){
             }
             if(row==2)pending_graphics_.vsync=!pending_graphics_.vsync;
             if(row==3){pending_graphics_.aspect_ratio=AspectRatio((int(pending_graphics_.aspect_ratio)+direction+3)%3);display(display_);}
-            if(row==4&&japanese_font_)pending_graphics_.text_language=pending_graphics_.text_language==TextLanguage::english?TextLanguage::japanese:TextLanguage::english;
+            if(row==4&&japanese_font_){
+                pending_graphics_.text_language=TextLanguage((int(pending_graphics_.text_language)+direction+3)%3);
+                // Italian is one complete choice: texts, subtitles and spoken commands.
+                if(pending_graphics_.text_language==TextLanguage::italian)pending_graphics_.command_language=CommandLanguage::italian;
+                else if(pending_graphics_.command_language==CommandLanguage::italian)pending_graphics_.command_language=CommandLanguage::english;
+            }
+            if(row==5&&japanese_font_)pending_graphics_.rio_libera=!pending_graphics_.rio_libera;
+            if(row==6&&japanese_font_)pending_graphics_.rio_iniziativa=!pending_graphics_.rio_iniziativa;
+            if(row==7&&names_offered())pending_graphics_.rio_nomi=!pending_graphics_.rio_nomi;
             refresh();return;
         }
         if(page_==Page::graphics){
@@ -259,13 +268,13 @@ void OptionsController::confirm(){
         default:page_=Page::closed;}return;
     }
     if(page_==Page::controls){
-        if(row_<input_action_count){capturing_=true;refresh();}
-        else if(row_==input_action_count){settings_->bindings={};input_bindings()=settings_->bindings;notice_="Default bindings restored and saved.";refresh();}
+        if(row_<action_count()){capturing_=true;refresh();}
+        else if(row_==action_count()){settings_->bindings={};input_bindings()=settings_->bindings;notice_="Default bindings restored and saved.";refresh();}
         else back();return;
     }
     if(page_==Page::display){
         const auto row=row_+(platform::profile().fullscreen_only?1u:0u);
-        const unsigned defaults_row=4+unsigned(japanese_font_.has_value());
+        const unsigned defaults_row=4+3*unsigned(japanese_font_.has_value())+unsigned(names_offered());
         if(row<defaults_row){move(1,0);return;}
         if(row==defaults_row){const AppConfig defaults;pending_graphics_.mode=defaults.mode;pending_graphics_.width=defaults.width;pending_graphics_.height=defaults.height;pending_graphics_.vsync=defaults.vsync;pending_graphics_.aspect_ratio=defaults.aspect_ratio;display(display_);refresh();}
         else back();return;
@@ -303,7 +312,9 @@ void OptionsController::display_failed(std::string message){
     const auto language=pending_graphics_.voice_language;
     const auto commands=pending_graphics_.command_language;
     const auto text=pending_graphics_.text_language;
+    const auto rio=pending_graphics_.rio_libera,first=pending_graphics_.rio_iniziativa,names=pending_graphics_.rio_nomi;
     pending_graphics_=graphics_;
+    pending_graphics_.rio_libera=rio;pending_graphics_.rio_iniziativa=first;pending_graphics_.rio_nomi=names;
     pending_graphics_.audio=audio;
     pending_graphics_.devices=devices;
     pending_graphics_.voice_language=language;
@@ -333,7 +344,7 @@ bool OptionsController::event(const SDL_Event& e,SDL_JoystickID selected){
     if(e.type==SDL_EVENT_WINDOW_FOCUS_LOST||e.type==SDL_EVENT_GAMEPAD_REMOVED||e.type==SDL_EVENT_JOYSTICK_REMOVED){if(capturing_){capturing_=false;notice_="Binding cancelled.";refresh();}return false;}
     if(e.type==SDL_EVENT_KEY_DOWN&&!e.key.repeat){
         if(e.key.key==SDLK_ESCAPE&&capturing_){back();return true;}
-        if(e.key.key==SDLK_DELETE&&row_<input_action_count){settings_->bindings.assign(InputAction(row_),column_,{});input_bindings()=settings_->bindings;capturing_=false;notice_="Binding cleared and saved.";refresh();return true;}
+        if(e.key.key==SDLK_DELETE&&row_<action_count()){settings_->bindings.assign(InputAction(row_),column_,{});input_bindings()=settings_->bindings;capturing_=false;notice_="Binding cleared and saved.";refresh();return true;}
         if(e.key.key==SDLK_TAB&&!capturing_){column_=1-column_;refresh();return true;}
     }
     if(capturing_){
@@ -347,7 +358,7 @@ void OptionsController::pointer(float x,float y,bool click){
     unsigned row=first_row_;const auto end=std::min(row_count(),first_row_+visible_rows);
     for(;row<end;++row){const auto top=settings_row_y(row);const auto height=page_==Page::microphone&&row==0?(panel?42.f:32.f):settings_row_height();if(y>=top&&y<top+height)break;}
     if(row==end)return;
-    const auto col=page_==Page::controls&&row<input_action_count?(x>=(panel?230.f:435.f)?1u:0u):column_;
+    const auto col=page_==Page::controls&&row<action_count()?(x>=(panel?230.f:435.f)?1u:0u):column_;
     if(row_==row&&column_==col&&!click)return;
     row_=row;column_=col;refresh();if(click)confirm();
 }

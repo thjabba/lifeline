@@ -1,5 +1,6 @@
 #include "ui/menus.hpp"
 #include "script/save_menu.hpp"
+#include <algorithm>
 #include <fstream>
 
 namespace lifeline {
@@ -18,7 +19,15 @@ MenuSettings read_menu_settings(const std::filesystem::path& path) {
     std::ifstream input(path);std::string signature;MenuSettings result;
     if(!(input>>signature>>result.controls>>result.sound>>result.screen_x>>result.screen_y) || (signature!="lifeline-options-1"&&signature!="lifeline-options-2"))
         throw std::runtime_error("Cannot read native menu settings: "+path.string());
-    if(signature=="lifeline-options-2")for(unsigned col=0;col<2;++col)for(auto& b:col?result.bindings.joystick:result.bindings.keyboard){int kind;if(!(input>>kind>>b.code>>b.direction)||kind<0||kind>int(BindingKind::joystick_hat))throw std::runtime_error("Cannot read saved control binding");b.kind=BindingKind(kind);}
+    const auto read=[&](InputBinding& b){int kind;if(!(input>>kind>>b.code>>b.direction)||kind<0||kind>int(BindingKind::joystick_hat))throw std::runtime_error("Cannot read saved control binding");b.kind=BindingKind(kind);};
+    if(signature=="lifeline-options-2"){
+        // The last action came later: its two lines are at the end, and only when chosen.
+        constexpr auto names=unsigned(InputAction::names);
+        for(unsigned col=0;col<2;++col)for(unsigned i=0;i<names;++i)read((col?result.bindings.joystick:result.bindings.keyboard)[i]);
+        input>>std::ws;auto& own=result.bindings.keyboard[names];
+        if(!input.eof()){read(own);read(result.bindings.joystick[names]);}
+        else if(std::count(result.bindings.keyboard.begin(),result.bindings.keyboard.end(),own)>1)own={}; // The player has given that key to something else.
+    }
     input>>std::ws;if(!input.eof()) throw std::runtime_error("Unexpected native menu settings data");
     validate_settings(result);return result;
 }
@@ -27,7 +36,11 @@ void write_menu_settings(const std::filesystem::path& path,const MenuSettings& s
     if(!path.parent_path().empty()) std::filesystem::create_directories(path.parent_path());
     const auto temporary=path.string()+".tmp";std::ofstream output(temporary,std::ios::trunc);
     output<<"lifeline-options-2\n"<<settings.controls<<' '<<settings.sound<<' '<<settings.screen_x<<' '<<settings.screen_y<<'\n';
-    for(unsigned col=0;col<2;++col)for(const auto& b:col?settings.bindings.joystick:settings.bindings.keyboard)output<<int(b.kind)<<' '<<b.code<<' '<<b.direction<<'\n';
+    for(unsigned col=0;col<2;++col)for(unsigned i=0;i<unsigned(InputAction::names);++i){const auto& b=(col?settings.bindings.joystick:settings.bindings.keyboard)[i];output<<int(b.kind)<<' '<<b.code<<' '<<b.direction<<'\n';}
+    // Older copies refuse lines they do not know.
+    constexpr auto names=unsigned(InputAction::names);const InputBindings standard;
+    if(settings.bindings.keyboard[names]!=standard.keyboard[names]||settings.bindings.joystick[names]!=standard.joystick[names])
+        for(const auto& b:{settings.bindings.keyboard[names],settings.bindings.joystick[names]})output<<int(b.kind)<<' '<<b.code<<' '<<b.direction<<'\n';
     output.close();if(!output) throw std::runtime_error("Cannot save native menu settings: "+path.string());
     std::filesystem::rename(temporary,path);
 }

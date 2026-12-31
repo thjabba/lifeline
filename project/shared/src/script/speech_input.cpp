@@ -14,14 +14,24 @@ Bindings SpeechInput::bindings(){
     result.emplace(631,Binding{0,0,[this](const Invocation&){return Reply{false,unavailable_feedback_enabled_?1.f:0.f};}});
     for(const auto opcode:{597u,598u})result.emplace(opcode,Binding{0,1,[this,opcode](const Invocation& c){
         if(!c.state)throw std::logic_error("Speech result binding requires worker locals");
+        polled_=true;
         // 143090 normalizes -3 only for operation 597; reading does not consume.
         if(opcode==597 && result_==-3)result_=-1;
         c.state->integers[c.operands[0]]=result_;
-        if(result_!=-1)result_read_=true;
+        if(result_!=-1){result_read_=true;++reads_;}
         return Reply{};
     }});
     result.emplace(599,Binding{0,0,[this](const Invocation&){enabled_=true;result_=-1;result_read_=false;++gate_changes_;return Reply{};}});
-    result.emplace(600,Binding{0,0,[this](const Invocation&){enabled_=false;result_=-1;result_read_=false;--gate_changes_;return Reply{};}});
+    result.emplace(600,Binding{0,0,[this](const Invocation& c){
+        // The door of the Sun Suite: both read the whole poem, and the script
+        // stops listening 40 updates after Rio's last word. The player may have
+        // begun after her: leave him the time to finish, and to be understood.
+        if(c.address==274357&&c.program.word(c.address-10)==9332){
+            since_talk_=talking_?0:since_talk_+1;
+            if(enabled_&&++kept_open_<720&&(kept_open_<150||since_talk_<20))return Reply{true,{}};
+            kept_open_=since_talk_=0;
+        }
+        enabled_=false;result_=-1;result_read_=false;--gate_changes_;return Reply{};}});
     for(unsigned op:{607u,608u})result.emplace(op,Binding{0,1,[this,op](const Invocation& c){
         if(!c.state)throw std::logic_error("Speech component query requires worker locals");
         c.state->integers[c.operands[0]]=parsed_.categories[op-606];return Reply{};

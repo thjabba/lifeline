@@ -1,0 +1,6 @@
+class Memoria:
+    NOTE = {'naomi', 'find', 'finds', 'found', 'opera', 'monit', 'locke', 'close', 'going', 'promi', 'deal', 'save', 'saved', 'take', 'takes', 'must', 'have', 'girlf', 'they', 'them', 'their', 'help', 'helps', 'look', 'looki', 'looks', 'room', 'toget', 'this', 'that', 'these', 'those', 'call', 'calls', 'want', 'wants', 'then', 'befor', 'back', 'with', 'name', 'named', 'your', 'about', 'from', 'been', 'will', 'would', 'when', 'what', 'where', 'were', 'does', 'said', 'told', 'also', 'very', 'like', 'likes', 'love', 'loves', 'once', 'just', 'some'}
+
+
+class Cervello:
+    FISSI = {'shiver': 'shivers', 'chills': 'the chills', 'devour': 'devoured', 'eaten': 'eaten', 'eat me': 'eat me', 'a ton of': 'a ton of', 'gross': 'gross', 'metal': 'metal', 'silence': 'silence', 'gray': 'gray', 'crackl': 'crackling', 'nightmare': 'nightmare', 'monsters': 'monsters', 'i hope': 'I hope', 'let us hope': 'let\'s hope', 'a cent': 'not a cent', 'plastic': 'plastic', 'tray': 'trays', 'shoes': 'shoes', 'night light': 'the night-light', 'button': 'buttons', 'brains of': 'the brains of the team', 'have the maps': 'the maps', 'got the maps': 'the maps', 'swear word': 'swear words', 'words matter': 'words matter', 'stubborn': 'stubborn', 'honestly': 'honestly', 'trust me': 'trust me', 'believe me': 'believe me'}

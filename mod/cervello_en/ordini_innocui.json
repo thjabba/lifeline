@@ -1,0 +1,1453 @@
+{
+ "versione": 1,
+ "scena": 13,
+ "leggimi": "Elenco CHIUSO degli ordini innocui. Tutto quello che non e' qui fa avanzare, anche nelle stanze non ancora preparate. Fonte e prove: elenco.md. Si rigenera con elenco_prove/genera_elenco.py.",
+ "predefinito": "avanza",
+ "azioni_innocue": {
+  "vai al tavolo": [
+   "ai_013",
+   "os_604",
+   "os_607",
+   "os_608",
+   "os_611"
+  ],
+  "vai alle scrivanie": [
+   "ai_013",
+   "os_604",
+   "os_607",
+   "os_608",
+   "os_611"
+  ],
+  "vai agli armadietti": [
+   "ai_013",
+   "os_604",
+   "os_607",
+   "os_611"
+  ],
+  "vai ai distributori": [
+   "ai_013",
+   "os_604",
+   "os_607",
+   "os_608",
+   "os_611"
+  ],
+  "vai in mezzo alla stanza": [
+   "os_604",
+   "os_607",
+   "os_608",
+   "os_611"
+  ],
+  "guarda sotto le sedie del tavolo": [
+   "os_604"
+  ],
+  "siediti al tavolo": [
+   "os_604"
+  ],
+  "guarda la tastiera": [
+   "os_607"
+  ],
+  "guarda le bibite": [
+   "os_611"
+  ],
+  "guarda il caffè": [
+   "os_611"
+  ],
+  "guarda sotto i distributori": [
+   "os_611"
+  ],
+  "guarda lo sportellino del resto": [
+   "os_611"
+  ]
+ },
+ "azioni_innocue_leggimi": "voce di S.AZIONI -> vocabolari in cui e' innocua. \"vai in mezzo alla stanza\" (Go back) solo davanti a un mobile: in stanza libera puo' riportare alla porta o aprire SALVA.",
+ "ordini_innocui": {
+  "ai_013": [
+   [
+    "Look around"
+   ],
+   [
+    "Stop"
+   ],
+   [
+    "Get up"
+   ],
+   [
+    "Wake up"
+   ],
+   [
+    "Sit down"
+   ],
+   [
+    "Desk"
+   ],
+   [
+    "Table"
+   ],
+   [
+    "Vending machines"
+   ],
+   [
+    "Lockers"
+   ],
+   [
+    "Go to",
+    "Vending machines"
+   ],
+   [
+    "Go to",
+    "Table"
+   ],
+   [
+    "Go to",
+    "Desk"
+   ],
+   [
+    "Go to",
+    "Lockers"
+   ],
+   [
+    "Go back",
+    "Vending machines"
+   ],
+   [
+    "Go back",
+    "Table"
+   ],
+   [
+    "Go back",
+    "Desk"
+   ],
+   [
+    "Go back",
+    "Lockers"
+   ],
+   [
+    "Let's walk",
+    "Vending machines"
+   ],
+   [
+    "Let's walk",
+    "Table"
+   ],
+   [
+    "Let's walk",
+    "Desk"
+   ],
+   [
+    "Let's walk",
+    "Lockers"
+   ],
+   [
+    "Dash",
+    "Vending machines"
+   ],
+   [
+    "Dash",
+    "Table"
+   ],
+   [
+    "Dash",
+    "Desk"
+   ],
+   [
+    "Dash",
+    "Lockers"
+   ],
+   [
+    "Go to the",
+    "Vending machines"
+   ],
+   [
+    "Go to the",
+    "Table"
+   ],
+   [
+    "Go to the",
+    "Desk"
+   ],
+   [
+    "Go to the",
+    "Lockers"
+   ],
+   [
+    "Walk",
+    "Vending machines"
+   ],
+   [
+    "Walk",
+    "Table"
+   ],
+   [
+    "Walk",
+    "Desk"
+   ],
+   [
+    "Walk",
+    "Lockers"
+   ],
+   [
+    "Run",
+    "Vending machines"
+   ],
+   [
+    "Run",
+    "Table"
+   ],
+   [
+    "Run",
+    "Desk"
+   ],
+   [
+    "Run",
+    "Lockers"
+   ]
+  ],
+  "os_604": [
+   [
+    "Look at",
+    "Around there"
+   ],
+   [
+    "Go back"
+   ],
+   [
+    "Move",
+    "Chair"
+   ],
+   [
+    "sit down"
+   ],
+   [
+    "Check",
+    "Table"
+   ],
+   [
+    "Vending machines"
+   ],
+   [
+    "Anywhere"
+   ],
+   [
+    "Somewhere"
+   ],
+   [
+    "Around there"
+   ],
+   [
+    "Desk"
+   ],
+   [
+    "Lockers"
+   ],
+   [
+    "Check",
+    "Vending machines"
+   ],
+   [
+    "Check",
+    "Desk"
+   ],
+   [
+    "Check",
+    "Lockers"
+   ],
+   [
+    "Check",
+    "Chair"
+   ],
+   [
+    "Go to",
+    "Vending machines"
+   ],
+   [
+    "Go to",
+    "Table"
+   ],
+   [
+    "Go to",
+    "Desk"
+   ],
+   [
+    "Go to",
+    "Lockers"
+   ],
+   [
+    "Go back",
+    "Vending machines"
+   ],
+   [
+    "Go back",
+    "Table"
+   ],
+   [
+    "Go back",
+    "Desk"
+   ],
+   [
+    "Go back",
+    "Lockers"
+   ],
+   [
+    "Check",
+    "Anywhere"
+   ],
+   [
+    "Check",
+    "Somewhere"
+   ],
+   [
+    "Check",
+    "Around there"
+   ],
+   [
+    "Look at",
+    "Vending machines"
+   ],
+   [
+    "Look at",
+    "Table"
+   ],
+   [
+    "Look at",
+    "Desk"
+   ],
+   [
+    "Look at",
+    "Lockers"
+   ],
+   [
+    "Look at",
+    "Chair"
+   ],
+   [
+    "Look at",
+    "Anywhere"
+   ],
+   [
+    "Look at",
+    "Somewhere"
+   ],
+   [
+    "Search",
+    "Vending machines"
+   ],
+   [
+    "Search",
+    "Anywhere"
+   ],
+   [
+    "Search",
+    "Somewhere"
+   ],
+   [
+    "Search",
+    "Around there"
+   ],
+   [
+    "Search",
+    "Table"
+   ],
+   [
+    "Search",
+    "Desk"
+   ],
+   [
+    "Search",
+    "Lockers"
+   ],
+   [
+    "Search",
+    "Chair"
+   ],
+   [
+    "Go to",
+    "Anywhere"
+   ],
+   [
+    "Go to",
+    "Somewhere"
+   ],
+   [
+    "Go to",
+    "Around there"
+   ],
+   [
+    "Go to"
+   ],
+   [
+    "Walk",
+    "Vending machines"
+   ],
+   [
+    "Walk",
+    "Table"
+   ],
+   [
+    "Walk",
+    "Desk"
+   ],
+   [
+    "Walk",
+    "Lockers"
+   ],
+   [
+    "Walk"
+   ],
+   [
+    "Run",
+    "Vending machines"
+   ],
+   [
+    "Run",
+    "Anywhere"
+   ],
+   [
+    "Run",
+    "Somewhere"
+   ],
+   [
+    "Run",
+    "Around there"
+   ],
+   [
+    "Run",
+    "Table"
+   ],
+   [
+    "Run",
+    "Desk"
+   ],
+   [
+    "Run",
+    "Lockers"
+   ],
+   [
+    "Run"
+   ],
+   [
+    "Dash",
+    "Vending machines"
+   ],
+   [
+    "Dash",
+    "Table"
+   ],
+   [
+    "Dash",
+    "Desk"
+   ],
+   [
+    "Dash",
+    "Lockers"
+   ],
+   [
+    "Dash"
+   ]
+  ],
+  "os_607": [
+   [
+    "Look at",
+    "Around there"
+   ],
+   [
+    "Go back"
+   ],
+   [
+    "Move",
+    "Chair"
+   ],
+   [
+    "sit down"
+   ],
+   [
+    "Check",
+    "Desk"
+   ],
+   [
+    "Vending machines"
+   ],
+   [
+    "Anywhere"
+   ],
+   [
+    "Somewhere"
+   ],
+   [
+    "Around there"
+   ],
+   [
+    "Table"
+   ],
+   [
+    "Lockers"
+   ],
+   [
+    "Check",
+    "Vending machines"
+   ],
+   [
+    "Check",
+    "Table"
+   ],
+   [
+    "Check",
+    "Lockers"
+   ],
+   [
+    "Check",
+    "Chair"
+   ],
+   [
+    "Check",
+    "Keyboard"
+   ],
+   [
+    "Go to",
+    "Vending machines"
+   ],
+   [
+    "Go to",
+    "Table"
+   ],
+   [
+    "Go to",
+    "Desk"
+   ],
+   [
+    "Go to",
+    "Lockers"
+   ],
+   [
+    "Go back",
+    "Vending machines"
+   ],
+   [
+    "Go back",
+    "Table"
+   ],
+   [
+    "Go back",
+    "Desk"
+   ],
+   [
+    "Go back",
+    "Lockers"
+   ],
+   [
+    "Check",
+    "Anywhere"
+   ],
+   [
+    "Check",
+    "Somewhere"
+   ],
+   [
+    "Check",
+    "Around there"
+   ],
+   [
+    "Look at",
+    "Vending machines"
+   ],
+   [
+    "Look at",
+    "Table"
+   ],
+   [
+    "Look at",
+    "Desk"
+   ],
+   [
+    "Look at",
+    "Lockers"
+   ],
+   [
+    "Look at",
+    "Chair"
+   ],
+   [
+    "Look at",
+    "Keyboard"
+   ],
+   [
+    "Look at",
+    "Anywhere"
+   ],
+   [
+    "Look at",
+    "Somewhere"
+   ],
+   [
+    "Search",
+    "Vending machines"
+   ],
+   [
+    "Search",
+    "Anywhere"
+   ],
+   [
+    "Search",
+    "Somewhere"
+   ],
+   [
+    "Search",
+    "Around there"
+   ],
+   [
+    "Search",
+    "Table"
+   ],
+   [
+    "Search",
+    "Desk"
+   ],
+   [
+    "Search",
+    "Lockers"
+   ],
+   [
+    "Search",
+    "Chair"
+   ],
+   [
+    "Search",
+    "Keyboard"
+   ],
+   [
+    "Go to",
+    "Anywhere"
+   ],
+   [
+    "Go to",
+    "Somewhere"
+   ],
+   [
+    "Go to",
+    "Around there"
+   ],
+   [
+    "Go to"
+   ],
+   [
+    "Walk",
+    "Vending machines"
+   ],
+   [
+    "Walk",
+    "Table"
+   ],
+   [
+    "Walk",
+    "Desk"
+   ],
+   [
+    "Walk",
+    "Lockers"
+   ],
+   [
+    "Walk"
+   ],
+   [
+    "Run",
+    "Vending machines"
+   ],
+   [
+    "Run",
+    "Anywhere"
+   ],
+   [
+    "Run",
+    "Somewhere"
+   ],
+   [
+    "Run",
+    "Around there"
+   ],
+   [
+    "Run",
+    "Table"
+   ],
+   [
+    "Run",
+    "Desk"
+   ],
+   [
+    "Run",
+    "Lockers"
+   ],
+   [
+    "Run"
+   ],
+   [
+    "Dash",
+    "Vending machines"
+   ],
+   [
+    "Dash",
+    "Table"
+   ],
+   [
+    "Dash",
+    "Desk"
+   ],
+   [
+    "Dash",
+    "Lockers"
+   ],
+   [
+    "Dash"
+   ]
+  ],
+  "os_608": [
+   [
+    "Look at",
+    "Around there"
+   ],
+   [
+    "Go back"
+   ],
+   [
+    "Vending machines"
+   ],
+   [
+    "Anywhere"
+   ],
+   [
+    "Somewhere"
+   ],
+   [
+    "Around there"
+   ],
+   [
+    "Table"
+   ],
+   [
+    "desks"
+   ],
+   [
+    "Check",
+    "Vending machines"
+   ],
+   [
+    "Check",
+    "Table"
+   ],
+   [
+    "Check",
+    "desks"
+   ],
+   [
+    "Go to",
+    "Vending machines"
+   ],
+   [
+    "Go to",
+    "Table"
+   ],
+   [
+    "Go to",
+    "desks"
+   ],
+   [
+    "Go back",
+    "Vending machines"
+   ],
+   [
+    "Go back",
+    "Table"
+   ],
+   [
+    "Go back",
+    "desks"
+   ],
+   [
+    "Check",
+    "Anywhere"
+   ],
+   [
+    "Check",
+    "Somewhere"
+   ],
+   [
+    "Check",
+    "Around there"
+   ],
+   [
+    "Look at",
+    "Vending machines"
+   ],
+   [
+    "Look at",
+    "Table"
+   ],
+   [
+    "Look at",
+    "desks"
+   ],
+   [
+    "Look at",
+    "Anywhere"
+   ],
+   [
+    "Look at",
+    "Somewhere"
+   ],
+   [
+    "Search",
+    "Vending machines"
+   ],
+   [
+    "Search",
+    "Anywhere"
+   ],
+   [
+    "Search",
+    "Somewhere"
+   ],
+   [
+    "Search",
+    "Around there"
+   ],
+   [
+    "Search",
+    "Table"
+   ],
+   [
+    "Search",
+    "desks"
+   ],
+   [
+    "Go to",
+    "Anywhere"
+   ],
+   [
+    "Go to",
+    "Somewhere"
+   ],
+   [
+    "Go to",
+    "Around there"
+   ],
+   [
+    "Go to"
+   ],
+   [
+    "Walk",
+    "Vending machines"
+   ],
+   [
+    "Walk",
+    "Table"
+   ],
+   [
+    "Walk",
+    "desks"
+   ],
+   [
+    "Walk"
+   ],
+   [
+    "Run",
+    "Vending machines"
+   ],
+   [
+    "Run",
+    "Anywhere"
+   ],
+   [
+    "Run",
+    "Somewhere"
+   ],
+   [
+    "Run",
+    "Around there"
+   ],
+   [
+    "Run",
+    "Table"
+   ],
+   [
+    "Run",
+    "desks"
+   ],
+   [
+    "Run"
+   ],
+   [
+    "Dash",
+    "Vending machines"
+   ],
+   [
+    "Dash",
+    "Table"
+   ],
+   [
+    "Dash",
+    "desks"
+   ],
+   [
+    "Dash"
+   ]
+  ],
+  "os_611": [
+   [
+    "check",
+    "Around there"
+   ],
+   [
+    "Go back"
+   ],
+   [
+    "check",
+    "Vending machines"
+   ],
+   [
+    "check",
+    "Change return"
+   ],
+   [
+    "check",
+    "soda"
+   ],
+   [
+    "check",
+    "Under the vending machine"
+   ],
+   [
+    "Anywhere"
+   ],
+   [
+    "Somewhere"
+   ],
+   [
+    "Around there"
+   ],
+   [
+    "Table"
+   ],
+   [
+    "desks"
+   ],
+   [
+    "Lockers"
+   ],
+   [
+    "Go to",
+    "Vending machines"
+   ],
+   [
+    "Go to",
+    "Table"
+   ],
+   [
+    "Go to",
+    "desks"
+   ],
+   [
+    "Go to",
+    "Lockers"
+   ],
+   [
+    "Go back",
+    "Vending machines"
+   ],
+   [
+    "Go back",
+    "Table"
+   ],
+   [
+    "Go back",
+    "desks"
+   ],
+   [
+    "Go back",
+    "Lockers"
+   ],
+   [
+    "check",
+    "Table"
+   ],
+   [
+    "check",
+    "desks"
+   ],
+   [
+    "check",
+    "Lockers"
+   ],
+   [
+    "check",
+    "Coffee"
+   ],
+   [
+    "check",
+    "Anywhere"
+   ],
+   [
+    "check",
+    "Somewhere"
+   ],
+   [
+    "Go to",
+    "Anywhere"
+   ],
+   [
+    "Go to",
+    "Somewhere"
+   ],
+   [
+    "Go to",
+    "Around there"
+   ],
+   [
+    "Go to"
+   ],
+   [
+    "Walk",
+    "Vending machines"
+   ],
+   [
+    "Walk",
+    "Table"
+   ],
+   [
+    "Walk",
+    "desks"
+   ],
+   [
+    "Walk",
+    "Lockers"
+   ],
+   [
+    "Walk"
+   ],
+   [
+    "Run",
+    "Vending machines"
+   ],
+   [
+    "Run",
+    "Anywhere"
+   ],
+   [
+    "Run",
+    "Somewhere"
+   ],
+   [
+    "Run",
+    "Around there"
+   ],
+   [
+    "Run",
+    "Table"
+   ],
+   [
+    "Run",
+    "desks"
+   ],
+   [
+    "Run",
+    "Lockers"
+   ],
+   [
+    "Run"
+   ],
+   [
+    "Dash",
+    "Vending machines"
+   ],
+   [
+    "Dash",
+    "Table"
+   ],
+   [
+    "Dash",
+    "desks"
+   ],
+   [
+    "Dash",
+    "Lockers"
+   ],
+   [
+    "Dash"
+   ]
+  ]
+ },
+ "ordini_innocui_leggimi": "per vocabolario, ogni ordine a pezzi, scritto come nella 7a colonna di gioco/data/italian/commands/<vocabolario>.tsv. Vale solo nel vocabolario attivo NEL MOMENTO in cui l'ordine viene eseguito.",
+ "solo_voce": {
+  "ai_013": [
+   [
+    "Rio"
+   ],
+   [
+    "Hello"
+   ],
+   [
+    "Hi"
+   ],
+   [
+    "Hey Rio"
+   ],
+   [
+    "Hey You"
+   ],
+   [
+    "I'm Sorry"
+   ],
+   [
+    "Thank you"
+   ],
+   [
+    "Listen"
+   ],
+   [
+    "How's life"
+   ],
+   [
+    "What are you doin'"
+   ],
+   [
+    "What are you thinking about"
+   ],
+   [
+    "What's your sign?"
+   ],
+   [
+    "I love you"
+   ],
+   [
+    "I hate you"
+   ],
+   [
+    "Fudge you"
+   ],
+   [
+    "Sleep with me"
+   ],
+   [
+    "Bark like a dog"
+   ],
+   [
+    "This game sucks"
+   ],
+   [
+    "I watch She Spies"
+   ],
+   [
+    "You are on She Spies"
+   ],
+   [
+    "Kill yourself"
+   ],
+   [
+    "Suicide"
+   ]
+  ],
+  "os_604": [
+   [
+    "Rio"
+   ],
+   [
+    "Hello"
+   ],
+   [
+    "Hi"
+   ],
+   [
+    "Hey Rio"
+   ],
+   [
+    "Hey You"
+   ],
+   [
+    "I'm Sorry"
+   ],
+   [
+    "Thank you"
+   ],
+   [
+    "Listen"
+   ],
+   [
+    "How's life"
+   ],
+   [
+    "What are you doin'"
+   ],
+   [
+    "What are you thinking about"
+   ],
+   [
+    "What's your sign?"
+   ],
+   [
+    "I love you"
+   ],
+   [
+    "I hate you"
+   ],
+   [
+    "Fudge you"
+   ],
+   [
+    "Sleep with me"
+   ],
+   [
+    "Bark like a dog"
+   ],
+   [
+    "This game sucks"
+   ],
+   [
+    "I watch She Spies"
+   ],
+   [
+    "You are on She Spies"
+   ],
+   [
+    "Kill yourself"
+   ],
+   [
+    "Suicide"
+   ]
+  ],
+  "os_607": [
+   [
+    "Rio"
+   ],
+   [
+    "Hello"
+   ],
+   [
+    "Hi"
+   ],
+   [
+    "Hey Rio"
+   ],
+   [
+    "Hey You"
+   ],
+   [
+    "I'm Sorry"
+   ],
+   [
+    "Thank you"
+   ],
+   [
+    "Listen"
+   ],
+   [
+    "How's life"
+   ],
+   [
+    "What are you doin'"
+   ],
+   [
+    "What are you thinking about"
+   ],
+   [
+    "What's your sign?"
+   ],
+   [
+    "I love you"
+   ],
+   [
+    "I hate you"
+   ],
+   [
+    "Fudge you"
+   ],
+   [
+    "Sleep with me"
+   ],
+   [
+    "Bark like a dog"
+   ],
+   [
+    "This game sucks"
+   ],
+   [
+    "I watch She Spies"
+   ],
+   [
+    "You are on She Spies"
+   ],
+   [
+    "Kill yourself"
+   ],
+   [
+    "Suicide"
+   ]
+  ],
+  "os_608": [
+   [
+    "Rio"
+   ],
+   [
+    "Hello"
+   ],
+   [
+    "Hi"
+   ],
+   [
+    "Hey Rio"
+   ],
+   [
+    "Hey You"
+   ],
+   [
+    "I'm Sorry"
+   ],
+   [
+    "Thank you"
+   ],
+   [
+    "Listen"
+   ],
+   [
+    "How's life"
+   ],
+   [
+    "What are you doin'"
+   ],
+   [
+    "What are you thinking about"
+   ],
+   [
+    "What's your sign?"
+   ],
+   [
+    "I love you"
+   ],
+   [
+    "I hate you"
+   ],
+   [
+    "Fudge you"
+   ],
+   [
+    "Sleep with me"
+   ],
+   [
+    "Bark like a dog"
+   ],
+   [
+    "This game sucks"
+   ],
+   [
+    "I watch She Spies"
+   ],
+   [
+    "You are on She Spies"
+   ],
+   [
+    "Kill yourself"
+   ],
+   [
+    "Suicide"
+   ]
+  ],
+  "os_611": [
+   [
+    "Rio"
+   ],
+   [
+    "Hello"
+   ],
+   [
+    "Hi"
+   ],
+   [
+    "Hey Rio"
+   ],
+   [
+    "Hey You"
+   ],
+   [
+    "I'm Sorry"
+   ],
+   [
+    "Thank you"
+   ],
+   [
+    "Listen"
+   ],
+   [
+    "How's life"
+   ],
+   [
+    "What are you doin'"
+   ],
+   [
+    "What are you thinking about"
+   ],
+   [
+    "What's your sign?"
+   ],
+   [
+    "I love you"
+   ],
+   [
+    "I hate you"
+   ],
+   [
+    "Fudge you"
+   ],
+   [
+    "Sleep with me"
+   ],
+   [
+    "Bark like a dog"
+   ],
+   [
+    "This game sucks"
+   ],
+   [
+    "I watch She Spies"
+   ],
+   [
+    "You are on She Spies"
+   ],
+   [
+    "Kill yourself"
+   ],
+   [
+    "Suicide"
+   ]
+  ]
+ },
+ "solo_voce_leggimi": "saluti, insulti e domande in elenco: Rio risponde e basta, non cambia niente. Non sono ordini e il cervello non li propone mai: servono solo a non trattarli come ordini che fanno avanzare.",
+ "al_limite": {
+  "guarda la rivista": "scrive 115 (solo \"già guardata\") e 1302, che accende l'analisi della rivista sul monitor",
+  "leggi la rivista": "come sopra, 106 e 1302",
+  "prendi la rivista": "non la prende; accende 1302",
+  "guarda sotto la rivista": "accende 1302",
+  "guarda il giornale": "116 e 1301 (analisi)",
+  "leggi il giornale": "102 e 1301 (analisi)",
+  "prendi il giornale": "non lo prende; accende 1301",
+  "guarda i fogli del rapporto": "442 e 1309 (analisi)",
+  "leggi il rapporto": "1309 (analisi)",
+  "prendi il rapporto": "non lo prende; accende 1309",
+  "guarda il bicchiere": "441 e 1308 (etichetta)",
+  "bevi dal bicchiere": "non beve; accende 1308",
+  "prendi il bicchiere": "non lo prende; accende 1308",
+  "guarda il computer al centro": "131 e 1304 (analisi, con una data)",
+  "guarda il computer a destra": "1304 (analisi)",
+  "guarda il computer a sinistra": "1304 (analisi)",
+  "accendi il computer": "non lo accende; accende 1304",
+  "guarda il quaderno": "132 e 1303 (analisi); 132 letto anche dall'evento 773",
+  "leggi il quaderno": "130 e 1303 (analisi)",
+  "guarda l'appunto della guardia": "136 e 1306 (analisi); 136 letto anche dall'evento 773",
+  "leggi l'appunto della guardia": "139 e 1306 (analisi); 139 letto anche dall'evento 773",
+  "gira l'appunto della guardia": "120 e 1306 (analisi)",
+  "prendi l'appunto della guardia": "non lo prende; accende 1306",
+  "prendi il quaderno": "non scrive niente, ma è \"prendere\"",
+  "compra da bere": "non scrive niente, ma è \"comprare\"",
+  "premi un pulsante": "scrive 123, letto solo dalla sua risposta, ma è \"premere\"",
+  "spara a una sedia": "scrive 119, letto solo dalla sua risposta, ma spara",
+  "controlla la cella 2": "134, letto anche dall'evento 773",
+  "controlla la cella 3": "135, letto anche dall'evento 773",
+  "vai al punto di salvataggio": "apre la schermata SALVA e accende il flag 2000"
+ },
+ "al_limite_leggimi": "FANNO AVANZARE per questa regola (nel dubbio). Motivo per chi volesse ripensarci."
+}

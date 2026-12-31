@@ -22,6 +22,7 @@
 #include "script/collision.hpp"
 #include "game/scene.hpp"
 #include "ui/interaction.hpp"
+#include "game/conversation.hpp"
 #include "ui/combat_targets.hpp"
 #include "ui/combat_panel.hpp"
 #include "ui/control_panel.hpp"
@@ -35,6 +36,7 @@
 namespace lifeline {
 // Owns native services; story branches, waits and replies stay in installed CB.
 class GameSession {
+    friend class Conversation;
     script::Storage storage_;
     AssetDirectory assets_;
     std::filesystem::path user_directory_;
@@ -99,7 +101,21 @@ class GameSession {
     bool laptop_animation_hold_=false,laptop_command_worker_seen_=false;
     bool scene_resource_checkpoint_=false;
     std::deque<CommandGrammar::Parsed> pending_battle_speech_;
+    Conversation conversation_{*this};
+    std::uint64_t saved_mark_=0,loaded_mark_=0,loads_=0;
+public:
+    // Somebody who only looks: told after every update, and of every order given.
+    struct Watcher {std::function<void()> step;std::function<void(const std::string& context,std::span<const std::string> words,bool understood)> order;};
+    // How Rio came into a room: what the safety net (app/rescue.hpp) needs to
+    // make her come in again. A save alone lacks the door she came from.
+    struct Entrance {std::vector<std::uint8_t> context;int scene=0,from=0;std::array<std::int32_t,4> door{};};
+private:
+    Watcher watcher_;
+    Entrance entrance_;std::uint64_t entrances_=0;
+    std::optional<Entrance> resuming_;std::uint64_t resume_mark_=0;
+    std::uint64_t context_mark()const;
     void begin_scene_resources();
+    void tear_down_scene();
     const Resources::JapaneseScene* prepare_scene_edition(int scene);
     script::Bindings create_bindings();
     static bool movement_trace_enabled();
@@ -111,12 +127,46 @@ public:
     explicit GameSession(const AssetDirectory&,bool silent=false,Entry entry=Entry::cell,const std::filesystem::path& user_directory={},std::optional<std::uint32_t> script_seed={},std::unique_ptr<SceneRenderer> renderer={},VoiceLanguage initial_language=VoiceLanguage::english);
     void microphone_sample(std::int16_t sample){live_effects_.microphone(sample,(input_.buttons()&0x2000)!=0);}
     void microphone_state(int value){speech_.device_state(value);}
+    void player_talking(bool value){speech_.player_talking(value);}
     void enter_cell();
     void advance();
     std::uint64_t fullscreen_movie_generation()const{return movies_.fullscreen_generation();}
     bool fullscreen_movie_visible()const{return movies_.fullscreen_visible();}
     bool fullscreen_movie_skippable()const{return movies_.fullscreen_skippable();}
     unsigned fullscreen_movie_frame()const{return movies_.fullscreen_frame();}
+    const std::string& fullscreen_movie_name()const{return movies_.fullscreen_name();}
+    auto playing_cue()const{return voice_.playing_cue();}
+    Conversation& conversation(){return conversation_;}
+    const Conversation& conversation()const{return conversation_;}
+    // Fingerprint of the context last written for, or read from, a save.
+    std::uint64_t saved_mark()const{return saved_mark_;}
+    std::uint64_t loaded_mark()const{return loaded_mark_;}
+    // Games loaded so far, also twice the same one. A finished game that starts
+    // again from the beginning counts, with no mark.
+    std::uint64_t loads()const{return loads_;}
+    std::uint64_t saves_written()const{return storage_.successful_writes();}
+    const Entrance& entrance()const{return entrance_;}
+    std::uint64_t entrances()const{return entrances_;} // Rooms entered so far.
+    // For a session just made with Entry::load: its first update enters that
+    // room as then. loaded_mark() becomes the given one, as after Data Load.
+    void resume(Entrance at,std::uint64_t mark){
+        const int scene=at.scene;resources_.store("__gamecontext",at.context);resuming_=std::move(at);resume_mark_=mark;
+        active_scene_=101;objects_.begin_route_context();process_->complete_scene(scene_group_,scene);
+    }
+    void watch(Watcher watcher){watcher_=std::move(watcher);}
+    const std::filesystem::path& user_directory()const{return user_directory_;}
+    const script::FlagBank& story_flags()const{return std::as_const(*process_).flags();}
+    const auto& items()const{return inventory_.records(0);}
+    auto battle_enemies()const{return process_->battle_enemies(scene_group_);}
+    std::string object_model(unsigned slot)const{const auto* object=slot<32?objects_.instance(slot):nullptr;return object?object->name.substr(0,object->name.find('.')):std::string{};}
+    const std::string& voice_bank()const{return voice_.name();}
+    int active_scene()const{return active_scene_;}
+    bool story_flag(unsigned id)const{return std::as_const(*process_).flags().peek(id);}
+    // Quantity of a held item; its own flag tells whether Rio has it.
+    int item_quantity(unsigned id)const{
+        const auto* record=inventory_.record(0,id);if(!record)return 0;
+        const int flag=record->fields[1];return flag>0&&flag<32768&&story_flag(unsigned(flag))?int(record->quantity()):0;
+    }
     void voice_language(VoiceLanguage);
     VoiceLanguage voice_language()const{return voice_language_;}
     void text_language(TextLanguage language){
@@ -129,6 +179,8 @@ public:
     }
     bool skip_fullscreen_movie(std::uint64_t generation){return movies_.request_skip_fullscreen(generation);}
     const Pause& pause()const{return pause_;}
+    // Sounds and films stand still while the player writes a note; the caller stops the updates.
+    void hold_sounds(bool value){if(!pause_.active()){voice_.pause(value);sound_.pause(value);movies_.pause(value);}}
     void finish_settings(){pause_.finish_settings();input_.buttons(0);advance();}
     bool return_to_title()const{return title_requested_||(reset_group_>=0&&process_->group_result(reset_group_)==1004);}
     bool frontend_menu()const{return active_scene_>=1001;}
@@ -226,10 +278,12 @@ public:
     script::AnalysisAssets& analysis_assets(){return analysis_assets_;}
     const script::Interface& interface()const{return interface_;}
     CombatPanel& combat_panel(){return combat_panel_;}
+    bool combat_panel_active()const{return combat_panel_.active();}
     const CombatTargets& combat_targets()const{return combat_targets_;}
     const script::Effects& live_effects()const{return live_effects_;}
     script::Effects& live_effects(){return live_effects_;}
     bool collision_grid_loaded()const{return collision_.grid().loaded();}
+    const CollisionGrid& collision_grid()const{return collision_.grid();}
     ControlPanel& control_panel(){return control_panel_;}
     InventoryPanel& inventory_panel(){return inventory_panel_;}
     InventoryPanel& keyword_panel(){return keyword_panel_;}
@@ -267,7 +321,13 @@ public:
     std::string debug_map()const{return navigator_.debug_description();}
     void debug_enable_voice_audio(){voice_.debug_enable_audio();}
     const script::VoiceBank& debug_voice_bank()const{return voice_;}
+    // Rehearsals only: visual effects draw from a fixed sequence instead of the
+    // PC clock, so the same orders always lead to the same game.
+    void debug_steady_effects(){effect_random_=script::EffectRandom([n=1u]()mutable{n=n*69069u+1u;return std::pair{n>>8,n>>20};});}
     unsigned debug_dispatch_scene_event(unsigned event){return process_->dispatch(event);}
+    void debug_quantity(int id,int value){inventory_.debug_quantity(id,value);}
+    // Same road as Data Load: restore the context, then start the scene it names.
+    void debug_load(std::vector<std::uint8_t> bytes,int next){resources_.store("__gamecontext",std::move(bytes));active_scene_=101;objects_.begin_route_context();process_->complete_scene(scene_group_,next);}
     unsigned debug_spawn_scene_address(std::uint32_t byte_address){return process_->spawn(byte_address/4);}
     float debug_scene_data(std::uint32_t word)const{return process_->inspect_data(scene_group_,word);}
     const auto& debug_collisions()const{return collision_.records();}

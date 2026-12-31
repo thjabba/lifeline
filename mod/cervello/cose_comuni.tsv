@@ -1,0 +1,100 @@
+# Il dizionario delle cose, uno solo per tutto il gioco: serve a (1) riconoscere di che cosa parla la frase, (2) sapere di che genere e', (3) accorgersi che qui una cosa simile non c'e'.
+# chiave	genere	gn	parole (senza accenti, espressione regolare intera)
+# Scritto da scheda_rio/lavoro/motivi/ANTICIPAZIONI_fai_dizionario.py (PS5): si cambia li'. Le chiavi elencate in generi.json, "solo_se_c_e", valgono solo se la parola detta e' fra i nomi di una cosa della stanza.
+porta	porta	fs	port[ae]|porton[ei]|portic(?:ina|ine)|usc(?:io|i)|sportello di servizio
+serranda	porta	fs	serrand[ae]|saracinesc(?:a|he)
+cancello	porta	ms	cancell[oi]|grat[ae]
+finestra	finestra	fs	finestr[ae]|finestrin[oi]|obl[oo]|vetri dell' esterno|lucernar(?:io|i)
+vetrata	vetro	fs	vetrat[ae]|vetr[oi]|parete di vetro
+tenda	tenda	fs	tendin[ae]|tend[ae]|tendon[ei]|venezian[ae]|tapparell[ae]
+stendardo	tenda	ms	stendard[oi]|bandier[ae]|drapp[oi]
+specchio	specchio	ms	specch(?:io|i)|specchier[ae]
+luce	luce	fs	lampad[ae]|lampadin[ae]|luc[ei]|farett[oi]|neon|lampadar(?:io|i)|lampion[ei]|lume|abat jour|plafonier[ae]|illuminazione
+candela	luce	fs	candel[ae]|candelabr[oi]
+interruttore	comando	ms	interruttor[ei]
+pannello	pannello	ms	pannell[oi]|riquadr[oi]|lastr[ae]|sportell(?:o|i|in[oi])
+schermino	schermo	ms	schermin[oi]|displ[ae][iy]|schermett[oi]|lettor[ei] di (?:carte|schede|badge|tessere)|tastierin[oi]|citofono
+schermo	schermo	ms	scherm[oi]|monitor|televisor[ei]|tv|computer|pc|terminal[ei]
+telecamera	telecamera	fs	telecamer[ae]
+videocamera	piccola	fs	videocamer[ae]|fotocamer[ae]|macchin[ae] fotografic(?:a|he)
+macchina	macchina	fs	distributor[ei]|macchinett[ae]|macchin[ae]|macchinari?o?|frigorifer[oi]|frigo|apparecch(?:io|i)|console|quadro elettrico|generator[ei]|fornell[oi]|forn[oi]|microonde|lavastoviglie|lavatric[ei]|aspirapolvere|fotocopiatric[ei]|stampant[ei]|proiettor[ei]|elevator[ei]|montacarichi|bracc(?:io|i) (?:robotic|meccanic)[oi]
+gru	macchina	fs	gru|carroponte
+cilindro	macchina	ms	cilindr[oi]
+colonnina	macchina	fs	colonnin[ae]|totem|postazione di salvataggio
+tavolo	mobile	ms	tavol[oi]|tavolin[oi]|tavolat[ae]|bancon[ei]|banc[oh]i?|consolle|mensol[ae]
+scrivania	mobile	fs	scrivani[ae]|postazion[ei]
+scaffale	mobile	ms	scaffal[ei]|scaffalatur[ae]|libreri[ae]|rack
+appendiabiti	mobile	ms	appendiabiti|attaccapanni
+sedia	sedile	fs	sedi[ae]|poltron[ae]|poltroncin[ae]|sgabell[oi]|divan[oi]|divanett[oi]
+panca	sedile	fs	panc[ah]e?|panchin[ae]|panchett[ae]|brandin[ae]|puff|pouf
+letto	letto	ms	lett[oi]|lettin[oi]|materass[oi]|cuscin[oi]|copert[ae]|lenzuol[aoi]|barell[ae]
+tavolo_operatorio	operatorio	ms	tavol[oi] operator(?:io|i)|lettin[oi] operator(?:io|i)
+armadio	contenitore	ms	armad(?:io|i)|armadiett[oi]|guardarob[ae]|creden[sz][ae]|cassettier[ae]|comodin[oi]|como|mobiletto
+cassetto	contenitore	ms	cassett[oi]
+cestino	contenitore	ms	cestin[oi]|pattumier[ae]|bidon[ei]|spazzatura|secch[io]o?|secchiell[oi]
+scatola	contenitore	fs	scatol[ae]|cass[ae]|scaton[ei]|pacc(?:o|hi)|valigi[ae]|valige|valigett[ae]|bors[ae]|borsett[ae]|zain[oi]|baul[ei]|contenitor[ei]|barattol[oi]|sacchett[oi]|sacc(?:o|hi)|custodi[ae]|cest[oi]|cestell[oi]
+cassaforte	contenitore	fs	cassafort[ei]|cassett[ae] di sicurezza
+vetrina	contenitore	fs	vetrin[ae]|vetrinett[ae]|tec(?:a|he)
+griglia	condotto	fs	grigli[ae]|bocchett[ae]|condott[oi]|presa d' aria|prese d' aria|ventilazion[ei]|aerazione|feritoi[ae]|fessur[ae]
+condizionatore	condotto	ms	condizionator[ei]|climatizzator[ei]|ventilator[ei]|scatol[ae] grig(?:ia|ie)
+tubo	condotto	ms	tub[oi]|tubatur[ae]|cannell[ae]
+cavo	pericolo	ms	cav[oi]|fil[oi]|fili elettrici
+barra	fissa	fs	barr[ae]|manigli(?:one|oni)|spranga|spranghe|cos[oa] ross[oa]|estintor[ei] ross[oi]
+canalina	pavimento	fs	canalin[ae]|canalett[ae]|striscia blu|riga blu|binari[oa]?
+pavimento	pavimento	ms	paviment[oi]|mattonell[ae]|piastrell[ae]|moquette
+parete	parete	fs	paret[ei]|mur[oi]|muratur[ae]
+soffitto	soffitto	ms	soffitt[oi]
+rientranza	parete	fs	rientranz[ae]|nicchi[ae]|angolo buio|angolino
+colonna	parete	fs	colonn[ae]|pilastr[oi]
+scala	scala	fs	scal[ae]|scalin[oi]|gradin[oi]|scalett[ae]|ringhier[ae]|balaustr[ae]
+ascensore	porta	ms	ascensor[ei]
+portello	porta	ms	portell[oi]|portellon[ei]|boccaport[oi]
+cabina	contenitore	fs	cabin[ae]|ripostigli[oa]?|sgabuzzin[oi]
+foglio	carta	ms	fogli?o?|fogliett[oi]|cart[ae]|cartacc[ei]a?|document[oi]|volantin[oi]
+scritto	carta	ms	appunt[oi]|biglietto|biglietti|questionar(?:io|i)|invit[oi]|rapport[oi]|progett[oi]|menu|registr[oi]|fot(?:o|ografi[ae])|opuscol[oi]|depliant|fattur[ae]|ricevut[ae]|radiografi[ae]|manual[ei]|catalog(?:o|hi)|avvis[oi]
+cartellina	carta	fs	cartellin[ae]|raccoglitor[ei]|fascicol[oi]
+giornale	carta	ms	giornal[ei]|quotidian[oi]
+rivista	carta	fs	rivist[ae]|magazin[ei]?
+libro	carta	ms	libr[oi]|volum[ei]|enciclopedi[ae]
+quaderno	carta	ms	quadern[oi]|diar(?:io|i)|agend[ae]|taccuin[oi]
+cartello	scritta	ms	cartell[oi]|insegn[ae]|scritt[ae]|targ(?:a|he)|targhett[ae]|etichett[ae]|bachec(?:a|he)|lavagn[ae]|tabellon[ei]|numer[oi] sul(?:la|le) (?:paret[ei]|mur[oi]|port[ae]|cell[ae])
+adesivo	scritta	ms	adesiv[oi]|bollin[oi]|bigliettin[oi]
+calendario	scritta	ms	calendar(?:io|i)
+quadro	decorazione	ms	quadr[oi]|dipint[oi]|poster|stamp[ae]|cornic[ei]
+statua	decorazione	fs	statu[ae]|scultur[ae]|bust[oi]|armatur[ae]
+pietra	decorazione	fs	pietr[ae]|mineral[ei]|cristall[oi]
+pianta	decorazione	fs	piant[ae]|piantin[ae]|palm[ae]|vas[oi]|fior[ei]|alber[oi] di natale|albero|alberello|mazz[oi] di fiori
+tappeto	decorazione	ms	tappet[oi]|zerbin[oi]
+orologio	decorazione	ms	orolog(?:io|i)|svegli[ae]
+bicchiere	stoviglia	ms	bicchier[ei]|bicchierin[oi]|tazz[ae]|tazzin[ae]|bottigli[ae]|piatt[oi]|posat[ae]|stoviglie|pentol[ae]|padell[ae]|vassoi[oi]?|calic[ei]
+cibo	cibo	ms	cib[oi]|panin[oi]|pane|frutt[ao]|mel[ae]|tort[ae]|biscott[oi]|ciambell[ae]|prosciutt[oi]|caramell[ae]|razion[ei]
+pasto	cibo	ms	cena|pranzo|formaggi?o?|zucchero|bustin[ae] di te
+bevanda	cibo	fs	caffe|vin[oi]|champagne|spumante|birr[ae]|succ(?:o|hi)|bibit[ae]|lattin[ae]|liquor[ei]
+acqua	liquido	fs	acqua|pozzanghera|liquid[oi]|pozz[ae]
+macchia	macchia	fs	macchi[ae]|chiazz[ae]|sangue|bruciatur[ae]|graffi[oi]?
+corpo	corpo	ms	corp[oi]|cadaver[ei]|mort[oi] per terra|scheletr[oi]|person[ae] a terra|uomo a terra|donna a terra|guardi[ae] mort[ae]|uomo morto|donna morta|salm[ae]
+persona	persona	fs	donn[ae]|uom(?:o|ini)|premier|first lady|segretar(?:io|ia)|guardi[ae] del corpo|cameraman|ricercator[ei]|allen
+maceria	maceria	fs	maceri[ae]|calcinacci?o?|rottam[ei]|detrit[oi]|vetri rotti|coccio|cocci
+fuoco	pericolo	ms	fuoco|fiamm[ae]|incendio|fumo|scintill[ae]
+bomba	pericolo	fs	bomb[ae]|ordign[oi]|esplosiv[oi]
+lavandino	sanitario	ms	lavandin[oi]|lavell[oi]|rubinett[oi]
+bagno	sanitario	ms	water|gabinett[oi]|tazza del water|docci[ae]|vasca|vasche|bidet
+telefono	comando	ms	telefon[oi]|telefonin[oi]|cellular[ei]|cornett[ae]|interfon[oi]
+estintore	attrezzo	ms	estintor[ei]|idrant[ei]
+attrezzo	attrezzo	ms	martell[oi]|cacciavit[ei]|attrezz[oi]|chiave inglese|piede di porco|ascia|scopa|cord[ae]|casc(?:o|hi)|mascher[ae] d' ossigeno|bombol[ae]|carrell[oi]|dispositiv[oi]|tubo d' acciaio
+medicina	medicina	fs	medicin[ae]|medicinal[ei]|farmac[oi]|pillol[ae]|siring(?:a|he)|cerott[oi]|garz[ae]|flacon[ei]|provett[ae]
+flebo	medicina	fs	flebo
+arma	arma	fs	fucil[ei]|coltell[oi]|manganell[oi]|taser|munizion[ei]|proiettil[ei]|lanciafiamme|mitragliatric[ei]|granat[ae]
+chiave	piccola	fs	chiav[ei]|tesser[ae]|tesserin[oi]|badge|scheda magnetica|telecomand[oi]
+leva	comando	fs	lev[ae]|manopol[ae]|tastier[ae]
+roba	piccola	fs	asciugaman[oi]|fazzolett[oi]|carta igienica|shampoo|sapon[ei]|profum[oi]|rossett[oi]|occhiali|portasigar[oi]|sigar[oi]|sigarett[ae]|accendin[oi]|portafogl\w*|ciondol[oi]|collan[ae]|gioiell[oi]
+disco	piccola	ms	disc(?:o|hi)|dvd|videocassett[ae]
+portacenere	piccola	ms	portacener[ei]|posacener[ei]
+manette	attrezzo	fs	manett[ae]
+giocattolo	decorazione	ms	giocattol[oi]|peluche|bambol[ae]|orsacchiott[oi]
+animale	animale	ms	gatt[oi]|can[ei]|top[oi]|insett[oi]|scarafaggi?o?|ragn[oi]
+vestito	indumento	ms	vestit[oi]|accappato(?:io|i)|camic[ei]|camici[ae]|giacca|giacche(?! (?:ci|non|sei|hai|ho|lo|la|mi|ti|e|c'))|cappott[oi]|guant[oi]|parrucc(?:a|he)|cappell[oi]
+trucco	piccola	ms	trucc(?:o|hi)
+pianoforte	mobile	ms	pianofort[ei]|bigliard[oi]|biliard[oi]|jukebox
+panorama	panorama	ms	panoram[ai]|stell[ae]|spazio fuori|la terra (?:fuori|dal|dalla)|pianet[ai]|lun[ae]
+cella	cella	fs	cell[ae]|prigion[ei]|gabbi[ae]

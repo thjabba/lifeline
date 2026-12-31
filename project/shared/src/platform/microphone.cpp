@@ -32,6 +32,9 @@ void MicrophoneInput::finish(){
 void MicrophoneInput::prepare(){
     try{synchronize_device();}catch(const std::exception& error){error_=error.what();return;}
     if(armed_ || completed_ || limited_)return;
+#ifdef LIFELINE_RIO
+    if(fake.on){error_.clear();fake.last=SDL_GetTicks();armed_=true;return;}
+#endif
     if(!(SDL_WasInit(SDL_INIT_AUDIO)&SDL_INIT_AUDIO) && !SDL_InitSubSystem(SDL_INIT_AUDIO)){error_=SDL_GetError();return;}
     if(!stream_){const SDL_AudioSpec spec{SDL_AUDIO_F32,1,16000};stream_.reset(SDL_OpenAudioDeviceStream(recording_device_selection().id,&spec,nullptr,nullptr));}
     if(!stream_){error_=SDL_GetError();return;}
@@ -48,6 +51,9 @@ void MicrophoneInput::synchronize(){
     active_utterance_=next_utterance_++;
     events_.push_back({MicrophoneUtteranceEvent::Type::begin,active_utterance_,pcm_});
     recording_=true;
+#ifdef LIFELINE_RIO
+    ++fake.presses;
+#endif
 }
 void MicrophoneInput::event(const SDL_Event& e,SDL_JoystickID selected,bool can_start){
     audio_device_event(e);
@@ -55,20 +61,35 @@ void MicrophoneInput::event(const SDL_Event& e,SDL_JoystickID selected,bool can_
     if(e.type==SDL_EVENT_WINDOW_FOCUS_LOST){cancel();return;}
     if((e.type==SDL_EVENT_GAMEPAD_REMOVED||e.type==SDL_EVENT_JOYSTICK_REMOVED)&&e.gdevice.which==pad_id_){bindings_.reset(1);pad_=false;pad_id_=0;if(!keyboard_)cancel();else synchronize();return;}
     for(const auto edge:bindings_.event(e,selected?selected:pad_id_))if(edge.action==InputAction::speak){
-        if(edge.down&&!can_start){bindings_.release(InputAction::speak,edge.source);continue;}
+        if(edge.down&&!can_start){refused_[edge.source?1:0]=true;refused_at_=SDL_GetTicks();continue;}
+        if(refused_[edge.source?1:0]){refused_[edge.source?1:0]=false;if(!edge.down)continue;}
         if(edge.source){pad_=edge.down;pad_id_=pad_?selected:0;}else keyboard_=edge.down;
         if(device_release_){if(!keyboard_&&!pad_)device_release_=false;continue;}
         synchronize();
     }
 }
+bool MicrophoneInput::begin_refused(SDL_JoystickID selected){
+    if(recording_||!(refused_[0]||refused_[1])||SDL_GetTicks()-refused_at_>8000)return false;
+    if(refused_[1]){pad_=true;pad_id_=selected;}else keyboard_=true;
+    refused_={};synchronize();return recording_;
+}
 void MicrophoneInput::update(){
     try{synchronize_device();}catch(const std::exception& error){error_=error.what();stop();return;}
     if(!armed_)return;
     std::array<float,1024> buffer{};
-    while(!recording_ || samples_<160000){
+#ifdef LIFELINE_RIO
+    if(fake.on){
+        const auto now=SDL_GetTicks();std::vector<std::int16_t> added;
+        for(auto n=std::min<Uint64>(now-fake.last,2000)*16,at=(now*16>=n?now*16-n:0);n--;++at){const auto from=fake.start*16;added.push_back(at>=from&&at-from<fake.samples.size()?fake.samples[at-from]:std::int16_t((at*7919)%3)-1);}
+        fake.last=now;
+        if(recording_){if(samples_+added.size()>capture_limit_)added.resize(capture_limit_-samples_);pcm_.insert(pcm_.end(),added.begin(),added.end());samples_+=unsigned(added.size());spectrum_.push(added);if(!added.empty())events_.push_back({MicrophoneUtteranceEvent::Type::audio,active_utterance_,std::move(added)});}
+        else{preroll_.insert(preroll_.end(),added.begin(),added.end());if(preroll_.size()>preroll_limit_)preroll_.erase(preroll_.begin(),preroll_.end()-preroll_limit_);}
+    }else
+#endif
+    while(!recording_ || samples_<capture_limit_){
         const int available=SDL_GetAudioStreamAvailable(stream_.get());
         if(available<0){error_=SDL_GetError();stop();pcm_.clear();completed_.reset();return;}if(!available)break;
-        const auto count=std::min({unsigned(available)/unsigned(sizeof(float)),unsigned(buffer.size()),recording_?160000-samples_:160000u});if(!count)break;
+        const auto count=std::min({unsigned(available)/unsigned(sizeof(float)),unsigned(buffer.size()),recording_?capture_limit_-samples_:160000u});if(!count)break;
         const auto bytes=SDL_GetAudioStreamData(stream_.get(),buffer.data(),int(count*sizeof(float)));
         if(bytes<0){error_=SDL_GetError();stop();pcm_.clear();completed_.reset();return;}if(!bytes)break;
         const auto first=pcm_.size();
@@ -82,10 +103,11 @@ void MicrophoneInput::update(){
         }
         // Retain only enough pre-button audio for event/device latency. The
         // former half second could include the preceding game dialogue
-        // or microphone prompt in a push-to-talk command.
-        else if(preroll_.size()>1280)preroll_.erase(preroll_.begin(),preroll_.end()-1280);
+        // or microphone prompt in a push-to-talk command. The Italian phrase
+        // search tolerates more, which saves a first syllable spoken early.
+        else if(preroll_.size()>preroll_limit_)preroll_.erase(preroll_.begin(),preroll_.end()-preroll_limit_);
     }
-    if(recording_ && samples_>=160000){
+    if(recording_ && samples_>=capture_limit_){
         const bool released=finishing_ || (!keyboard_ && !pad_);
         limited_=true;
         if(released)finish();else stop();

@@ -23,6 +23,7 @@ public:
     void select(unsigned bank,const std::string& member);
     const Record* record(unsigned bank,int id)const;
     const Record* japanese_text(unsigned bank,int id);
+    void debug_quantity(int id,int value){auto& r=banks_.at(0);if(auto f=r.find(id);f!=r.end())f->second.fields[2]=value;}
     const auto& records(unsigned bank)const{return banks_.at(bank);}
     Bindings bindings();
     void speech_attempt();

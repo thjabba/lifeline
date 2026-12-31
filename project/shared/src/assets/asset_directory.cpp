@@ -1,9 +1,19 @@
 #include "assets/asset_directory.hpp"
+#include <SDL3/SDL_filesystem.h>
 
 namespace lifeline {
+static std::filesystem::path language_folder(const std::filesystem::path& data,const char* name){
+    const auto* base=SDL_GetBasePath();const std::string text(base?base:"");
+    const auto here=std::filesystem::path(std::u8string(text.begin(),text.end()));std::error_code error;
+    for(const auto& own:{here/"rio"/name,here/".."/name,here/"../.."/name})
+        if(std::filesystem::is_regular_file(own/"voices.tsv",error))return std::filesystem::weakly_canonical(own);
+    return data/name;
+}
+std::filesystem::path italian_folder(const std::filesystem::path& data){return language_folder(data,"italian");}
+std::filesystem::path english_folder(const std::filesystem::path& data){return language_folder(data,"english");}
 AssetDirectory::AssetDirectory(const std::filesystem::path& root) {
     if(!std::filesystem::is_directory(root)) throw std::runtime_error("Cannot open asset folder: "+root.string()+". Run build.bat to prepare game data.");
-    root_=std::filesystem::canonical(root);
+    root_=std::filesystem::canonical(root);italian_=italian_folder(root_).parent_path();english_=english_folder(root_).parent_path();
 }
 std::filesystem::path AssetDirectory::location(const std::string& logical_path) const {
     if(logical_path.empty() || logical_path.front()=='/' || logical_path.back()=='/' || logical_path.find_first_of("\\:")!=std::string::npos ||
@@ -15,7 +25,8 @@ std::filesystem::path AssetDirectory::location(const std::string& logical_path) 
         if(part.empty() || part=="." || part=="..") throw std::runtime_error("Noncanonical external asset path");
         if(stop==std::string::npos) break;start=stop+1;
     }
-    const auto file=std::filesystem::weakly_canonical(root_/logical_path),relative=file.lexically_relative(root_);
+    const auto& root=logical_path.starts_with("italian/")?italian_:logical_path.starts_with("english/")?english_:root_;
+    const auto file=std::filesystem::weakly_canonical(root/logical_path),relative=file.lexically_relative(root);
     if(relative.empty() || relative.is_absolute() || *relative.begin()=="..") throw std::runtime_error("External asset path leaves data folder");
     return file;
 }

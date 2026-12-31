@@ -56,4 +56,32 @@ void replace_file(const std::filesystem::path& from,const std::filesystem::path&
 bool local_time(std::time_t value,std::tm& result){return localtime_s(&result,&value)==0;}
 void configure_window_icons(){SDL_SetHint(SDL_HINT_WINDOWS_INTRESOURCE_ICON,"101");SDL_SetHint(SDL_HINT_WINDOWS_INTRESOURCE_ICON_SMALL,"101");}
 void sync_window(SDL_Window* window){if(!SDL_SyncWindow(window))throw std::runtime_error(SDL_GetError());}
+namespace {
+HWND other_window(){
+    HWND found=nullptr;
+    EnumWindows([](HWND window,LPARAM result)->BOOL{
+        DWORD process=0;GetWindowThreadProcessId(window,&process);wchar_t name[64]{},text[64]{};
+        GetClassNameW(window,name,64);GetWindowTextW(window,text,64);
+        if(process==GetCurrentProcessId()||!IsWindowVisible(window)||std::wstring_view(name)!=L"SDL_app"||!std::wstring_view(text).starts_with(L"Lifeline - prova Rio"))return TRUE;
+        *reinterpret_cast<HWND*>(result)=window;return FALSE;
+    },reinterpret_cast<LPARAM>(&found));
+    return found;
+}
+}
+bool only_copy(const std::filesystem::path& user){
+    std::error_code error;auto folder=std::filesystem::weakly_canonical(user,error).wstring();if(folder.empty())folder=user.wstring();
+    CharLowerBuffW(folder.data(),DWORD(folder.size()));std::uint64_t hash=1469598103934665603ull;for(const wchar_t c:folder)hash=(hash^std::uint64_t(c))*1099511628211ull;
+    // Held, on purpose, until the process ends.
+    static const HANDLE mine=CreateMutexW(nullptr,FALSE,(L"Local\\LifelineProvaRio-"+std::to_wstring(hash)).c_str());
+    if(!mine)return true; // Never a reason not to play.
+    HWND shown=nullptr;
+    for(unsigned i=0;i<40;++i){
+        const auto state=WaitForSingleObject(mine,250);if(state!=WAIT_TIMEOUT)return true;
+        // The other copy may be closing: only a window that stays is brought forward.
+        const HWND window=other_window();
+        if(window&&window==shown){if(IsIconic(window))ShowWindow(window,SW_RESTORE);if(!SetForegroundWindow(window))FlashWindow(window,TRUE);return false;}
+        shown=i>=3?window:nullptr;
+    }
+    return false;
+}
 }

@@ -5,7 +5,7 @@
 #include <sstream>
 
 namespace lifeline {
-enum class CommandLanguage { english, japanese };
+enum class CommandLanguage { english, japanese, italian };
 inline constexpr const char* japanese_command_index="speech/japanese/catalog.tsv";
 inline constexpr const char* japanese_command_acoustics="speech/japanese/acoustics.bin";
 

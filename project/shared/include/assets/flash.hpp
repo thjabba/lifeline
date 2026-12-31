@@ -95,6 +95,7 @@ public:
     std::optional<unsigned> japanese_menu_font;
     std::map<unsigned,unsigned> japanese_menu_art;
     bool japanese_menu=false;
+    std::map<unsigned,unsigned> italian_art; // Authored texture to its Italian picture.
     FlashMovie(std::span<const unsigned char>,std::string name);
 };
 class FlashPlayer {

@@ -59,6 +59,15 @@ bool VoiceBank::playing(const Playback& channel)const{
     if(!channel.stream)return false;const int queued=SDL_GetAudioStreamQueued(channel.stream.get());
     if(queued<0)throw std::runtime_error(SDL_GetError());return queued!=0;
 }
+std::optional<VoiceBank::PlayingCue> VoiceBank::playing_cue()const{
+    if(!speaking())return {};
+    const auto& channel=channels_[*current_];if(!channel.rate||!channel.source_bytes)return {};
+    const std::uint64_t total=channel.source_bytes/2;
+    std::uint64_t remaining=0;
+    if(silent_)remaining=channel.silent_samples/60;
+    else {const int queued=SDL_GetAudioStreamQueued(channel.stream.get());if(queued<0)throw std::runtime_error(SDL_GetError());remaining=std::uint64_t(queued)/2;}
+    return PlayingCue{voice_,(total-std::min(total,remaining))*1000/channel.rate,total*1000/channel.rate,playback_};
+}
 bool VoiceBank::speaking()const{return current_ && playing(channels_[*current_]);}
 unsigned VoiceBank::active_channels()const{unsigned count=0;for(const auto& channel:channels_)count+=playing(channel);return count;}
 void VoiceBank::release(Playback& channel){
@@ -68,7 +77,7 @@ void VoiceBank::release(Playback& channel){
     channel.silent_samples=0;channel.source_bytes=0;channel.active=false;
 }
 void VoiceBank::stop(){
-    face_channel_.reset();for(auto& channel:channels_)release(channel);
+    face_channel_.reset();reply_channel_.reset();for(auto& channel:channels_)release(channel);
     if(face_){face_->poses[1]=face_->poses[0];face_->poses[3]=face_->poses[2];face_->first_weight=face_->second_weight=0;}
 }
 void VoiceBank::reset(){stop();for(auto& channel:channels_)channel=Playback{};current_.reset();recordings_.clear();name_.clear();archive_.clear();}
@@ -85,7 +94,9 @@ void VoiceBank::advance(){
             if(channel.rate)face_tick_=unsigned(std::uint64_t(consumed)*60/(channel.rate*2));
         }
     }
-    if(face_channel_&&playing(channels_[*face_channel_]))advance_face();
+    if(face_channel_)mime_ticks_=0; // A real line always wins.
+    if(mime_ticks_){--mime_ticks_;advance_face();}
+    else if(face_channel_&&playing(channels_[*face_channel_]))advance_face();
     else if(face_){
         // Stop advancing expired facial data. Facial metadata is not speaker
         // identity: the actor's authored enable/disable state decides whether
@@ -94,8 +105,25 @@ void VoiceBank::advance(){
     }
     for(unsigned slot=0;slot<channels_.size();++slot){auto& channel=channels_[slot];
         if(channel.silent_samples)channel.silent_samples=channel.silent_samples>channel.rate?channel.silent_samples-channel.rate:0;
-        if(channel.active && !playing(channel)){if(face_channel_==slot)face_channel_.reset();release(channel);}
+        if(channel.active && !playing(channel)){if(face_channel_==slot)face_channel_.reset();if(reply_channel_==slot)reply_channel_.reset();release(channel);}
     }
+}
+void VoiceBank::mime(const std::vector<MimeKey>& keys,unsigned blend){
+    if(keys.size()<2)return;
+    face_keys_.clear();mime_ticks_=0;
+    for(const auto& key:keys){face_keys_.push_back({key.base,key.pose,std::max(1u,key.ticks),key.weight});mime_ticks_+=std::max(1u,key.ticks);}
+    face_blend_=std::max(1u,blend);face_key_=face_tick_=0;face_end_=face_keys_[0].ticks;face_.reset();
+}
+std::uint64_t VoiceBank::reply(unsigned id){
+    const auto before=playback_;reply_stop();
+    if(!recording(id))return 0;
+    play(id);if(playback_==before)return 0;
+    reply_channel_=current_;return playback_;
+}
+void VoiceBank::reply_stop(){
+    if(!reply_channel_)return;
+    if(face_channel_==reply_channel_)face_channel_.reset();
+    release(channels_[*reply_channel_]);reply_channel_.reset();
 }
 void VoiceBank::play(unsigned id,const Invocation* call){
     // 162e80 searches four inactive slots. Saturation leaves the current cue
@@ -119,12 +147,12 @@ void VoiceBank::play(unsigned id,const Invocation* call){
     channel.rate=unsigned(spec.freq);
     if(select_face(*bytes))face_channel_=slot;
     channel.source_bytes=size;
-    if(silent_){channel.silent_samples=std::uint64_t(size/2)*60;channel.active=true;current_=slot;voice_=id;return;}
+    if(silent_){channel.silent_samples=std::uint64_t(size/2)*60;channel.active=true;current_=slot;voice_=id;++playback_;return;}
     if(!stream)stream=open_audio_stream(AudioBus::dialogue,spec);
     if(!stream || !SDL_PutAudioStreamData(stream.get(),raw,int(size)) || !SDL_FlushAudioStream(stream.get()) || !SDL_ResumeAudioStreamDevice(stream.get())){
         const std::string error=SDL_GetError();if(stream)SDL_ClearAudioStream(stream.get());throw std::runtime_error(error);
     }
-    channel.active=true;current_=slot;voice_=id;
+    channel.active=true;current_=slot;voice_=id;++playback_;
 }
 void VoiceBank::select(const std::string& member){
     // Original 162be0..162c04 stores the nullable resource lookup and returns

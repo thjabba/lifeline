@@ -20,6 +20,14 @@ void MenuInput::directions(std::uint64_t now,bool emit) {
 void MenuInput::set(unsigned source,Control control,bool down,std::uint64_t now) {
     auto& held=held_[source][unsigned(control)];if(held==down) return;held=down;
     if(control<=Control::right) {directions(now,true);return;}
+    if(control==Control::confirm||control==Control::start||control==Control::alternate) {
+        if(down) {if(press_confirms_&&!confirm_spent_) {confirm_spent_=true;actions_.push_back(MenuAction::confirm);}}
+        else if(confirm_spent_) {
+            // One press may arrive from two devices: spent until both let go.
+            confirm_spent_=std::any_of(held_.begin(),held_.end(),[](const auto& device){return device[unsigned(Control::confirm)]||device[unsigned(Control::start)]||device[unsigned(Control::alternate)];});
+            return;
+        }
+    }
     if(!down) {
         // Desktop controller mappings can deliver both A and Return. Wait
         // until both sources release so one press cannot confirm twice.
@@ -43,7 +51,7 @@ void MenuInput::set(unsigned source,Control control,bool down,std::uint64_t now)
     }
 }
 void MenuInput::clear_gamepad(std::uint64_t now) {held_[1]={};held_[2]={};bindings_.reset(1);directions(now,false);}
-void MenuInput::reset() {held_={};direction_={};next_repeat_={};actions_.clear();bindings_.reset();}
+void MenuInput::reset() {held_={};confirm_spent_=false;direction_={};next_repeat_={};actions_.clear();bindings_.reset();}
 void MenuInput::event(const SDL_Event& event,std::uint64_t now,bool any_button) {
     if(any_button!=any_button_){reset();any_button_=any_button;}
     observe_prompt_input(event,gamepad_id());

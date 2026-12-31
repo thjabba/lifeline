@@ -1,3 +1,4 @@
+#include "ui/italian_text.hpp"
 #include "ui/input_prompts.hpp"
 #include "ui/menu_text.hpp"
 #include "platform/bindings.hpp"
@@ -80,7 +81,7 @@ FlashDraw prompt_label(const FlashMovie& movie,unsigned id,math::Vector4 bounds,
 }
 FlashDraw continue_prompt(const FlashMovie& movie,unsigned id,math::Vector4 bounds,bool right_aligned){
     const auto binding=input_prompt(InputAction::confirm);
-    return prompt_label(movie,id,bounds,right_aligned,binding=="Unbound"?"set Confirm in Controls":"press ["+binding+"]");
+    return prompt_label(movie,id,bounds,right_aligned,italian_texts_enabled()?(binding=="Nessuno"?"scegli Conferma in Comandi":"premi ["+binding+"]"):binding=="Unbound"?"set Confirm in Controls":"press ["+binding+"]");
 }
 unsigned copy_font(FlashMovie& movie,const FlashMovie& source,unsigned font){
     if(movie.textures.empty())throw std::runtime_error("Prompt movie has no texture atlas");
@@ -90,7 +91,7 @@ unsigned copy_font(FlashMovie& movie,const FlashMovie& source,unsigned font){
 }
 FlashDraw movie_skip_prompt(const FlashMovie& source,math::Vector4 bounds){
     const auto binding=input_prompt(InputAction::confirm);
-    return prompt_label(source,source.texts.at(5).font,bounds,true,binding=="Unbound"?"Set Confirm in Controls":"Hold ["+binding+"] to skip");
+    return prompt_label(source,source.texts.at(5).font,bounds,true,italian_texts_enabled()?(binding=="Nessuno"?"Scegli Conferma in Comandi":"Tieni premuto ["+binding+"] per saltare"):binding=="Unbound"?"Set Confirm in Controls":"Hold ["+binding+"] to skip");
 }
 void prepare_continue_prompt(FlashMovie& movie,const FlashMovie& source){
     if(movie.input_prompt_font)return;
@@ -124,8 +125,10 @@ void prepare_title_prompt(FlashMovie& movie,const FlashMovie& source){
     const auto title=movie.shapes.find(15);
     if(title==movie.shapes.end()||title->second.bounds.x!=-108||title->second.bounds.w!=24||!movie.textures.contains(14))return;
     const auto& original=movie.textures.at(14);if(original.width!=216||original.height!=48)return;
-    const auto& font=source.fonts.at(source.texts.at(7).font);const auto& image=source.textures.at(source.texts.at(7).font);
-    if(font.characters.size()>96||image.width*font.u_step!=48||image.height*font.v_step!=48)throw std::runtime_error("Unsupported title prompt font");
+    auto font=source.fonts.at(source.texts.at(7).font);const auto& image=source.textures.at(source.texts.at(7).font);
+    // Accented letters appended for Italian do not fit the title atlas.
+    if(const auto extra=std::find(font.characters.begin(),font.characters.end(),0xa1u);extra!=font.characters.end()){font.characters.erase(extra,font.characters.end());while(!font.characters.empty()&&!font.characters.back())font.characters.pop_back();}
+    if(font.characters.size()>96||std::lround(image.width*font.u_step)!=48||std::lround(image.height*font.v_step)!=48)throw std::runtime_error("Unsupported title prompt font");
     AssetImage atlas{"native title prompt",1024,256,Bytes(1024*256*4)};
     std::array<float,cell*cell> mask{},blur{},horizontal{};
     std::array<float,11> kernel{};float sum=0;for(int k=-5;k<=5;++k){kernel[k+5]=std::exp(-float(k*k)/8);sum+=kernel[k+5];}for(auto& k:kernel)k/=sum;
@@ -165,6 +168,11 @@ std::optional<FlashDraw> input_prompt_shape(const FlashMovie& movie,unsigned sha
             quad(draw,texture,-108,-24,216,48,0,0,float(texture.width),float(texture.height));
             return draw;
         }
+        if(italian_texts_enabled())if(const auto localized=movie.italian_art.find(14);localized!=movie.italian_art.end()){
+            FlashDraw draw;draw.textured=true;draw.texture=localized->second;
+            quad(draw,movie.textures.at(draw.texture),-108,-24,216,48,0,0,216,48);
+            return draw;
+        }
         return title_prompt(movie);
     }
     if(name=="inputinfo.cf"&&shape==2&&bounds.x==-312&&bounds.y==-16&&bounds.z==312&&bounds.w==16&&movie.input_prompt_font){
@@ -172,7 +180,7 @@ std::optional<FlashDraw> input_prompt_shape(const FlashMovie& movie,unsigned sha
             return prompt_label(movie,*movie.japanese_menu_font,{-308,-16,308,16},false,
                 "["+navigation_prompt()+"] "+japanese_menu_text("Select")+"   ["+input_prompt(InputAction::confirm)+"] "+
                 japanese_menu_text("Confirm")+"   ["+input_prompt(InputAction::back)+"] "+japanese_menu_text("Back"));
-        return prompt_label(movie,*movie.input_prompt_font,{-308,-16,308,16},false,"["+navigation_prompt()+"]: Select   ["+input_prompt(InputAction::confirm)+"]: OK   ["+input_prompt(InputAction::back)+"]: Back");
+        return prompt_label(movie,*movie.input_prompt_font,{-308,-16,308,16},false,italian_texts_enabled()?"["+navigation_prompt()+"]: Scegli   ["+input_prompt(InputAction::confirm)+"]: OK   ["+input_prompt(InputAction::back)+"]: Indietro   ":"["+navigation_prompt()+"]: Select   ["+input_prompt(InputAction::confirm)+"]: OK   ["+input_prompt(InputAction::back)+"]: Back");
     }
     if(name=="display2.cf"&&movie.textures.contains(62)&&movie.textures.at(62).width==352&&movie.textures.at(62).height==32){
         for(const auto& fill:found->second.fills)if(fill.textured&&fill.texture==62){if(movie.input_prompt_font)return continue_prompt(movie,*movie.input_prompt_font,bounds,false);return {};}

@@ -1,0 +1,96 @@
+# prova_servizio.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< comando
+'ultima'
+===
+=
+>>>
+<<< comando
+'via'
+===
+=
+>>>
+<<< comando
+'classe'
+===
+=
+>>>
+<<< comando
+'tipo'
+===
+=
+>>>
+<<< comando
+'argomenti'
+===
+=
+>>>
+<<< comando
+'problemi'
+===
+=
+>>>
+<<< comando
+'tentativi'
+===
+=
+>>>
+<<< comando
+'tempi_ms'
+===
+=
+>>>
+<<< comando
+'dice'
+===
+=
+>>>
+<<< comando
+'ordini'
+===
+=
+>>>
+<<< comando
+'ordini_it'
+===
+=
+>>>
+<<< comando
+'dialogo'
+===
+=
+>>>
+<<< comando
+'fermati'
+===
+=
+>>>
+<<< comando
+'memoria'
+===
+=
+>>>
+<<< comando
+'scambi'
+===
+=
+>>>
+<<< comando
+'ordine'
+===
+=
+>>>
+<<< comando
+'domanda'
+===
+=
+>>>
+<<< comando
+'errore'
+===
+=
+>>>
+<<< comando
+'che?'
+===
+=
+>>>

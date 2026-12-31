@@ -283,6 +283,11 @@ std::int32_t Process::start_scene(const std::string& name,ScriptDialect dialect,
     default_group_=handle;
     return handle;
 }
+void Process::end_scene(){
+    if(current_)throw std::logic_error("Scene teardown during worker execution");
+    for(unsigned slot=0;slot<workers_.size();++slot){stop(slot);workers_[slot].reserved=false;}
+    curves_={};
+}
 void Process::retire_scene(std::int32_t handle){
     if(group_running(handle))throw std::logic_error("Cannot retire a running scene");
     groups_.at(handle).registered=false;
@@ -361,6 +366,7 @@ void Process::release_command_owner(){
 }
 void Process::dispatch_command(unsigned event){
     if(current_)throw std::logic_error("Automatic actor dispatch during worker execution");
+    hold_command_=false;
     const auto entry=events_.entry(event);if(!entry)throw std::runtime_error("Actor action has no authored event entry: "+std::to_string(event));
     if(active(23))reset_command({*program_,0,458,{},{}});
     const auto group=command_owner_?workers_[*command_owner_].group:1;
@@ -370,6 +376,7 @@ void Process::dispatch_command(unsigned event){
 }
 void Process::command(const Invocation& call,std::uint32_t address,std::optional<unsigned> event){
     if(address>=call.program.size())throw std::runtime_error("Command entry outside script");
+    hold_command_=false;
     if(active(23))reset_command(call);
     command_owner_=current_;
     replace(23,address,event);
@@ -425,6 +432,18 @@ bool Process::battle_target_command_ready(std::int32_t group)const{
     }
     return true;
 }
+std::array<Process::Enemy,3> Process::battle_enemies(std::int32_t group)const{
+    std::array<Enemy,3> result;const auto found=groups_.find(group);if(found==groups_.end())return result;
+    const auto& script=found->second;
+    for(const auto& [entry,helper]:script.program->battle_helpers())if(helper.first==0){
+        const auto cell=[&](unsigned word){const auto it=script.data->find(word);return it==script.data->end()?std::bit_cast<float>(script.program->word(word)):it->second;};
+        // Thirty-six words each: object slot, family, variant, status (negative
+        // when dying, dead or absent), then full health (8) and health (9).
+        for(unsigned enemy=0;enemy<3;++enemy){const auto row=helper.second+enemy*36;result[enemy]={int(cell(row)),int(cell(row+1)),int(cell(row+3)),cell(row+9),cell(row+8)};}
+        break;
+    }
+    return result;
+}
 bool Process::post(unsigned slot,Message message){
     auto& queue=workers_.at(slot).messages;
     // 1389b8: full queues reject the new message, preserving all 64 entries.
@@ -446,6 +465,7 @@ void Process::advance(){
         // into a later slot are therefore eligible during this same update.
         for(unsigned slot=0;slot<workers_.size();++slot){
             if(!workers_[slot].running || (exclusive_ && *exclusive_!=slot))continue;
+            if(slot==23&&hold_command_)continue;
             current_=slot;
             auto& worker=workers_[slot];
             if(worker.runtime->advance()==Result::complete || !worker.running){worker.runtime.reset();worker.running=false;worker.event.reset();if(slot==23)release_command_owner();}

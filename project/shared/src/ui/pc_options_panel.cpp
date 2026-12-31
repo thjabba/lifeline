@@ -16,6 +16,7 @@ void OptionsController::refresh_panel(){
     const auto outline=[&](float x,float y,float w,float h,math::Vector4 color){shape(x,y,w,1,color);shape(x,y+h,w,1,color);shape(x,y,1,h,color);shape(x+w,y,1,h,color);};
     std::vector<std::pair<std::string,FlashTextValue>> values;
     const auto text=[&](std::string value,float x,float y,float w,float size,math::Vector4 color=teal,bool caption=true,bool fit=true,std::optional<unsigned> font_override={}){
+        value=italian_label(std::move(value));
         const auto translated=font_override?font_override:localized_font(value);
         const auto font=translated.value_or(caption?caption_font_:body_font_);
         if(caption&&!translated)value=settings_caption(std::move(value));
@@ -32,10 +33,10 @@ void OptionsController::refresh_panel(){
     std::vector<std::string> labels,right;std::string help;
     if(page_==Page::controls){
         text("ACTION",33,79,86,14);text("KEYBOARD",128,79,96,14);text("JOYSTICK",234,79,101,14);
-        for(unsigned i=0;i<input_action_count;++i){std::string label=input_action_label(InputAction(i));for(auto& c:label)c=char(std::toupper(static_cast<unsigned char>(c)));labels.push_back(std::move(label));}
+        for(unsigned i=0;i<action_count();++i){std::string label=input_action_label(InputAction(i));for(auto& c:label)c=char(std::toupper(static_cast<unsigned char>(c)));labels.push_back(std::move(label));}
         labels.insert(labels.end(),{"RESTORE DEFAULTS","BACK"});
         help=capturing_?(column_?"Press a joystick button or move an axis.\nEscape cancels capture.":"Press a keyboard key. Escape cancels.\nDelete clears this binding."):
-            row_<input_action_count?"Left / Right: choose keyboard or joystick.\nEnter: rebind. Delete: clear.\nChanges save immediately.":row_==input_action_count?"Restore default keyboard and joystick inputs.":"Return to Settings.";
+            row_<action_count()?"Left / Right: choose keyboard or joystick.\nEnter: rebind. Delete: clear.\nChanges save immediately.":row_==action_count()?"Restore default keyboard and joystick inputs.":"Return to Settings.";
     }else{
         const auto rows=settings_rows();for(const auto& row:rows){labels.push_back(row.label);right.push_back(row.value);}
         if(!rows.empty())help=rows.at(row_).help;
@@ -45,7 +46,7 @@ void OptionsController::refresh_panel(){
     for(unsigned row=first_row_;row<end;++row){
         const float y=settings_row_y(row);const auto color=row==row_?white:teal;
         outline(19,y+5,8,8,color);if(row==row_)shape(22,y+8,3,3,white);
-        if(page_==Page::controls&&row<input_action_count){
+        if(page_==Page::controls&&row<action_count()){
             text(labels[row],33,y,85,17,color);
             for(unsigned col=0;col<2;++col){const float x=col?234.f:128.f,w=col?99.f:93.f;
                 if(row==row_&&col==column_)outline(x-3,y-2,w+4,25,white);

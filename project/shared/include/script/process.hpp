@@ -61,6 +61,7 @@ private:
     // Preserved process option written by 365. Its gameplay consumer has not
     // been identified; do not repurpose it as a native platform/render switch.
     bool scene_script_option_=false;
+    bool hold_command_=false;
     float command_timer_=-1;
     std::function<void(std::string_view)> trace_;
     void start(unsigned slot,std::uint32_t address,std::optional<unsigned> event={},std::optional<std::int32_t> group={},
@@ -102,6 +103,9 @@ public:
     std::int32_t start_scene(const std::string& name,ScriptDialect=ScriptDialect::north_american,
                              const std::string& events={});
     void complete_scene(std::int32_t handle,std::int32_t result);
+    // Operations 103, 129 and 79(-1) as the kernel calls them between scenes:
+    // every worker stops, no slot stays reserved, no curve stays allocated.
+    void end_scene();
     void retire_scene(std::int32_t handle);
     std::int32_t group_result(std::int32_t group)const{return groups_.at(group).result;}
     float inspect_data(std::int32_t group,std::uint32_t word)const{
@@ -112,8 +116,21 @@ public:
         for(const auto& worker:workers_)if(worker.running&&worker.group==group)return true;
         return false;
     }
+    // Free conversation: freezes only Rio's action worker (23), that is her
+    // idle timers. Any new command releases it by itself.
+    bool command_quiet()const{
+        const auto& worker=workers_[23];if(!worker.running)return true;
+        const auto& script=*groups_.at(worker.group).program;const auto pc=worker.runtime->address();
+        return script.opcode(pc)==12||(pc&&script.opcode(pc-1)==25);
+    }
+    void hold_command(bool value){hold_command_=value;}
+    bool command_held()const{return hold_command_;}
+    const FlagBank& flags()const{return flags_;}
     bool post(unsigned slot,Message);
     bool battle_target_command_ready(std::int32_t group)const;
+    // The battle library's own table: at most three enemies at a time.
+    struct Enemy {int object=-1,family=0,status=-1;float health=0,full=0;};
+    std::array<Enemy,3> battle_enemies(std::int32_t group)const;
     bool title_back(){for(auto& worker:workers_)if(worker.running&&worker.runtime->title_back())return true;return false;}
     bool title_menu_select(unsigned selection,bool activity){for(auto& worker:workers_)if(worker.running&&worker.runtime->title_menu_select(selection,activity))return true;return false;}
     FlagBank& flags(){return flags_;}

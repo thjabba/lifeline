@@ -1,0 +1,221 @@
+# conferme_stanze.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'sposta'
+===
+=
+>>>
+<<< 
+'usa'
+===
+=
+>>>
+<<< 
+'rompi'
+===
+=
+>>>
+<<< 
+'chiudi'
+===
+=
+>>>
+<<< 
+'mangia'
+===
+=
+>>>
+<<< 
+'pulisci'
+===
+=
+>>>
+<<< 
+'bussa'
+===
+=
+>>>
+<<< 
+'Vuoi che {p} sposti?'
+===
+=
+>>>
+<<< 
+'{p} sposto?'
+===
+=
+>>>
+<<< 
+'Allora {p} sposto?'
+===
+=
+>>>
+<<< 
+'Vuoi che sposti {cosa}?'
+===
+=
+>>>
+<<< 
+'sposta spostalo spostala spostali spostale muovilo muovila'
+===
+=
+>>>
+<<< 
+r"\bus[aio]\w*|\badoper\w*|\butilizz\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} usi?'
+===
+=
+>>>
+<<< 
+'{p} uso?'
+===
+=
+>>>
+<<< 
+'Allora {p} uso?'
+===
+=
+>>>
+<<< 
+'Vuoi che usi {cosa}?'
+===
+=
+>>>
+<<< 
+'usa usalo usala usali usale'
+===
+=
+>>>
+<<< 
+'Vuoi che {p} rompa?'
+===
+=
+>>>
+<<< 
+'{p} rompo?'
+===
+=
+>>>
+<<< 
+'Allora {p} rompo?'
+===
+=
+>>>
+<<< 
+'Vuoi che {p} chiuda?'
+===
+=
+>>>
+<<< 
+'{p} chiudo?'
+===
+=
+>>>
+<<< 
+'Allora {p} chiudo?'
+===
+=
+>>>
+<<< 
+'chiudi chiudilo chiudila'
+===
+=
+>>>
+<<< 
+r"\bmang\w*|\bassaggi\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} mangi?'
+===
+=
+>>>
+<<< 
+'{p} mangio?'
+===
+=
+>>>
+<<< 
+'{p} assaggio?'
+===
+=
+>>>
+<<< 
+'mangia mangialo mangiala assaggialo assaggiala'
+===
+=
+>>>
+<<< 
+r"\bpuli\w*|\blav[ai]\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} pulisca?'
+===
+=
+>>>
+<<< 
+'{p} pulisco?'
+===
+=
+>>>
+<<< 
+'pulisci puliscilo puliscila'
+===
+=
+>>>
+<<< 
+'Vuoi che bussi?'
+===
+=
+>>>
+<<< 
+'Busso?'
+===
+=
+>>>
+<<< 
+'Allora busso?'
+===
+=
+>>>
+<<< articolo_e_nome
+'fs'
+===
+=
+>>>
+<<< articolo_e_nome
+'mp'
+===
+=
+>>>
+<<< articolo_e_nome
+'fp'
+===
+=
+>>>
+<<< articolo_e_nome
+'lo'
+===
+=
+>>>
+<<< articolo_e_nome
+'la'
+===
+=
+>>>
+<<< articolo_e_nome
+'li'
+===
+=
+>>>
+<<< articolo_e_nome
+'le'
+===
+=
+>>>

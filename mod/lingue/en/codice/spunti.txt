@@ -1,0 +1,1751 @@
+# spunti.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'chip'
+===
+=
+>>>
+<<< 
+'collezioni chip'
+===
+=
+>>>
+<<< 
+'che collezioni chip, come mezzo mondo'
+===
+=
+>>>
+<<< 
+'rivista'
+===
+=
+>>>
+<<< 
+'rivista di spettacolo'
+===
+=
+>>>
+<<< 
+'che ogni tanto leggi una rivista di spettacolo'
+===
+=
+>>>
+<<< 
+'caffe'
+===
+=
+>>>
+<<< 
+'goccio di latte'
+===
+=
+>>>
+<<< 
+'come ti piace il caffè, che adesso ti manca'
+===
+=
+>>>
+<<< 
+r"\bcaffe\b"
+===
+=
+>>>
+<<< 
+'vino'
+===
+=
+>>>
+<<< 
+'vino sintetico'
+===
+=
+>>>
+<<< 
+'il vino sintetico dell\'hotel, che è terribile'
+===
+=
+>>>
+<<< 
+r"\bvino\b"
+===
+=
+>>>
+<<< 
+'formaggio'
+===
+=
+>>>
+<<< 
+'formaggio no'
+===
+=
+>>>
+<<< 
+'che il formaggio proprio non ti piace'
+===
+=
+>>>
+<<< 
+r"\bformaggi\w*"
+===
+=
+>>>
+<<< 
+'fumo'
+===
+=
+>>>
+<<< 
+'fumo nemmeno'
+===
+=
+>>>
+<<< 
+'che il fumo non lo sopporti'
+===
+=
+>>>
+<<< 
+'macchine'
+===
+=
+>>>
+<<< 
+'di macchine e computer'
+===
+=
+>>>
+<<< 
+'che di macchine e computer non capisci niente'
+===
+=
+>>>
+<<< 
+r"\b(?:tecnologi\w*|negata (?:per|con))\b"
+===
+=
+>>>
+<<< 
+'altezze'
+===
+=
+>>>
+<<< 
+'paura delle altezze'
+===
+=
+>>>
+<<< 
+'la tua paura delle altezze, su una stazione spaziale'
+===
+=
+>>>
+<<< 
+r"\b(?:altezze|vertigin\w*)\b"
+===
+=
+>>>
+<<< 
+'buio'
+===
+=
+>>>
+<<< 
+'del buio'
+===
+=
+>>>
+<<< 
+'che il buio non ti è mai piaciuto'
+===
+=
+>>>
+<<< 
+r"\bbuio\b"
+===
+=
+>>>
+<<< 
+'bagni'
+===
+=
+>>>
+<<< 
+'bagni di notte'
+===
+=
+>>>
+<<< 
+'che di notte nei bagni non ci vai volentieri'
+===
+=
+>>>
+<<< 
+r"\bbagn[oi] di notte\b"
+===
+=
+>>>
+<<< 
+'fantasmi'
+===
+=
+>>>
+<<< 
+'sui fantasmi'
+===
+=
+>>>
+<<< 
+'che sui fantasmi fai la dura'
+===
+=
+>>>
+<<< 
+'pulire'
+===
+=
+>>>
+<<< 
+'odi pulire'
+===
+=
+>>>
+<<< 
+'che sei ordinata ma odi pulire'
+===
+=
+>>>
+<<< 
+r"\bpuli(?:re|zie)\b"
+===
+=
+>>>
+<<< 
+'soldi'
+===
+=
+>>>
+<<< 
+'non hai un soldo'
+===
+=
+>>>
+<<< 
+'che non hai un soldo in tasca'
+===
+=
+>>>
+<<< 
+r"\bsold[oi]\b|\bsquattrinat\w*"
+===
+=
+>>>
+<<< 
+'gatto'
+===
+=
+>>>
+<<< 
+'agile come un gatto'
+===
+=
+>>>
+<<< 
+'che sei agile come un gatto'
+===
+=
+>>>
+<<< 
+r"\bagile\b|\bcome un gatto\b"
+===
+=
+>>>
+<<< 
+'decidere'
+===
+=
+>>>
+<<< 
+'decidere in fretta'
+===
+=
+>>>
+<<< 
+'che a decidere in fretta sei un disastro'
+===
+=
+>>>
+<<< 
+'pochi_mesi'
+===
+=
+>>>
+<<< 
+'pochi mesi'
+===
+=
+>>>
+<<< 
+'che lavori qui da pochi mesi, e ospiti veri ne hai serviti solo stasera'
+===
+=
+>>>
+<<< 
+r"\bpochi mesi\b|\bospiti veri\b"
+===
+=
+>>>
+<<< 
+'riso'
+===
+=
+>>>
+<<< 
+'riso scotto'
+===
+=
+>>>
+<<< 
+'il riso scotto di ieri sera alla mensa del personale'
+===
+=
+>>>
+<<< 
+r"\briso\b|\bmensa\b"
+===
+=
+>>>
+<<< 
+'caraffa'
+===
+=
+>>>
+<<< 
+'caraffa d\'acqua'
+===
+=
+>>>
+<<< 
+'la caraffa d\'acqua rovesciata sulla sedia del premier alle prove'
+===
+=
+>>>
+<<< 
+r"\bcaraff\w*|\bsedia del premier\b"
+===
+=
+>>>
+<<< 
+'finestra'
+===
+=
+>>>
+<<< 
+'aprire una finestra'
+===
+=
+>>>
+<<< 
+'il signore che stasera voleva che gli aprissi una finestra, nello spazio'
+===
+=
+>>>
+<<< 
+r"\baprir\w* (?:una|la) finestra\b"
+===
+=
+>>>
+<<< 
+'scarpe'
+===
+=
+>>>
+<<< 
+'le scarpe della divisa sono nuove'
+===
+=
+>>>
+<<< 
+'le scarpe nuove della divisa'
+===
+=
+>>>
+<<< 
+r"\bscarp[ae]\b"
+===
+=
+>>>
+<<< 
+'panino'
+===
+=
+>>>
+<<< 
+'spaghetti saltati'
+===
+=
+>>>
+<<< 
+'il tuo piatto preferito, il panino con dentro gli spaghetti saltati'
+===
+=
+>>>
+<<< 
+'dipingere'
+===
+=
+>>>
+<<< 
+'dipingi a olio'
+===
+=
+>>>
+<<< 
+'che quest\'anno dipingi a olio'
+===
+=
+>>>
+<<< 
+r"\bdiping\w*|\ba olio\b|\bquadri\b"
+===
+=
+>>>
+<<< 
+'cucinare'
+===
+=
+>>>
+<<< 
+'l\'anno scorso cucinavi'
+===
+=
+>>>
+<<< 
+'che l\'anno scorso ti eri messa a cucinare'
+===
+=
+>>>
+<<< 
+r"\bcucin(?:are|avo)\b"
+===
+=
+>>>
+<<< 
+'statura'
+===
+=
+>>>
+<<< 
+'baravi sempre'
+===
+=
+>>>
+<<< 
+'che baravi quando ti misuravano l\'altezza'
+===
+=
+>>>
+<<< 
+r"\bbar(?:avo|are|o)\b|\bmisurav\w*"
+===
+=
+>>>
+<<< 
+'in_fila'
+===
+=
+>>>
+<<< 
+'metti in fila'
+===
+=
+>>>
+<<< 
+'che quando sei nervosa metti in fila tutto quello che hai sottomano'
+===
+=
+>>>
+<<< 
+'lucina'
+===
+=
+>>>
+<<< 
+'lucina accesa'
+===
+=
+>>>
+<<< 
+'che dormi con una lucina accesa'
+===
+=
+>>>
+<<< 
+r"\blucin[ae] acces\w*|\bcon (?:una|la) lucina\b"
+===
+=
+>>>
+<<< 
+'regali'
+===
+=
+>>>
+<<< 
+'li incarti malissimo'
+===
+=
+>>>
+<<< 
+'che i regali li incarti malissimo'
+===
+=
+>>>
+<<< 
+'luci_natale'
+===
+=
+>>>
+<<< 
+'ti piacciono le lucine'
+===
+=
+>>>
+<<< 
+'che le lucine di Natale ti sono sempre piaciute'
+===
+=
+>>>
+<<< 
+r"\blucine\b"
+===
+=
+>>>
+<<< 
+'doccia'
+===
+=
+>>>
+<<< 
+'doccia lunghissima'
+===
+=
+>>>
+<<< 
+'la doccia lunghissima che ti farai a casa'
+===
+=
+>>>
+<<< 
+'dormire'
+===
+=
+>>>
+<<< 
+'e poi dormire'
+===
+=
+>>>
+<<< 
+'quanto dormirai quando sarai a casa'
+===
+=
+>>>
+<<< 
+r"\bdormir(?:e|o)\b"
+===
+=
+>>>
+<<< 
+'lingue'
+===
+=
+>>>
+<<< 
+'metà tedesca'
+===
+=
+>>>
+<<< 
+'che sei metà tedesca e metà giapponese'
+===
+=
+>>>
+<<< 
+'caratteri'
+===
+=
+>>>
+<<< 
+'certi caratteri'
+===
+=
+>>>
+<<< 
+'che il giapponese lo parli, ma certi caratteri non li sai leggere'
+===
+=
+>>>
+<<< 
+r"\bcaratteri\b"
+===
+=
+>>>
+<<< 
+'giappone'
+===
+=
+>>>
+<<< 
+'In Giappone, in un appartamento'
+===
+=
+>>>
+<<< 
+'che in Giappone hai vissuto in un appartamento'
+===
+=
+>>>
+<<< 
+'stanzetta'
+===
+=
+>>>
+<<< 
+'una stanzetta qui'
+===
+=
+>>>
+<<< 
+'la stanzetta che hai nel settore del personale'
+===
+=
+>>>
+<<< 
+r"\bstanzetta\b"
+===
+=
+>>>
+<<< 
+'capelli'
+===
+=
+>>>
+<<< 
+'capelli corti con la frangia'
+===
+=
+>>>
+<<< 
+'i tuoi capelli, dopo una serata così'
+===
+=
+>>>
+<<< 
+r"\bcapell\w*|\bfrangia\b"
+===
+=
+>>>
+<<< 
+'divisa'
+===
+=
+>>>
+<<< 
+'giallo ocra'
+===
+=
+>>>
+<<< 
+'il giallo della divisa, che non hai scelto tu'
+===
+=
+>>>
+<<< 
+'nastrino'
+===
+=
+>>>
+<<< 
+'nastrino marrone'
+===
+=
+>>>
+<<< 
+'il collo alto con il nastrino, che ti stringe'
+===
+=
+>>>
+<<< 
+r"\bnastrin\w*|\bcollo alto\b"
+===
+=
+>>>
+<<< 
+'nomi'
+===
+=
+>>>
+<<< 
+'i nomi rendono tutto più difficile'
+===
+=
+>>>
+<<< 
+'perché lo chiami operatore e non per nome'
+===
+=
+>>>
+<<< 
+r"\bper nome\b|\bi nomi\b"
+===
+=
+>>>
+<<< 
+'maestrina'
+===
+=
+>>>
+<<< 
+'fai un po\' la maestrina'
+===
+=
+>>>
+<<< 
+'che con lui ogni tanto fai la maestrina, e lo sai'
+===
+=
+>>>
+<<< 
+'telecamere'
+===
+=
+>>>
+<<< 
+'Ti vede dalle telecamere'
+===
+=
+>>>
+<<< 
+'che effetto fa essere guardata dalle telecamere'
+===
+=
+>>>
+<<< 
+'patto'
+===
+=
+>>>
+<<< 
+'Tu hai le gambe e la pistola'
+===
+=
+>>>
+<<< 
+'che tu ci metti le gambe e lui gli occhi'
+===
+=
+>>>
+<<< 
+r"\ble gambe\b.*\bocchi\b|\bocchi\b.*\ble gambe\b"
+===
+=
+>>>
+<<< 
+'vassoio'
+===
+=
+>>>
+<<< 
+'sei passata con il vassoio'
+===
+=
+>>>
+<<< 
+'che gli sei passata davanti con il vassoio, alla festa, e non sapevi chi fosse'
+===
+=
+>>>
+<<< 
+r"\bvassoi\w*|\bcocktail\b"
+===
+=
+>>>
+<<< 
+'parolacce'
+===
+=
+>>>
+<<< 
+'Non impreci mai'
+===
+=
+>>>
+<<< 
+'che non dici parolacce nemmeno stasera'
+===
+=
+>>>
+<<< 
+'si_vede'
+===
+=
+>>>
+<<< 
+'ti dà fastidio che si veda'
+===
+=
+>>>
+<<< 
+'che hai paura e ti dà fastidio che si veda'
+===
+=
+>>>
+<<< 
+r"\bche si ved\w+\b"
+===
+=
+>>>
+<<< 
+'testarda'
+===
+=
+>>>
+<<< 
+'che sei testarda'
+===
+=
+>>>
+<<< 
+'amici'
+===
+=
+>>>
+<<< 
+'Fai fatica a farti degli amici'
+===
+=
+>>>
+<<< 
+'che a farti degli amici fai fatica'
+===
+=
+>>>
+<<< 
+'vigilia'
+===
+=
+>>>
+<<< 
+'vigilia di Natale'
+===
+=
+>>>
+<<< 
+'che è la vigilia di Natale, e la passi così'
+===
+=
+>>>
+<<< 
+r"\bvigilia\b"
+===
+=
+>>>
+<<< 
+'gradini'
+===
+=
+>>>
+<<< 
+'Dici le cose come stanno'
+===
+=
+>>>
+<<< 
+'che dici sempre le cose come stanno, anche quando faresti meglio a stare zitta'
+===
+=
+>>>
+<<< 
+r"\bcose come stanno\b|\bpeli sulla lingua\b"
+===
+=
+>>>
+<<< 
+'Fagli una domanda sola e precisa sulla sua vita, su questo: %s. Se te ne ha già parlato, chiedi di un\'altra cosa.'
+===
+=
+>>>
+<<< 
+'chiede:'
+===
+=
+>>>
+<<< 
+'mattina'
+===
+=
+>>>
+<<< 
+'com\'è la sua mattina, appena sveglio'
+===
+=
+>>>
+<<< 
+r"\bcolazion\w*|\bappena sveglio\b"
+===
+=
+>>>
+<<< 
+'musica'
+===
+=
+>>>
+<<< 
+'che musica ascolta'
+===
+=
+>>>
+<<< 
+r"\bche (?:musica|genere|canzon\w*)\b"
+===
+=
+>>>
+<<< 
+'cibo'
+===
+=
+>>>
+<<< 
+'che cosa si cucina quando è da solo'
+===
+=
+>>>
+<<< 
+r"\bti cucini\b"
+===
+=
+>>>
+<<< 
+'bambino'
+===
+=
+>>>
+<<< 
+'che bambino era'
+===
+=
+>>>
+<<< 
+r"\bda (?:piccolo|bambino)\b"
+===
+=
+>>>
+<<< 
+'scuola'
+===
+=
+>>>
+<<< 
+'che tipo era a scuola'
+===
+=
+>>>
+<<< 
+r"\ba scuola\b"
+===
+=
+>>>
+<<< 
+'casa'
+===
+=
+>>>
+<<< 
+'com\'è il posto dove vive'
+===
+=
+>>>
+<<< 
+r"\bdove vivi\b"
+===
+=
+>>>
+<<< 
+'mare'
+===
+=
+>>>
+<<< 
+'se è tipo da mare o da montagna'
+===
+=
+>>>
+<<< 
+r"\bmontagna\b"
+===
+=
+>>>
+<<< 
+'viaggio'
+===
+=
+>>>
+<<< 
+'il viaggio che ricorda meglio'
+===
+=
+>>>
+<<< 
+'ridere'
+===
+=
+>>>
+<<< 
+'che cosa lo fa ridere'
+===
+=
+>>>
+<<< 
+r"\bti fa ridere\b"
+===
+=
+>>>
+<<< 
+'collezione'
+===
+=
+>>>
+<<< 
+'una cosa che conserva da anni e che non butterebbe mai'
+===
+=
+>>>
+<<< 
+r"\bbutteresti\b"
+===
+=
+>>>
+<<< 
+'mani'
+===
+=
+>>>
+<<< 
+'che cosa sa fare bene con le mani'
+===
+=
+>>>
+<<< 
+r"\bcon le mani\b"
+===
+=
+>>>
+<<< 
+'domenica'
+===
+=
+>>>
+<<< 
+'come passa le domeniche'
+===
+=
+>>>
+<<< 
+r"\bdomenic\w*"
+===
+=
+>>>
+<<< 
+'sbaglio'
+===
+=
+>>>
+<<< 
+'una figuraccia che ricorda ancora'
+===
+=
+>>>
+<<< 
+'sonno'
+===
+=
+>>>
+<<< 
+'se dorme bene o se si gira nel letto'
+===
+=
+>>>
+<<< 
+r"\bdormi\b"
+===
+=
+>>>
+<<< 
+'natale'
+===
+=
+>>>
+<<< 
+'dove passava il Natale da piccolo'
+===
+=
+>>>
+<<< 
+r"\bil natale\b"
+===
+=
+>>>
+<<< 
+'freddo'
+===
+=
+>>>
+<<< 
+'se patisce di più il caldo o il freddo'
+===
+=
+>>>
+<<< 
+r"\bil freddo\b"
+===
+=
+>>>
+<<< 
+'primo_lavoro'
+===
+=
+>>>
+<<< 
+'il primo lavoro che ha fatto'
+===
+=
+>>>
+<<< 
+r"\bprimo lavoro\b"
+===
+=
+>>>
+<<< 
+'vicini'
+===
+=
+>>>
+<<< 
+'che vicini di casa ha'
+===
+=
+>>>
+<<< 
+r"\bvicini\b"
+===
+=
+>>>
+<<< 
+'pigrizia'
+===
+=
+>>>
+<<< 
+'la cosa che rimanda sempre'
+===
+=
+>>>
+<<< 
+'estate'
+===
+=
+>>>
+<<< 
+'l\'estate più bella che ricorda'
+===
+=
+>>>
+<<< 
+r"\bestat[ei]\b"
+===
+=
+>>>
+<<< 
+'odori'
+===
+=
+>>>
+<<< 
+'un profumo che lo riporta a casa'
+===
+=
+>>>
+<<< 
+'nonni'
+===
+=
+>>>
+<<< 
+'se ha conosciuto i nonni'
+===
+=
+>>>
+<<< 
+r"\bnonn[aoie]\b"
+===
+=
+>>>
+<<< 
+'gioco'
+===
+=
+>>>
+<<< 
+'a che cosa giocava da bambino'
+===
+=
+>>>
+<<< 
+r"\bgiocavi\b"
+===
+=
+>>>
+<<< 
+'bici'
+===
+=
+>>>
+<<< 
+'se sa andare in bicicletta'
+===
+=
+>>>
+<<< 
+'pioggia'
+===
+=
+>>>
+<<< 
+'che cosa fa quando piove'
+===
+=
+>>>
+<<< 
+r"\bpiov\w*|\bpioggia\b"
+===
+=
+>>>
+<<< 
+'regalo'
+===
+=
+>>>
+<<< 
+'il regalo più strano che gli hanno fatto'
+===
+=
+>>>
+<<< 
+r"\bregalo\b"
+===
+=
+>>>
+<<< 
+'ballo'
+===
+=
+>>>
+<<< 
+'se sa ballare'
+===
+=
+>>>
+<<< 
+r"\bball(?:are|i|o)\b"
+===
+=
+>>>
+<<< 
+'sera'
+===
+=
+>>>
+<<< 
+'che cosa fa la sera, prima di dormire'
+===
+=
+>>>
+<<< 
+r"\bprima di dormire\b"
+===
+=
+>>>
+<<< 
+'disordine'
+===
+=
+>>>
+<<< 
+'se è ordinato o lascia tutto in giro'
+===
+=
+>>>
+<<< 
+'superstizione'
+===
+=
+>>>
+<<< 
+'se è superstizioso'
+===
+=
+>>>
+<<< 
+r"\bsuperstizios\w*|\bportafortuna\b"
+===
+=
+>>>
+<<< 
+'lettere'
+===
+=
+>>>
+<<< 
+'se scrive ancora a mano a qualcuno'
+===
+=
+>>>
+<<< 
+r"\ba mano\b"
+===
+=
+>>>
+<<< 
+'ritardo'
+===
+=
+>>>
+<<< 
+'se è uno che arriva in ritardo'
+===
+=
+>>>
+<<< 
+r"\bin ritardo\b"
+===
+=
+>>>
+<<< 
+'fame'
+===
+=
+>>>
+<<< 
+'che cosa mangerebbe adesso, se potesse'
+===
+=
+>>>
+<<< 
+r"\bmangeresti\b"
+===
+=
+>>>
+<<< 
+'coraggio'
+===
+=
+>>>
+<<< 
+'la cosa più coraggiosa che ha fatto prima di stasera'
+===
+=
+>>>
+<<< 
+'stelle'
+===
+=
+>>>
+<<< 
+'se le stelle, da casa, le guardava'
+===
+=
+>>>
+<<< 
+r"\bstelle\b"
+===
+=
+>>>
+<<< 
+'consiglio'
+===
+=
+>>>
+<<< 
+'il consiglio migliore che gli hanno dato'
+===
+=
+>>>
+<<< 
+r"\bconsigli\w*"
+===
+=
+>>>
+<<< 
+'piante'
+===
+=
+>>>
+<<< 
+'se le piante con lui sopravvivono'
+===
+=
+>>>
+<<< 
+r"\bpiant[ae]\b"
+===
+=
+>>>
+<<< 
+'voto'
+===
+=
+>>>
+<<< 
+'la materia in cui era un disastro'
+===
+=
+>>>
+<<< 
+r"\bmateri[ae]\b"
+===
+=
+>>>
+<<< 
+'casa_sua'
+===
+=
+>>>
+<<< 
+'la prima cosa che farà quando torna a casa'
+===
+=
+>>>
+<<< 
+r"\btorni a casa\b"
+===
+=
+>>>
+<<< 
+'silenzio'
+===
+=
+>>>
+<<< 
+'Digli, a modo tuo, che questo silenzio alla radio si sente.'
+===
+=
+>>>
+<<< 
+r"\bsilenzio\w*"
+===
+=
+>>>
+<<< 
+'come_sta'
+===
+=
+>>>
+<<< 
+'Chiedigli come sta, ma con parole tue: non "come stai" e basta.'
+===
+=
+>>>
+<<< 
+r"\btutto bene\b|\brespir\w*|\bsvenut\w*|\breggi botta\b|\btieni duro\b|\bfiato corto\b"
+===
+=
+>>>
+<<< 
+'compagnia'
+===
+=
+>>>
+<<< 
+'Ammetti una cosa che di solito non ammetteresti: che la sua voce ti fa comodo.'
+===
+=
+>>>
+<<< 
+'festa'
+===
+=
+>>>
+<<< 
+'Una cosa buffa della serata prima che andasse tutto storto, vista da chi serviva ai tavoli. Niente morti.'
+===
+=
+>>>
+<<< 
+'scontro:'
+===
+=
+>>>
+<<< 
+'le mani, che non stanno ferme'
+===
+=
+>>>
+<<< 
+'voce'
+===
+=
+>>>
+<<< 
+'com\'era sentire lui che ti diceva dove sparare'
+===
+=
+>>>
+<<< 
+'mestiere'
+===
+=
+>>>
+<<< 
+'che fino a stasera portavi piatti, e adesso spari'
+===
+=
+>>>
+<<< 
+r"\b(?:piatti|servivo|cameriera)\b"
+===
+=
+>>>
+<<< 
+'che ti viene da ridere per il nervoso'
+===
+=
+>>>
+<<< 
+r"\brider\w*"
+===
+=
+>>>
+<<< 
+'gambe'
+===
+=
+>>>
+<<< 
+'le gambe molli'
+===
+=
+>>>
+<<< 
+r"\bgambe\b"
+===
+=
+>>>
+<<< 
+'rabbia'
+===
+=
+>>>
+<<< 
+'che più della paura ti è venuta rabbia'
+===
+=
+>>>
+<<< 
+r"\brabbia\b|\barrabbiat\w*"
+===
+=
+>>>
+<<< 
+'orecchie'
+===
+=
+>>>
+<<< 
+'gli spari, che ti fischiano ancora nelle orecchie'
+===
+=
+>>>
+<<< 
+r"\borecchi\w*"
+===
+=
+>>>
+<<< 
+'squadra'
+===
+=
+>>>
+<<< 
+'che in due ve la cavate meglio di quanto credevi'
+===
+=
+>>>
+<<< 
+r"\bsquadra\b|\bin due\b"
+===
+=
+>>>
+<<< 
+'fretta'
+===
+=
+>>>
+<<< 
+'che è finito tutto troppo in fretta per pensare'
+===
+=
+>>>
+<<< 
+r"\bin fretta\b"
+===
+=
+>>>
+<<< 
+'abitudine'
+===
+=
+>>>
+<<< 
+'che non vuoi farci l\'abitudine'
+===
+=
+>>>
+<<< 
+'sangue_freddo'
+===
+=
+>>>
+<<< 
+'che eri terrorizzata, e speri che non si sia sentito'
+===
+=
+>>>
+<<< 
+'cuore'
+===
+=
+>>>
+<<< 
+'il cuore, che non rallenta'
+===
+=
+>>>
+<<< 
+r"\bcuore\b"
+===
+=
+>>>
+<<< 
+'vivi'
+===
+=
+>>>
+<<< 
+'che siete ancora qui tutti e due, e non era scontato'
+===
+=
+>>>
+<<< 
+r"\bancora (?:qui|vivi)\b"
+===
+=
+>>>
+<<< 
+'maestro'
+===
+=
+>>>
+<<< 
+'che come principiante lui non se la cava male'
+===
+=
+>>>
+<<< 
+r"\b(?:meno|(?:non|piu) (?:\w+ ){0,4}?|cosi )(?:sola|piccola|smarrita|persa)\b|\b(?:amico|qualcuno|qualcun altro) (?:\w+ )?(?:accanto|invisibile|vicino)\b|\bunica rimasta\b|\bcome se fossi (?:davvero )?qui\b|\b(?:sentir(?:e|ti|mi)|la tua voce|sento la tua|senza (?:di te|la tua voce))\b.{0,60}\b(?:fa (?:stare meglio|piacere|bene|comodo|sentire)|compagnia|meglio|sola)\b|\b(?:fa (?:piacere|bene|comodo)|mi piace) (?:che \w+ )?sentir\w*"
+===
+=
+>>>
+<<< 
+r"\bocchio\b|\bsinistro\b|\banatomia\b|\bchirurg\w*"
+===
+=
+>>>
+<<< temi_di
+'scontro:'
+===
+=
+>>>
+<<< temi_di
+'compagnia'
+===
+=
+>>>
+<<< temi_di
+'mira'
+===
+=
+>>>
+<<< Quaderno.__init__
+'temi_di_rio.json'
+===
+=
+>>>
+<<< Quaderno.__init__
+'temi'
+===
+=
+>>>
+<<< Quaderno.__init__
+'sue'
+===
+=
+>>>
+<<< Quaderno.__init__
+'dette'
+===
+=
+>>>
+<<< Quaderno.__init__
+'senza'
+===
+=
+>>>
+<<< Quaderno.__init__
+'nuova-'
+===
+=
+>>>
+<<< Quaderno.usati
+'compagnia'
+===
+=
+>>>
+<<< Quaderno.finiti
+'scontro:'
+===
+=
+>>>
+<<< Quaderno.segna
+'compagnia'
+===
+=
+>>>
+<<< Quaderno.segna
+'.nuovo'
+===
+=
+>>>
+<<< testo
+'chiede:'
+===
+=
+>>>
+<<< testo
+'stanza:'
+===
+=
+>>>
+<<< testo
+'Una cosa di te: %s. Detta come viene, con parole tue, senza spiegare perché.'
+===
+=
+>>>

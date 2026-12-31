@@ -1,211 +1,140 @@
-<p align="center">
-  <img src="docs/images/header.svg" alt="Lifeline — Native PC Reconstruction" width="100%">
-</p>
+<img src="docs/rio/header.svg" alt="Talk to Rio: Lifeline (PlayStation 2, 2004), now with a local LLM" width="100%">
 
-<p align="center">Your voice is Rio's lifeline. Explore, investigate, and survive on Windows and Linux/Steam Deck.</p>
+**Lifeline** is a 2004 PlayStation 2 game played with your voice: you are locked in a control room, and you guide Rio, a waitress on a space hotel full of monsters, by talking to her. It understood only a fixed list of phrases.
 
-<p align="center">
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#build">Build</a> ·
-  <a href="#installation">Install</a> ·
-  <a href="#japanese-language-support">Japanese</a> ·
-  <a href="#steam-deck">Steam Deck</a> ·
-  <a href="#controls">Controls</a> ·
-  <a href="#settings">Settings</a> ·
-  <a href="#credits">Credits</a>
-</p>
+This mod lets you **talk to Rio freely**. Say anything: she answers in character, remembers what you told her and what happened in your game, and describes the room she is standing in. A language model running **on your own PC** writes her answers. No internet, no account, no cloud.
 
-An unofficial native PC reconstruction of **Lifeline / Operator's Side**.
-Guide Rio through a space hotel using spoken commands, examine her surroundings,
-and direct her during combat. Windows and native Linux/Steam Deck builds share
-the same game systems, configurable controls, graphics options and local speech
-recognition. Steam Deck runs natively with OpenGL; Proton is not required.
+It is built on [S95Sedan's native PC port](https://github.com/S95Sedan/lifeline), which made all of this possible.
 
-This repository contains the source code to build the game and its installer.
-The base game requires an ISO of your North American **Lifeline** PS2 disc
-(**SLUS-20848**, boot ID `SLUS_208.48`). The optional Japanese language pack
-uses an ISO of your Japanese **Operator's Side** PS2 disc
-(**SCPS-15038**, boot ID `SCPS_150.38`).
-Game data and disc images are not included.
+<!-- VIDEO-EN -->
 
-## Screenshots
+<!-- VIDEO-IT -->
 
-Fresh captures from saved games, rendered with Direct3D 12 using
-the Modern visual style. Click an image to see it at full size.
+## What changes
 
-| Exploration | Combat |
-| :---: | :---: |
-| [![Rio exploring a damaged hotel interior](docs/images/exploration.png)](docs/images/exploration.png) | [![Directing Rio's aim during combat](docs/images/combat.png)](docs/images/combat.png) |
-| **Investigation** | **Later-game scenes** |
-| [![Inspecting supplies in the Break Room](docs/images/investigation.png)](docs/images/investigation.png) | [![Rio floating in a brightly lit chamber](docs/images/atmosphere.png)](docs/images/atmosphere.png) |
+<img src="docs/rio/then-now.svg" alt="In 2004 only listed phrases worked. With this mod any sentence gets an answer." width="100%">
 
-<a id="features"></a>
-<img src="docs/images/features.svg" alt="Features" width="100%">
+- **Rio answers anything.** Ask how she feels, what she sees, what she thinks of the manager. She has her own character, taken from the game.
+- **She remembers.** Your name, what you talked about, the monsters you beat, the magazine she read. Memory follows your save files: a new game starts from scratch.
+- **She doesn't spoil.** She only knows what has happened so far, and she won't solve the puzzles for you.
+- **Modern speech recognition.** NVIDIA FastConformer replaces the 2004 recognizer, in English and Italian. It runs on the CPU.
+- **Orders in your own words.** "Go to the desk" still works at once. "Have a look at that desk" works too.
+- **Subtitles**, which the original game never had, in English and Italian. The whole story mode is translated into Italian.
+- **The game itself is untouched.** Puzzles, fights and story are the originals. Turn off **Free Rio** and you get the original voice commands back.
 
-- Voice commands processed locally with the original game's speech models.
-- Independent English and Japanese settings for menu text, dialogue audio, and spoken commands.
-- Direct3D 12 on Windows, native OpenGL on Linux/Steam Deck, and software rendering.
-- Windowed, borderless, and fullscreen on Windows/desktop Linux; fullscreen-only on Steam Deck with adjustable rendering resolution.
-- 4:3, 16:9, or automatic aspect ratios, including the Deck's 16:10 display.
-- Adjustable render scale, texture filtering, shadows, reflections, and FXAA.
-- Five visual styles, including Original and Modern.
-- Rebindable keyboard, gamepad, and joystick controls with matching on-screen prompts.
-- Playback and microphone selection, a live microphone meter, and separate movie, dialogue, and music volumes.
-- Hold Confirm for five seconds to skip a movie, with an on-screen progress indicator.
-- Native saves beside the Windows game or in the Linux user's data directory.
+| | |
+|:---:|:---:|
+| <img src="docs/rio/anywhere.jpg" alt="Rio by the lockers: At home. I'd take a long shower, drink a real coffee, and sleep for a week."><br>*"If you could be anywhere else right now, where would you be?"* | <img src="docs/rio/memory.jpg" alt="Marco, the cook. See? I actually listen to you, operator."><br>*"Do you remember my name and my job?"* |
+| <img src="docs/rio/see.jpg" alt="There are some magazines, a blue glowing paper, and a few cups."><br>*"What do you see around you?"* | <img src="docs/rio/job.jpg" alt="This year I'm into oil painting."><br>*"What do you do when you're not working?"* |
 
-<a id="build"></a>
-<img src="docs/images/build.svg" alt="Build from source" width="100%">
+The answers in these screenshots are real and unedited. The questions were typed in for the capture. In the English video, Rio's answers are translations of ones she gave in Italian, because it was made before the English version was finished.
 
-Use **64-bit Windows 10 or 11** with:
+## How it works
 
-- Visual Studio or Visual Studio Build Tools, including **Desktop development with C++**, x64 MSVC, and a Windows SDK.
-- Git for Windows, including Bash, available on PATH.
-- Windows PowerShell, `curl.exe`, and `certutil.exe`.
+<img src="docs/rio/how-it-works.svg" alt="You speak, the recognizer writes it down, known orders run at once, everything else goes to the local language model, and the program checks the answer." width="100%">
 
-1. Clone this repository, or download and extract its source ZIP.
-2. Run **[build-installer.bat](build-installer.bat)** on Windows from the repository root.
-3. Find the completed installer at **`build/Installer.exe`**.
+1. **You speak.** The recognizer turns your voice into text, whatever you said.
+2. **If the game knows that order, it runs at once**, in about a third of a second, with the original animation and voice line. The model is not involved.
+3. **Otherwise the model decides**: is it an order in other words, or are you just talking? To answer, it gets Rio's character and past, what is in the room, what has happened in your save and what you have said to each other. It is never given puzzle solutions.
+4. **The program has the last word.** A question can never move the story forward. Harmless things, like walking to a table, she just does; for anything else she asks you first.
 
-The batch file fetches verified build dependencies, compiles the Windows and native
-Linux/Steam Deck runtimes, and embeds both in the installer. The first build requires
-internet access; no prebuilt Steam Deck folder or WSL is needed.
-You do not need the game ISO until installation.
+The model is [Gemma 4 31B](https://huggingface.co/unsloth/gemma-4-31B-it-qat-GGUF), running in [llama.cpp](https://github.com/ggml-org/llama.cpp). Answers usually take 2 to 3 seconds. The first one in a new room can take up to 9.
 
-For a native Linux build or an explicit prebuilt-runtime override, see the
-[Linux build guide](project/lifeline-linux/README.md).
+## What you need
 
-Run `build-installer.bat --no-pause` from a terminal to omit the final key prompt.
+| | |
+|---|---|
+| **The game** | Your own disc image of **Lifeline, USA (SLUS-20848)**. No game is included here, and please don't ask for one. |
+| **Graphics card** | **NVIDIA with 24 GB of memory**, about 22 GB of it free. Tested only on an RTX 4090. |
+| **PC** | Windows 10 or 11, 64-bit, 32 GB of memory, about 30 GB of disk space |
+| **Microphone** | Any |
 
-<a id="installation"></a>
-<img src="docs/images/install.svg" alt="Installation" width="100%">
+**That graphics card is a lot, and we know it.** The next step is a distilled model that needs far less, and anyone is welcome to build it: see [Make it lighter](#make-it-lighter).
 
-1. On a Windows PC, run the installer from [Releases](https://github.com/S95Sedan/lifeline/releases)
-   or run **`build/Installer.exe`** after building from source.
-2. Choose **Windows installation** or **Steam Deck portable folder**.
-3. Select your **SLUS-20848 Lifeline ISO**. You can also select your
-   **SCPS-15038 Operator's Side ISO** to add Japanese support during setup.
-   The border around each disc field turns green when the image verifies. A red border and a
-   message identify an invalid image or a disc selected in the wrong field. Choose a writable
-   destination and complete the conversion.
-4. On Windows, launch **`lifeline.exe`**. For Steam Deck, follow the steps below.
+With a smaller card you can still install everything: the game, the subtitles and the new speech recognition work, but Rio won't answer freely.
 
-Keep the installed `data/` folder beside the executable. Windows saves and settings
-live in `user/` beside it; Linux uses the user-data location below. The installer
-converts your disc's resources and movies locally; it does not download game content.
+## Install
 
-## Japanese language support
+Everything goes into one folder that you choose. Nothing is installed in Windows: no registry entries, no shortcuts, no services. **To remove it, delete the folder.**
 
-To add Japanese audio and spoken commands to a current installation, select just
-the **SCPS-15038** image and choose the existing game folder. Setup preserves
-saves and settings. Use the same install type originally chosen for that folder.
+1. On this page, click **Code**, then **Download ZIP**, and extract it.
+2. Open the **`mod`** folder and double-click **`Install.cmd`**.
+3. Pick your disc image, then an empty folder.
+4. Wait. It converts your disc, then downloads about 18 GB, most of it the language model. If it stops, run it again: it picks up where it left off.
+5. Start **`lifeline.exe`** in the folder you chose. Hold **T** (or **RB** on a controller) and talk.
 
-| Setting | What it changes |
-| --- | --- |
-| **Options → Display → Text Language** | Switch the menus between English and Japanese. The base installation supports both. The Japanese pack also supplies matching Japanese item and keyword descriptions. |
-| **Options → Audio → Voice Language** | Switch dialogue, streamed speech, and movies. New rooms use the selected edition's script where available. |
-| **Options → Microphone → Command Language** | Switch recognition for the language you speak. The pack covers 23 compatible contexts, including tutorial practice and the cell door. |
+Windows may warn you about an unknown program, because nothing here is signed. The installer is a readable script, [`mod/install.py`](mod/install.py), and it checks the fingerprint of every file it downloads.
 
-Each setting can be changed independently, including through **Pause → Settings**
-during play. In-room voice switching covers verified responses. A cue without a
-verified counterpart can be silent after a switch. Unsupported command contexts
-use English. The original Japanese release uses English for title confirmations
-and tutorial narration.
+The language is under **Options > Display > Text Language**: English or Italian. It switches subtitles, speech recognition and Rio together.
 
-## Steam Deck
+<details>
+<summary><b>Let a coding agent do it for you</b></summary>
 
-Copy the **entire portable folder** to your Deck. In Desktop Mode, open a terminal
-in that folder and run:
+Open Claude Code, or another agent that can run commands on your PC, in an empty folder, and paste this. Replace the path with yours.
 
-```sh
-sh ./launch.sh
+```text
+Install the mod from https://github.com/thjabba/lifeline on this Windows PC.
+My disc image of Lifeline (USA, SLUS-20848) is at: C:\path\to\Lifeline.iso
+
+- Read README.md and mod/install.py first, and tell me what they will do.
+- Check that I have an NVIDIA card with 24 GB of memory and 30 GB of free disk space.
+- Clone the repository into this folder, then run mod/install.ps1 with
+  -Iso set to my disc image and -Folder set to a new "Lifeline" folder in here.
+- Don't install anything system-wide and don't download the game from anywhere.
+- When it ends, run mod/install.ps1 -Game <that folder> -Check and tell me the result.
 ```
 
-Add `launch.sh` to Steam as a **Non-Steam Game**, use Steam Input's **Gamepad**
-template and leave forced Steam Play compatibility off. Launch in **Gaming Mode**
-for the Steam overlay. The game runs natively with OpenGL, defaulting to
-**fullscreen, 1280 × 800 and Auto aspect**. Resolution changes adjust the internal
-rendering size while the display stays fullscreen.
+</details>
 
-Saves, settings and `launch.log` live in `~/.local/share/Lifeline/` by default.
+<details>
+<summary><b>I already have S95Sedan's port installed</b></summary>
 
-<a id="controls"></a>
-<img src="docs/images/controls.svg" alt="Controls" width="100%">
+From the `mod` folder, in PowerShell:
 
-| Action | Keyboard | Controller |
-| --- | --- | --- |
-| Navigate menus and panels | **Arrow keys** | **D-pad** |
-| Speak | Hold **T**, talk, then release | Hold **RB / R1**, talk, then release |
-| Confirm / operate | **Enter** | **A / Cross** |
-| Back / close | **Escape** | **B / Circle** |
-| Pause | **P** | **Start** |
-| Map | **M** | **LB / L1** |
-| Items | **I** | **LT / L2** |
-| Keywords | **K** | **RT / R2** |
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1 -Game "C:\path\to\Lifeline"
+```
 
-Change bindings in **Options → Controls**. During play, pause and select
-**Settings** to adjust controls, display, graphics, audio, or microphone settings.
+It needs version 1.0.2 of the port. Your saves stay where they are, and the original program is kept as `lifeline.original.exe`. To go back, delete the `rio` folder and rename it to `lifeline.exe`.
 
-For movies, hold the configured **Confirm** input for **five seconds**. A progress
-bar appears in the bottom-right corner. Release before skipping another movie.
+</details>
 
-Hold Speak while talking, then release it to submit the command. Speech
-recognition runs locally. Conversations and actions can temporarily disable input.
-Escape also pauses when no panel has priority and the game allows pausing.
+<details>
+<summary><b>Build it yourself</b></summary>
 
-To rebind an action, select its Keyboard or Joystick column in Controls, press
-Enter, then use the desired input. Escape cancels capture; Delete clears a binding.
-Assigning an input already in use swaps the two assignments. On-screen prompts
-follow the saved bindings and the input device you last used.
+Build the port as described in [its own guide](docs/PORT.md), then run `mod/install.ps1` with `-Exe` pointing to your `lifeline.exe`. More in [`mod/README.md`](mod/README.md).
 
-<a id="settings"></a>
+</details>
 
-### Settings
+## Good to know
 
-Open **Options** from the title screen, or **Pause → Settings** during play.
-Changes save immediately. Each page's **Restore Defaults** affects that page.
+| Key | |
+|---|---|
+| **T** / **RB** | Hold to talk |
+| **Tab** | Shows the names of the things around Rio |
+| **F8** | Writes a note in the log, handy for reporting a problem |
+| **P** / **Start** | Pause; it also shows your current objective |
 
-| Page | Options |
-| --- | --- |
-| Audio | Playback device, Stereo/Mono output, and separate FMV, Dialogue, and Music volumes. Volume changes play a short preview. |
-| Controls | Keyboard, gamepad, and joystick bindings. |
-| Display | Windows/desktop Linux: Windowed, Borderless, or Fullscreen. Deck: fullscreen-only. All builds retain resolution, VSync, and 4:3, 16:9, or Auto aspect ratio. |
-| Graphics | Quality presets, render scale, FXAA, texture quality/filtering, shadow quality, Off/Low/High reflections, and visual style. |
-| Microphone | Recording device, a live Input Level meter, and numeric gain from 0% to 200%. Speak normally to check the level; lower gain if Too Loud appears. |
+- **Close other heavy programs.** If the graphics card runs out of memory, Rio's answers arrive late or not at all.
+- **Rio's new lines are text only.** The original voice acting is untouched, and nobody's voice was cloned.
+- **Free talk works in 30 rooms**, the whole story except a few short scenes. The bonus games are as they were.
+- **She gets things wrong sometimes**, like any language model.
+- **English has only been tested with a synthetic American voice** so far, and a strong foreign accent can confuse it. Feedback from real speakers is very welcome.
 
-Windows defaults to Borderless with a centered 4:3 view; Steam Deck defaults
-to fullscreen at 1280 × 800 with Auto aspect. Original,
-Faithful, Balanced, Modern, and Enhanced visual styles are available. Gameplay
-stays paused while using Settings; graphics changes are visible behind the panel.
+## Make it lighter
 
-System default follows the operating system's audio device choice. If a preferred
-device is disconnected, the game remembers it and temporarily uses the default.
-Changing the microphone or gain cancels the current utterance; release Speak
-before recording another command. The Input Level bar measures incoming sound.
+A 24 GB card is out of reach for most people, and Rio does not need everything a general 31B model knows. A smaller model, distilled or fine-tuned on her way of talking, should run on far more PCs.
 
-Windows settings are stored in `user/config.ini` beside `lifeline.exe`; output
-mode and bindings are in `user/menu-settings.txt`. Linux stores these files in
-its user-data directory described above. Use the menus to select audio devices.
-Close the game before making manual configuration edits.
+If you want to try, everything you need to start is in [`mod/`](mod/README.md): the character, the prompts, the checks on what she may do, and the switch for another model. Open an issue and tell us how it goes.
 
-<a id="credits"></a>
-<img src="docs/images/credits.svg" alt="Credits and notices" width="100%">
+Other ideas we would love to see: more languages, AMD cards, Linux and Steam Deck (the port already runs there, this mod does not yet).
 
-The native PC reconstruction has been personally 
-tested through 100% game completion, including story progression, combat, 
-voice-controlled interactions, and optional content.
+## Credits and legal
 
-This is an unofficial project and is not affiliated with or endorsed by the
-original game's developers or publishers. Lifeline / Operator's Side, its
-characters, artwork, and trademarks belong to their respective owners.
-Screenshots illustrate the game and do not change ownership of its content.
+- **[S95Sedan](https://github.com/S95Sedan/lifeline)** made the native PC port this mod is built on. All the code outside `mod/` is theirs, or changes to theirs. The port has no license, and this fork doesn't give you one for it: [permission has been asked](https://github.com/S95Sedan/lifeline/issues/3).
+- **[ThJabba](https://github.com/thjabba)** designed, directed and tested the mod. The code was written with AI coding agents (Claude Code).
+- The code in [`mod/`](mod) is under the [MIT license](mod/LICENSE). That does not cover the data pack, which derives from the game.
+- **The data pack** (`mod/rio-data.pack`) holds subtitles, voice commands and room descriptions derived from the game. It is locked, and opens only with files converted from your own disc.
+- **Downloaded by the installer, under their own licenses:** Gemma 4 (Apache 2.0), llama.cpp (MIT), NVIDIA CUDA libraries (NVIDIA license), ONNX Runtime (MIT), Python (PSF), and the FastConformer models by NVIDIA for [English](https://huggingface.co/nvidia/stt_en_fastconformer_hybrid_large_pc) and [Italian](https://huggingface.co/nvidia/stt_it_fastconformer_hybrid_large_pc) (CC BY 4.0), exported to ONNX by [OpenVoiceOS](https://huggingface.co/OpenVoiceOS-Model-Exports).
 
-Third-party components retain their respective licenses:
-
-- **SDL 3.4.12** — [zlib license](docs/third-party/SDL-LICENSE.txt).
-- **FFmpeg 8.1.3** — [LGPL 2.1](docs/third-party/FFmpeg-LGPL-2.1.txt). The installer uses minimal static libraries for local movie conversion.
-- **JSON for Modern C++ 3.12.0** — MIT; see the [third-party notices](project/installer/packaging/third-party-notices.txt).
-
-The installer includes the third-party license texts and notices with the
-installed program. Build tools retain the licenses in their downloaded archives.
+This is a free, unofficial fan project. It is not affiliated with or endorsed by Sony Interactive Entertainment or anyone who made the game. Lifeline / Operator's Side, its characters and its artwork belong to their owners.

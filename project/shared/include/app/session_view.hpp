@@ -3,6 +3,8 @@
 #include <SDL3/SDL.h>
 #include <memory>
 #include <optional>
+#include <span>
+#include <string>
 namespace lifeline {
 class GameSession;
 class MenuInput;
@@ -21,6 +23,13 @@ public:
     void action(MenuAction);
     std::string status() const;
     void render();
+    // Shows a recognized phrase; also used by the rehearsal tool.
+    void heard(const std::string& text,bool understood);
+    // Rehearsal only: a recorded sentence, or its text, instead of the microphone.
+    bool speak(std::span<const std::int16_t> pcm16000);
+    bool say(const std::string& text);
+    bool conversing()const;
+    bool rio_ready()const;
     void movie_skip_hold(std::shared_ptr<MovieSkipHold>);
     bool return_to_title()const;
     bool options_requested()const;

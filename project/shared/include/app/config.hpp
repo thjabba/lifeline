@@ -29,6 +29,9 @@ struct AppConfig {
     TextLanguage text_language=TextLanguage::english;
     VoiceLanguage voice_language=VoiceLanguage::english;
     CommandLanguage command_language=CommandLanguage::english;
+    bool rio_libera=true; // Free conversation with Rio in the first room.
+    bool rio_iniziativa=true; // She may also speak first, now and then.
+    bool rio_nomi=true; // The names of what can be used here, while their key is held.
     AudioDeviceSettings devices;
     bool operator==(const AppConfig&) const=default;
 };

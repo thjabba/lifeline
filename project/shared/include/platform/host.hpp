@@ -26,6 +26,9 @@ void replace_file(const std::filesystem::path&,const std::filesystem::path&);
 bool local_time(std::time_t,std::tm&);
 void configure_window_icons();
 void sync_window(SDL_Window*);
+// True when no other copy of the game uses this user folder. Otherwise brings
+// that copy's window to the front: two would each load the same large model.
+bool only_copy(const std::filesystem::path& user);
 std::unique_ptr<SceneRenderer> make_renderer(RendererBackend);
 }
 }

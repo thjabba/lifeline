@@ -125,6 +125,9 @@ GameSession::GameSession(const AssetDirectory& assets,bool silent,Entry entry,co
     // The native navigator resolves the shared atlas through the installed
     // resource table, alongside each room's script-selected map textures.
     resources_.load("teru/map.a");
+    // kernel.cb 2ee4..2f88: Rio's shared motion bank, the heal capsule and the
+    // muzzle art stay loaded for the whole run, before the first scene checkpoint.
+    resources_.load("teru/riomot.a");resources_.load("teru/obj/sk118.a");resources_.load("teru/gunfire.a");
     sound_.select(0,"MAIN");
     if(entry==Entry::cell){voice_.select("601.sv");sound_.select(1,"ROOM13");
     context_.select("os_601.ctx","os_601.wrd");context_.grammar("os_601.vgp");}
@@ -344,11 +347,13 @@ bool GameSession::panel_direction(int action){
 }
 bool GameSession::respond(const std::string& text){
     if(!listening())return false;release_save_return_location();auto parsed=context_.grammar().parse(text);
+    if(watcher_.order)watcher_.order(context_.name(),{&text,1},parsed.command!=-1);
     if(context_.name().starts_with("os_btl")){pending_battle_speech_.push_back(std::move(parsed));return true;}
     const bool submitted=speech_.submit(parsed);if(submitted)trace_movement("recognized");return submitted;
 }
 bool GameSession::respond(std::span<const std::string> words){
     if(!listening())return false;release_save_return_location();auto parsed=context_.grammar().parse(words);
+    if(watcher_.order)watcher_.order(context_.name(),words,parsed.command!=-1||(parsed.matched_words&&context_.name().starts_with("os_btl")));
     if(context_.name().starts_with("os_btl")){pending_battle_speech_.push_back(std::move(parsed));return true;}
     const bool submitted=speech_.submit(parsed);if(submitted)trace_movement("recognized");return submitted;
 }

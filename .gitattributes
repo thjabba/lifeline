@@ -6,3 +6,6 @@
 *.png binary
 *.svg text eol=lf
 project/installer/packaging/japanese-voice-plan.tsv text eol=lf
+*.cmd text eol=crlf
+*.jpg binary
+*.pack binary

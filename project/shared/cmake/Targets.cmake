@@ -40,12 +40,15 @@ add_library(lifeline-flash STATIC
     src/rendering/enhanced.cpp
     src/rendering/shadows.cpp
     src/rendering/software/renderer.cpp
+    src/ui/subtitles.cpp
+    src/ui/italian_text.cpp
     src/ui/world_panel.cpp)
 target_include_directories(lifeline-flash PUBLIC include "${LIFELINE_PLATFORM_DIR}/include")
 include("${LIFELINE_PLATFORM_DIR}/cmake/Rendering.cmake")
 target_sources(lifeline-flash PRIVATE "${LIFELINE_PLATFORM_DIR}/src/rendering/backend.cpp")
 add_library(lifeline-script-assets STATIC
     src/game/session.cpp
+    src/game/conversation.cpp
     src/game/session_update.cpp
     src/game/session_diagnostics.cpp
     src/ui/control_panel.cpp
@@ -112,10 +115,14 @@ add_library(lifeline-script-assets STATIC
 target_include_directories(lifeline-script-assets PUBLIC include)
 target_compile_features(lifeline-script-assets PUBLIC cxx_std_20)
 target_link_libraries(lifeline-script-assets PUBLIC lifeline-script lifeline-flash)
-add_library(lifeline-host STATIC "${LIFELINE_PLATFORM_DIR}/src/platform/host.cpp")
+target_link_libraries(lifeline-script-assets PRIVATE lifeline-host)
+add_library(lifeline-host STATIC "${LIFELINE_PLATFORM_DIR}/src/platform/host.cpp" "${LIFELINE_PLATFORM_DIR}/src/platform/text_raster.cpp" "${LIFELINE_PLATFORM_DIR}/src/platform/rio_service.cpp")
 target_include_directories(lifeline-host PUBLIC include)
 target_compile_features(lifeline-host PUBLIC cxx_std_20)
 target_link_libraries(lifeline-host PUBLIC SDL3::SDL3)
+if(WIN32)
+    target_link_libraries(lifeline-host PRIVATE gdiplus ws2_32)
+endif()
 if(EXISTS "${LIFELINE_PLATFORM_DIR}/cmake/Host.cmake")
     include("${LIFELINE_PLATFORM_DIR}/cmake/Host.cmake")
 endif()
@@ -134,6 +141,7 @@ add_executable(lifeline
     src/app/frontend.cpp
     src/ui/cinematic.cpp
     src/app/session_view.cpp
+    src/app/rio_libera.cpp src/app/diary.cpp src/app/rooms.cpp src/app/usable.cpp src/app/spoken.cpp src/app/spoken_en.cpp src/app/rio_language.cpp
     src/app/settings_overlay.cpp
     src/platform/microphone.cpp
     src/app/speech_diagnostic.cpp)
@@ -226,6 +234,10 @@ target_link_libraries(lifeline PRIVATE lifeline-microphone-spectrum)
 add_library(lifeline-speech STATIC
     src/speech/backend.cpp
     src/speech/original_backend.cpp
+    src/speech/italian_backend.cpp
+    src/speech/italian_model.cpp
+    ../third_party/frasi_ctc/frasi_ctc.cpp
+    ../third_party/frasi_ctc_nuovo/frasi_ctc_nuovo.cpp
     src/speech/context_adapter.cpp
     src/speech/recognizer.cpp
     src/speech/task.cpp
@@ -234,6 +246,7 @@ add_library(lifeline-speech STATIC
     src/speech/audio.cpp
     src/speech/recording.cpp)
 target_include_directories(lifeline-speech PUBLIC include)
+target_include_directories(lifeline-speech PRIVATE ../third_party/frasi_ctc ../third_party/frasi_ctc_nuovo ../third_party/onnxruntime)
 target_compile_features(lifeline-speech PUBLIC cxx_std_20)
 target_link_libraries(lifeline-speech PRIVATE lifeline-original-speech)
 if(EXISTS "${LIFELINE_PLATFORM_DIR}/cmake/Speech.cmake")
@@ -254,3 +267,16 @@ target_link_libraries(lifeline PRIVATE lifeline-media)
 target_link_libraries(lifeline-script-assets PUBLIC lifeline-media)
 target_link_libraries(lifeline-script-assets PUBLIC lifeline-speech)
 target_link_libraries(lifeline PRIVATE lifeline-script-assets)
+
+# Optional rehearsal tool used to check the Italian version without a window.
+option(LIFELINE_PROVA "Build the headless rehearsal tool" OFF)
+if(LIFELINE_PROVA)
+    add_executable(lifeline-prova ../prova/prova.cpp src/ui/pause_display.cpp src/ui/presentation_display.cpp
+        src/app/config.cpp src/ui/cinematic.cpp src/app/session_view.cpp src/app/rio_libera.cpp src/app/diary.cpp src/app/rooms.cpp src/app/usable.cpp src/app/spoken.cpp src/app/spoken_en.cpp src/app/rio_language.cpp src/app/settings_overlay.cpp src/platform/microphone.cpp)
+    target_include_directories(lifeline-prova PRIVATE include)
+    target_compile_definitions(lifeline-prova PRIVATE LIFELINE_RIO LIFELINE_DEV_SCENE_PROBE)
+    target_compile_features(lifeline-prova PRIVATE cxx_std_20)
+    target_link_libraries(lifeline-prova PRIVATE lifeline-flash lifeline-input lifeline-movie-decoder lifeline-movie-playback
+        lifeline-animation lifeline-microphone-spectrum lifeline-speech lifeline-media lifeline-script-assets SDL3::SDL3)
+    set_target_properties(lifeline-prova PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${LIFELINE_OUTPUT}")
+endif()

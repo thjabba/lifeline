@@ -1,0 +1,507 @@
+# umore.py: stringhe da tradurre. Vedi strumenti/lingua.py. Le funzioni e gli elenchi che cambiano stanno in pezzi/umore.py: le loro voci qui hanno =
+<<< 
+'tesa'
+===
+=
+>>>
+<<< 
+'offesa'
+===
+=
+>>>
+<<< 
+'impaziente'
+===
+=
+>>>
+<<< 
+r"\b(?:sei|sembri|eri|resti) (?:\w+ ){0,3}?(?:stupid|scem|idiot|cretin|stronz|deficient|inutil|brutt|tont|imbranat|imbecill|ritardat|un disastro|una frana|una merda|una nullita|una palla|insopportabil|antipatic|patetic|lent[ae])\w*|"
+                   r"\bfai (?:schifo|pena|cagare)\b|\bti odio\b|\bvaffa\w*|\bva a (?:quel paese|farti fottere)\b|\bfottiti\b|\bcrepa\b|\b(?:stupida|scema|cretina|stronza|deficiente|imbecille|puttana|troia|tonta|zoccola|idiota)\b|\btesta di \w+|\bpezzo di (?:merda|\w*idiota)\b|\bbrutta (?:strega|vacca|racchia|oca|befana|antipatica|bastarda)\b|\bnon servi a (?:niente|nulla)\b|\bnon (?:capisci|vali) (?:un cazzo|niente|nulla)\b"
+===
+=
+>>>
+<<< 
+r"\bnon sei\b|\b(?:sono|ero|mi sento|sarei) (?:\w+ ){0,3}?(?:stupid|scem|idiot|cretin|stronz|deficient|imbecill|tont)\w*|\bche (?:\w+ )?(?:sono|che sono)\b|\b(?:lui|quello|quella|il|lo|la|quel|quei|gli) (?:\w+ )?(?:e|era|sono|sta) (?:\w+ )?(?:stupid|scem|idiot|cretin|stronz|deficient)|\bmi (?:hanno|ha|avevano) (?:dett|chiamat)|\bdomanda (?:stupida|scema|idiota)\b|\b(?:cosa|battuta|idea|storia|cella|porta|stanza|radio|macchina|serratura) (?:\w+ )?(?:stupida|scema|cretina|idiota|deficiente|tonta)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:scusa(?:mi)?|scusami|chiedo scusa|perdon\w*|mi dispiace|non volevo|scherzavo|mi scuso|le mie scuse|ho sbagliato|ho esagerato)\b"
+===
+=
+>>>
+<<< 
+r"^(?:scusa|scusami|perdono)(?: \w+)? (?:ma|pero|puoi|potresti|cosa|che|come|dove|chi|perche|quando|hai|sei|c' e|non (?:ho|si) (?:capit|sentit))\b"
+===
+=
+>>>
+<<< 
+r"\bcome (?:stai|ti senti)\b|\bstai (?:bene|attenta)\b|\btutto bene\b|\bsta(?:i)? attenta\b|\bfa(?:i)? attenzione\b|\bnon (?:avere|aver) paura\b|\bci sono io\b|\bsono (?:qui )?con te\b|\bmi preoccupo\b|\bsei (?:ferita|stanca)\b|\bce la (?:fai|facciamo)\b|\bnon sei sola\b|\briposati\b|\bprenditi (?:un attimo|il tuo tempo)\b"
+===
+=
+>>>
+<<< 
+r"\bti fidi (?:di|anche di) me\b|\bdi me ti fidi\b|\b(?:cosa|che) (?:ne )?pensi di me\b|\bche ne pensi di me\b|\bsiamo (?:\w+ )?amici\b|\bti sto (?:simpatic|antipatic)\w+|\b(?:ti ho|ti sto) tratta\w+|\bti ho (?:offesa|ferita)\b|\bce l' hai con me\b|\bsei (?:ancora )?(?:arrabbiata|offesa|incazzata)\b|\bcome me la (?:sto cavando|cavo)\b|\bsono (?:un )?bravo\b|\bti piaccio\b|\bche tipo sono\b"
+===
+=
+>>>
+<<< 
+'Questo conta più di come la prendi di solito.'
+===
+=
+>>>
+<<< rapporto
+'scheda'
+===
+=
+>>>
+<<< rapporto
+'ANTICIPAZIONI_rapporto.json'
+===
+=
+>>>
+<<< rapporto
+'vicina'
+===
+=
+>>>
+<<< rapporto
+'lontana'
+===
+=
+>>>
+<<< _momenti
+'stato'
+===
+=
+>>>
+<<< _dura
+'dura'
+===
+=
+>>>
+<<< adesso
+'impaziente'
+===
+=
+>>>
+<<< _mio
+'partita'
+===
+=
+>>>
+<<< prima
+'vinto'
+===
+=
+>>>
+<<< prima
+'fiducia'
+===
+=
+>>>
+<<< prima
+'ordine'
+===
+=
+>>>
+<<< prima
+'scena'
+===
+=
+>>>
+<<< prima
+'scontro'
+===
+=
+>>>
+<<< prima
+'voce'
+===
+=
+>>>
+<<< prima
+'filmato'
+===
+=
+>>>
+<<< prima
+'flag'
+===
+=
+>>>
+<<< _conta
+'programma'
+===
+=
+>>>
+<<< _conta
+'male'
+===
+=
+>>>
+<<< _conta
+'fiducia'
+===
+=
+>>>
+<<< _conta
+'offesa'
+===
+=
+>>>
+<<< _conta
+'avance'
+===
+=
+>>>
+<<< _conta
+'grazie'
+===
+=
+>>>
+<<< _conta
+'complimento'
+===
+=
+>>>
+<<< _conta
+'premura'
+===
+=
+>>>
+<<< _conta
+'impaziente'
+===
+=
+>>>
+<<< 
+'Sei ancora tesa per lo scontro appena passato: frasi corte e nervose, poche battute. A quello che chiede rispondi lo stesso.'
+===
+=
+>>>
+<<< 
+'Sei tesa e dolorante: frasi corte, poche battute, niente eroismi. A quello che chiede rispondi lo stesso.'
+===
+=
+>>>
+<<< 
+'Sei offesa: poco fa ti ha trattata male. Rispondi a quello che chiede, ma fredda e corta, senza battute, e senza rinfacciarglielo.'
+===
+=
+>>>
+<<< 
+'È stato zitto a lungo: sei un filo impaziente, e si sente solo dal ritmo. Nessun rimprovero, e non dirgli che hai aspettato.'
+===
+=
+>>>
+<<< 
+'Ce l\'avevi con lui, e adesso si sta scusando: ti sciogli, a modo tuo, senza tenergli il muso.'
+===
+=
+>>>
+<<< riga
+'domanda'
+===
+=
+>>>
+<<< riga
+'parere'
+===
+=
+>>>
+<<< riga
+'libera'
+===
+=
+>>>
+<<< riga
+'offesa'
+===
+=
+>>>
+<<< riga
+'tesa'
+===
+=
+>>>
+<<< riga
+'giu'
+===
+=
+>>>
+<<< riga
+'vicina'
+===
+=
+>>>
+<<< riga
+'lontana'
+===
+=
+>>>
+<<< riga
+'Di fondo, in questo momento, sei così: %s. Si sente nel tono, non dirlo.'
+===
+'Underneath, right now, you\'re like this: %s. It comes through in your tone, don\'t say it.'
+>>>
+<<< ricordi
+'ti ha guidata in %s, e sei viva'
+===
+'they guided you through %s, and you\'re alive'
+>>>
+<<< ricordi
+'uno scontro'
+===
+'a fight'
+>>>
+<<< ricordi
+'%d scontri'
+===
+'%d fights'
+>>>
+<<< ricordi
+'ti ha trattata male %s%s'
+===
+'they treated you badly %s%s'
+>>>
+<<< ricordi
+'una volta'
+===
+'once'
+>>>
+<<< ricordi
+'%d volte'
+===
+'%d times'
+>>>
+<<< ricordi
+', e si è scusato'
+===
+', and apologized'
+>>>
+<<< ricordi
+'non ti ha mai trattata male'
+===
+'they never treated you badly'
+>>>
+<<< ricordi
+'è stato gentile con te'
+===
+'they were kind to you'
+>>>
+<<< ricordi
+'ti ha raccontato cose sue'
+===
+'they told you things about themselves'
+>>>
+<<< ricordi
+'Com\'è andata finora fra voi due: '
+===
+'How it\'s gone between you two so far: '
+>>>
+<<< 
+r"\b(?:bugiard|mentitor|strambo|stramba|matt[oa]\b|pazz[oa]\b|antipatic|fifon|codard|vigliacc|ladr[oa]\b|traditor|viscid|ridicol|insopportabil|losc[oa]\b|sospett[oa]\b|inquietant)\w*|\b(?:mente|mentiva|mentendo|raccont\w+ (?:balle|bugie|frottole))\b|\bnon (?:mi|ci) (?:fido|fiderei|convince|piace|torna)\b|\bmi mette (?:i brividi|a disagio)\b|\bnasconde qualcosa\b"
+===
+=
+>>>
+<<< _qui
+r'tramortit|svenut|mort[oa]\b'
+===
+r'tramortit|svenut|mort[oa]\b|unconscious|knocked out|passed out|dead\b'
+>>>
+<<< _ascolta
+'%s è qui e ti sente: di questo parli sottovoce e resti sul vago, senza dire niente che non diresti in faccia. Il resto glielo dici quando siete soli.'
+===
+'%s is here and can hear you: about this you keep your voice down and stay vague, and you say nothing you wouldn\'t say to their face. You\'ll tell the rest when the two of you are alone.'
+>>>
+<<< problemi
+'sorte'
+===
+=
+>>>
+<<< problemi
+'persona'
+===
+=
+>>>
+<<< problemi
+'presente'
+===
+=
+>>>
+<<< problemi
+'%s è qui e ti sente: non dirlo davanti a tutti. Resta sul vago.'
+===
+'%s is here and can hear you: don\'t say it in front of everyone. Stay vague.'
+>>>
+<<< 
+'triste'
+===
+=
+>>>
+<<< 
+r"\bmi (?:manca|mancano|dispiace)\b|\bpurtroppo\b|\bpovera?o?\b|\bpeccato\b|\bda sola\b|\bnostalgi\w+|\bl' unica rimasta\b|\bnon ce l' (?:ha|hanno) fatta\b|\bnon torn\w+ piu\b|\bcolpa mia\b"
+===
+=
+>>>
+<<< 
+'angosciata'
+===
+=
+>>>
+<<< 
+r"\b(?:ho|avevo|fa|mette) (?:\w+ )?(?:paura|i brividi)\b|\bbrivid\w+|\bterror\w+|\bspavent\w+|\btrem\w+|\bmacello\b|\bcaos\b|\bdivorat\w+|\bmorire\b|\bpericol\w+|\bsangue\b|\bincub\w+"
+===
+=
+>>>
+<<< 
+'sorpresa'
+===
+=
+>>>
+<<< 
+r"\bdavvero\b|\bsul serio\b|\bnon ci credo\b|\bma dai\b|\bcaspita\b|\baddirittura\b|\bnon me l' aspettavo\b|\bcosa (?:stai dicendo|dici)\b|\bstran[oa]\b|\bcome sarebbe\b|\bchi l' avrebbe detto\b"
+===
+=
+>>>
+<<< 
+'irritata'
+===
+=
+>>>
+<<< 
+r"\buffa\b|\bche nervi\b|\binsopportabil\w+|\bdetesto\b|\bnon sopporto\b|\bodio\b|\bdisastro\b|\bridicol\w+|\bstufa\b|\bsmettila\b|\bpiantala\b|\bseccatur\w+|\bche schifo\b|\bpeggio\b"
+===
+=
+>>>
+<<< 
+'sorriso'
+===
+=
+>>>
+<<< 
+r"\b(?:ah ah|eh eh|haha)\b|\bscherz\w+|\bsimpatic\w+|\bcarin[oa]\b|\bmi piac\w+|\badoro\b|\bcomplimenti\b|\bbravo\b|\bgrazie\b|\bpreferi\w+|\bsogn\w+|\bmatti\b|\bfortuna\b|\bscommett\w+|\bfest\w+|\bballar\w+|\bcanta\w+"
+===
+=
+>>>
+<<< 
+'guarda_in_basso'
+===
+=
+>>>
+<<< 
+'allarga_braccia'
+===
+=
+>>>
+<<< 
+'mano_aperta'
+===
+=
+>>>
+<<< 
+'esasperata'
+===
+=
+>>>
+<<< 
+'cenno'
+===
+=
+>>>
+<<< 
+r"\bnon (?:lo so|saprei|ne ho idea|ho idea|so)\b|\bboh\b|\bmah\b|\bchissa\b|\bchi lo sa\b"
+===
+=
+>>>
+<<< 
+r"^(?:si|certo|ok|va bene|d' accordo|esatto|giusto|come no|volentieri|capito)\b"
+===
+=
+>>>
+<<< 
+r"^(?:ciao|ehi|buongiorno|buonasera|salve|eccomi)\b"
+===
+=
+>>>
+<<< _faccia
+'sorriso'
+===
+=
+>>>
+<<< _faccia
+'irritata'
+===
+=
+>>>
+<<< _faccia
+'triste'
+===
+=
+>>>
+<<< _faccia
+'esasperata'
+===
+=
+>>>
+<<< _faccia
+'saluta'
+===
+=
+>>>
+<<< _faccia
+'allarga_braccia'
+===
+=
+>>>
+<<< _faccia
+'nessuno'
+===
+=
+>>>
+<<< _faccia
+'neutra'
+===
+=
+>>>
+<<< _faccia
+'guarda_in_basso'
+===
+=
+>>>
+<<< _faccia
+'cenno'
+===
+=
+>>>
+<<< _faccia
+'braccia_conserte'
+===
+=
+>>>
+<<< _faccia
+'pensa'
+===
+=
+>>>
+<<< _faccia
+'offesa'
+===
+=
+>>>
+<<< _faccia
+'mano_aperta'
+===
+=
+>>>
+<<< dopo
+'modello'
+===
+=
+>>>
+<<< dopo
+'riserva'
+===
+=
+>>>

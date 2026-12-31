@@ -1,0 +1,421 @@
+# detto.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'per favore'
+===
+???
+>>>
+<<< 
+'per piacere'
+===
+???
+>>>
+<<< 
+'per cortesia'
+===
+???
+>>>
+<<< 
+'va bene'
+===
+???
+>>>
+<<< 
+'ehi'
+===
+???
+>>>
+<<< 
+'okay'
+===
+???
+>>>
+<<< 
+'allora'
+===
+???
+>>>
+<<< 
+'dai'
+===
+???
+>>>
+<<< 
+'forza'
+===
+???
+>>>
+<<< 
+'adesso'
+===
+???
+>>>
+<<< 
+'ora'
+===
+???
+>>>
+<<< 
+'bene'
+===
+???
+>>>
+<<< 
+'senti'
+===
+???
+>>>
+<<< 
+'ascolta'
+===
+???
+>>>
+<<< 
+'intanto'
+===
+???
+>>>
+<<< 
+'beh'
+===
+???
+>>>
+<<< 
+'su'
+===
+???
+>>>
+<<< 
+'vabbe'
+===
+???
+>>>
+<<< 
+'perfetto'
+===
+???
+>>>
+<<< 
+'scusa'
+===
+???
+>>>
+<<< 
+'eh'
+===
+???
+>>>
+<<< 
+'ehm'
+===
+???
+>>>
+<<< 
+'ah'
+===
+???
+>>>
+<<< 
+'oh'
+===
+???
+>>>
+<<< 
+'poi'
+===
+???
+>>>
+<<< 
+'si'
+===
+???
+>>>
+<<< 
+'subito'
+===
+???
+>>>
+<<< 
+'grazie'
+===
+???
+>>>
+<<< 
+'un attimo'
+===
+???
+>>>
+<<< 
+'un momento'
+===
+???
+>>>
+<<< 
+'il lo la l i gli le un una quel quella quello questo al all allo alla ai agli alle a in nel nell nello nella nei negli nelle sul sull sullo sulla sui sugli sulle di da con foglio foglietto biglietto appunto appunti cella celle primo secondo terzo quarto ultimo penultimo prima seconda terza quarta ultima tavolo tavolino scrivania scrivanie armadio armadi armadietto armadietti distributore distributori macchinetta macchinette macchina macchine computer pc monitor schermo schermi terminale terminali tastiera tastiere giornale giornali rivista riviste quotidiano quaderno diario taccuino agenda libro libri carta carte fogli documento documenti rapporto relazione resoconto verbale registro bicchiere bicchierino tazza tazzina sedia sedie sportello sportellino sportelli vano buca buco foro fessura apertura bocchetta gettoniera vaschetta resto bibita bibite bevanda bevande lattina lattine succo succhi caffe corridoio porta fuori salvataggio save punto postazione blocco nota promemoria messaggio pezzo vassoio piatto tablet tavoletta tele televisione televisore tv tasti vending'
+===
+???
+>>>
+<<< 
+'va'
+===
+???
+>>>
+<<< 
+'e ma poi allora o dai beh eh cioe quindi tipo su forza ecco'
+===
+???
+>>>
+<<< 
+'non no nono se chi che cosa come dove quando quanto quanta quanti quante quale quali qual perche mai sempre gia hai ho ha abbiamo hanno avete sei sono era eri io lui lei noi loro voi forse magari chissa cioe secondo vuoi vuole potresti puoi posso devo dobbiamo invece prima dopo mentre finche senza'
+===
+???
+>>>
+<<< 
+'destra destro sinistra sinistro centro centrale mezzo primo prima secondo seconda terzo terza quarto quarta due tre ultimo ultima penultimo sotto dietro dentro sopra'
+===
+???
+>>>
+<<< 
+'mai hai ai ahi bai baia by vi va iy be ma v vay veal vado vari'
+===
+???
+>>>
+<<< 
+'bai baia by vi iy v vay veal'
+===
+???
+>>>
+<<< 
+'a ai al alla alle agli nel nella verso'
+===
+???
+>>>
+<<< 
+r"(?:[aei]v(?:o|i|a|amo|ano|ate)|[aei]r(?:ei|esti|ebbe|emmo|ebbero|emo|ete|anno)|(?:a|e|i)ss(?:i|e|imo|ero)|[aiu]t[oaie]|[^s]o|ndo)$"
+===
+???
+>>>
+<<< 
+'bai'
+===
+???
+>>>
+<<< 
+'curati'
+===
+???
+>>>
+<<< 
+'leggi'
+===
+???
+>>>
+<<< 
+'vai'
+===
+???
+>>>
+<<< 
+'ricontrolla'
+===
+???
+>>>
+<<< 
+'ricontrollare'
+===
+???
+>>>
+<<< 
+'apriamo'
+===
+???
+>>>
+<<< 
+'pici'
+===
+???
+>>>
+<<< 
+'picci'
+===
+???
+>>>
+<<< 
+'pci'
+===
+???
+>>>
+<<< 
+'pc'
+===
+???
+>>>
+<<< 
+'il lo la l i gli le un uno una quel quella quello quell quei quegli quelle'
+===
+???
+>>>
+<<< 
+'te'
+===
+???
+>>>
+<<< 
+'da dal dallo dalla dai dagli dalle dall'
+===
+???
+>>>
+<<< 
+'a al allo alla ai agli alle all verso'
+===
+???
+>>>
+<<< 
+'togli'
+===
+???
+>>>
+<<< 
+'lev'
+===
+???
+>>>
+<<< 
+'scrivani'
+===
+???
+>>>
+<<< 
+'armadi'
+===
+???
+>>>
+<<< 
+'vending'
+===
+???
+>>>
+<<< 
+'cell'
+===
+???
+>>>
+<<< 
+'corridoi'
+===
+???
+>>>
+<<< 
+'port'
+===
+???
+>>>
+<<< piana
+'Mn'
+===
+???
+>>>
+<<< _verbo
+'re'
+===
+???
+>>>
+<<< perche_no
+'domanda'
+===
+???
+>>>
+<<< perche_no
+'vuota'
+===
+???
+>>>
+<<< perche_no
+'vai'
+===
+???
+>>>
+<<< perche_no
+'parola: '
+===
+???
+>>>
+<<< perche_no
+'verbo: '
+===
+???
+>>>
+<<< perche_no
+'posto'
+===
+???
+>>>
+<<< perche_no
+'distinta'
+===
+???
+>>>
+<<< perche_no
+'quale'
+===
+???
+>>>
+<<< perche_no
+'manca: '
+===
+???
+>>>
+<<< perche_no
+'nome'
+===
+???
+>>>
+<<< perche_no
+'si'
+===
+???
+>>>
+<<< perche_no
+'re'
+===
+???
+>>>
+<<< perche_no
+'racconto: '
+===
+???
+>>>
+<<< perche_no
+'inizio: '
+===
+???
+>>>
+<<< perche_no
+'diversa'
+===
+???
+>>>
+<<< perche_no
+'tu'
+===
+???
+>>>
+<<< perche_no
+'coda: '
+===
+???
+>>>
+<<< perche_no
+'pc'
+===
+???
+>>>
+<<< perche_no
+'articolo'
+===
+???
+>>>
+<<< perche_no
+'diversa: %d su %d'
+===
+???
+>>>

@@ -2,6 +2,9 @@
 #include "assets/flash.hpp"
 #include "assets/asset_directory.hpp"
 #include "ui/font.hpp"
+#include "ui/italian_text.hpp"
+#include <algorithm>
+#include <string_view>
 #include <limits>
 
 namespace lifeline {
@@ -9,6 +12,12 @@ enum class TitleLabel { start,new_game,load_game,options,bonus,quit,quit_questio
 AssetImage japanese_title_text(const Font&,TitleLabel,unsigned width,unsigned height);
 void prepare_japanese_title_art(FlashMovie&,const AssetDirectory&);
 
+// The authored number of a picture that may already be the Italian one.
+inline unsigned title_picture(const FlashMovie& movie,unsigned texture){
+    for(const auto& [authored,italian]:movie.italian_art)if(italian==texture)return authored;
+    return texture;
+}
+inline const AssetImage* italian_title_label(std::string_view name){return italian_art({reinterpret_cast<const unsigned char*>(name.data()),name.size()});}
 inline void prepare_title_exit_art(FlashMovie& movie){
     if(movie.title_exit_mask||movie.name!="tit_load.cf")return;
     const auto shifted=[](const AssetImage& source,float offset){
@@ -46,13 +55,15 @@ inline void prepare_title_exit_art(FlashMovie& movie){
     }
     const auto label_id=movie.textures.rbegin()->first+1;
     movie.textures.emplace(label_id,std::move(label));movie.title_exit_label=label_id;
+    if(const auto* italian=italian_title_label("title:quit")){movie.textures.emplace(label_id+1,*italian);movie.italian_art.emplace(label_id,label_id+1);}
 }
 // Applied before both scene compositing and direct UI rendering, so the
 // title's destination-alpha effects and its labels share the same layout.
 inline void extend_title_layout(const FlashMovie& movie,FlashDraw& draw,bool quit_selected){
     float offset=0;
     if(movie.name=="tit_load.cf"&&draw.textured){
-        if(draw.texture==20||draw.texture==22||draw.texture==24||draw.texture==26)offset=-15;
+        const auto authored=title_picture(movie,draw.texture);
+        if(authored==20||authored==22||authored==24||authored==26)offset=-15;
         else if(const auto found=movie.title_menu_masks.find(draw.texture);found!=movie.title_menu_masks.end())
             draw.texture=quit_selected&&draw.texture==9?*movie.title_exit_mask:found->second;
     }else if(movie.name=="tit_loadcur.cf")offset=-15+(quit_selected?30.5f:0);
@@ -61,12 +72,13 @@ inline void extend_title_layout(const FlashMovie& movie,FlashDraw& draw,bool qui
 inline void extend_title_layout(const FlashMovie& movie,std::vector<FlashDraw>& draws,bool quit_selected){
     std::optional<FlashDraw> quit;
     for(auto& draw:draws){
-        if(movie.title_exit_label&&draw.textured&&draw.texture==26){
+        if(movie.title_exit_label&&draw.textured&&title_picture(movie,draw.texture)==26){
             quit=draw;quit->texture=*movie.title_exit_label;
+            if(draw.texture!=26)if(const auto found=movie.italian_art.find(*movie.title_exit_label);found!=movie.italian_art.end())quit->texture=found->second;
             float low=std::numeric_limits<float>::max(),high=-low;
             for(const auto& v:draw.vertices){low=std::min(low,v.x);high=std::max(high,v.x);}
             const float center=(low+high)*.5f;
-            for(auto& v:quit->vertices){v.x=center+(v.x-center)*132.f/96.f;v.y+=15.5f;}
+            for(auto& v:quit->vertices){v.x=center+(v.x-center)*float(movie.textures.at(quit->texture).width)/96.f;v.y+=15.5f;}
         }
         extend_title_layout(movie,draw,quit_selected);
         if(movie.japanese_title&&draw.textured)

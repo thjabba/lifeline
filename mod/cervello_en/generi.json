@@ -1,0 +1,2360 @@
+{
+ "leggimi": "ANTICIPAZIONI: alcuni motivi parlano di cose che succedono dopo. Le regole delle azioni, una volta sola per tutto il gioco. genere -> azione -> motivi veri. Un motivo e' una frase, oppure {\"testo\", \"da\", \"a\"}: vale solo fra quelle tappe, comprese. Il programma ne sceglie uno o due e li da' al modello: la battuta la scrive il modello. '*' = qualunque altra azione di quel genere; 'generali' = quando il genere non dice niente. Un motivo che comincia con [tratto] vale solo se la cosa ha quel tratto; con [!tratto] solo se non ce l'ha. 'seri' = generi senza ironia. 'solo_se_c_e' = nomi che si dicono anche parlando d'altro: contano solo se la parola detta e' fra i nomi (nome, altri_nomi) di una cosa della stanza. Scritto da scheda_rio/lavoro/motivi/ANTICIPAZIONI_fai_dizionario.py: si cambia li', poi prova_motivi.py.",
+ "tratti": {
+  "senza_maniglia": "\\bno (?:door ?)?handles?\\b|\\bwithout (?:a |any )?(?:door ?)?handles?\\b|\\bno (?:door)?knob\\b",
+  "verde": "\\bgreen\\b",
+  "rossa": "\\bred lights?\\b|\\blights? (?:is |are |glows? |lit )?red\\b|\\b(?:glowing|lit|lit up|lit in) red\\b|\\bred (?:and )?(?:lit|glowing)\\b",
+  "acceso": "\\b(?:lit|glowing|glows|lighted|lit up|turned on|switched on|powered on|still on|is on|are on|all on)\\b|\\bon$|\\bon (?:and|but)\\b",
+  "spento": "\\b(?:unlit|turned off|switched off|powered off|is off|are off|blank|dead|dark)\\b|\\boff$|\\boff (?:and|but)\\b",
+  "girevole": "\\bgirevol",
+  "chiuso": "\\bchius[oaie]\\b",
+  "saracinesca": "saracinesc|serrand",
+  "rosso": "\\bred\\b",
+  "rotto": "\\brott[oaei]\\b",
+  "ascensore": "\\bascensor",
+  "telefono": "\\btelefon|\\bcellular|\\binterfon|\\bcornett",
+  "alcol": "\\bwines?\\b|\\bchampagne\\b|\\bbeers?\\b|\\bliquors?\\b|\\bsparkling wine\\b|\\balcohol\\w*",
+  "camice": "\\blab coats?\\b|\\bwhite coats?\\b",
+  "mia": "\\byours?\\b"
+ },
+ "seri": [
+  "corpo",
+  "macchia",
+  "persona"
+ ],
+ "solo_se_c_e": [
+  "pietra",
+  "cilindro",
+  "scritto",
+  "pasto",
+  "bevanda",
+  "vestito",
+  "trucco",
+  "persona",
+  "bomba",
+  "disco",
+  "leva",
+  "roba",
+  "medicina",
+  "tavolo_operatorio",
+  "videocamera"
+ ],
+ "generi": {
+  "porta": {
+   "apri": [
+    "[senza_maniglia]there's no handle on your side, and nothing to grab onto",
+    {
+     "testo": "[saracinesca]the operator raises the shutters from the panels: you can't lift one by hand",
+     "da": "T05"
+    },
+    "[ascensore]if it stops halfway you'd be trapped in there, and you've had enough of being locked up",
+    "[!verde]it doesn't have the little green light that the doors that open have",
+    "[rossa]the light is red: it's locked, and you're not the one who controls the locks",
+    "you don't know where it leads"
+   ],
+   "chiudi": [
+    "[chiuso]you can see from here that it already is",
+    "[!chiuso]if you have to run, you want to find it open"
+   ],
+   "rompi": [
+    "if you rammed it with your shoulder, the only thing you'd hurt is yourself",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "premi": [
+    "pressing random things you know nothing about doesn't sound like a great idea"
+   ],
+   "tocca": [
+    "you'd rather not touch doors you don't know"
+   ],
+   "bussa": [
+    "you don't know who or what is on the other side, and you'd rather not tell it you're here"
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ],
+   "guarda_dietro": [
+    "you can't see from here what's on the other side"
+   ],
+   "guarda_dentro": [
+    "you can't see from here what's on the other side"
+   ]
+  },
+  "finestra": {
+   "apri": [
+    "you're on a space station: there's no air out there"
+   ],
+   "chiudi": [
+    "it's already closed, and thank goodness: there's no air out there"
+   ],
+   "rompi": [
+    "there's no air out there: breaking that is the last thing to do"
+   ],
+   "spara": [
+    "there's no air out there: shooting that is the last thing to do"
+   ],
+   "entra": [
+    "there's no air on the other side"
+   ],
+   "tocca": [
+    "there's no air out there: you'd rather not lean on that glass"
+   ],
+   "*": [
+    "there's no air on the other side, and that's all you need to know"
+   ]
+  },
+  "vetro": {
+   "apri": [
+    "it's a single pane, it isn't made to open"
+   ],
+   "rompi": [
+    "it's thick glass, made specifically not to break",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ],
+   "tocca": [
+    "all you'd do is leave fingerprints"
+   ],
+   "guarda_dentro": [
+    "from where you are you see what you can see from outside, and that's it"
+   ],
+   "bussa": [
+    "you'd rather not let anyone know you're here"
+   ],
+   "sposta": [
+    "it's fixed firmly in place"
+   ]
+  },
+  "tenda": {
+   "apri": [
+    "you don't know who or what is behind it, and you'd rather not find out that way"
+   ],
+   "guarda_dietro": [
+    "you don't know who or what is behind it, and you'd rather not find out that way"
+   ],
+   "nasconditi": [
+    "your feet would show"
+   ],
+   "rompi": [
+    "ruining things isn't like you"
+   ],
+   "prendi": [
+    "it's fine hanging right there"
+   ],
+   "sposta": [
+    "you don't know who or what is behind it, and you'd rather not find out that way"
+   ],
+   "tocca": [
+    "if there's something behind it, it'll notice you"
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ]
+  },
+  "specchio": {
+   "usa": [
+    "mirrors in the dark give you the creeps: even your own face scares you"
+   ],
+   "rompi": [
+    "you'd cut yourself",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "sposta": [
+    "[!rotto]if it falls it'll shatter into a million pieces, and you'd cut yourself",
+    "[rotto]you'd cut yourself"
+   ],
+   "prendi": [
+    "[!rotto]if it falls it'll shatter into a million pieces, and you'd cut yourself",
+    "[rotto]you'd cut yourself"
+   ],
+   "tocca": [
+    "all you'd do is leave fingerprints"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ],
+   "pulisci": [
+    "cleaning right now, after everything that's happened, no way"
+   ]
+  },
+  "luce": {
+   "accendi": [
+    "[acceso]è già accesa",
+    "[!acceso]non vedi nessun interruttore"
+   ],
+   "spegni": [
+    "interruttori non ne vedi",
+    "stare al buio, qui, non ci pensi nemmeno: il buio ti fa paura"
+   ],
+   "rompi": [
+    "resteresti al buio, e il buio ti fa paura"
+   ],
+   "spara": [
+    "resteresti al buio, e il buio ti fa paura",
+    {
+     "testo": "sparare dove non c'è gravità è pericoloso",
+     "da": "T20",
+     "a": "T22"
+    }
+   ],
+   "tocca": [
+    "con le lampade ci si scotta"
+   ],
+   "prendi": [
+    "resteresti al buio, e il buio ti fa paura"
+   ],
+   "sposta": [
+    "va bene dov'è: più luce hai intorno, più sei tranquilla"
+   ]
+  },
+  "pannello": {
+   "apri": [
+    "you don't see how it would open without tools"
+   ],
+   "usa": [
+    "buttons and panels are the operator's half: you're the legs",
+    "you don't know a thing about machines, and running them is the operator's job"
+   ],
+   "premi": [
+    "pressing random things you know nothing about doesn't sound like a great idea"
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "sposta": [
+    "it's fixed firmly in place"
+   ],
+   "prendi": [
+    "it's fixed firmly in place"
+   ],
+   "tocca": [
+    "you'd rather not touch anything with wires behind it"
+   ],
+   "leggi": [
+    "you can't read the writing from where you are"
+   ],
+   "guarda_dentro": [
+    "you can't see from outside what's in it"
+   ],
+   "guarda_dietro": [
+    "you can't see from outside what's in it"
+   ]
+  },
+  "schermo": {
+   "accendi": [
+    "[acceso]it's already on",
+    "[!acceso]you don't know a thing about machines, and running them is the operator's job"
+   ],
+   "spegni": [
+    "you don't know a thing about machines, and running them is the operator's job"
+   ],
+   "usa": [
+    "you don't know a thing about machines, and running them is the operator's job"
+   ],
+   "leggi": [
+    "you can't read the writing from here"
+   ],
+   "premi": [
+    "pressing random things you know nothing about doesn't sound like a great idea"
+   ],
+   "tocca": [
+    "pressing random things you know nothing about doesn't sound like a great idea"
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "sposta": [
+    "you don't trust electrical wires"
+   ],
+   "prendi": [
+    "it isn't yours",
+    {
+     "testo": "you want one hand free for the gun",
+     "a": "T10"
+    },
+    {
+     "testo": "the machine gun takes both hands",
+     "da": "T11"
+    }
+   ],
+   "apri": [
+    "you don't see how it would open without tools"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ]
+  },
+  "telecamera": {
+   "rompi": [
+    "that's how the operator watches you: without it, you're alone"
+   ],
+   "spara": [
+    "that's how the operator watches you: without it, you're alone"
+   ],
+   "spegni": [
+    "that's how the operator watches you: without it, you're alone"
+   ],
+   "prendi": [
+    "that's how the operator watches you: it stays where it is"
+   ],
+   "sposta": [
+    "that's how the operator watches you: turning it is up to them"
+   ],
+   "usa": [
+    "that one belongs to the operator: they look through it, not you"
+   ],
+   "*": [
+    "that's how the operator watches you: you leave it alone"
+   ]
+  },
+  "macchina": {
+   "accendi": [
+    "[acceso]it's already on",
+    "you don't know a thing about machines, and running them is the operator's job"
+   ],
+   "spegni": [
+    "you don't know a thing about machines, and running them is the operator's job"
+   ],
+   "usa": [
+    "you don't know a thing about machines, and running them is the operator's job"
+   ],
+   "premi": [
+    "pressing random things you know nothing about doesn't sound like a great idea"
+   ],
+   "sposta": [
+    {
+     "testo": "[grosso]you can't do it alone: it's too heavy",
+     "a": "T19"
+    },
+    {
+     "testo": "[grosso]nothing weighs anything here, but once something that big gets going, who's going to stop it",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "[grosso]you can't do it alone: it's too heavy",
+     "da": "T23"
+    },
+    "[!grosso]you don't trust electrical wires"
+   ],
+   "apri": [
+    "you don't see how it would open without tools"
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "tocca": [
+    "you don't know a thing about machines, and you'd rather not touch them"
+   ],
+   "sali": [
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ],
+   "nasconditi": [
+    "they'd still see you there"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "guarda_dentro": [
+    "you can't see from outside what's in it",
+    "you don't feel like sticking your hands in there blind"
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ]
+  },
+  "mobile": {
+   "sposta": [
+    {
+     "testo": "[grosso]you can't do it alone: it's too heavy",
+     "a": "T19"
+    },
+    {
+     "testo": "[grosso]nothing weighs anything here, but once something that big gets going, who's going to stop it",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "[grosso]you can't do it alone: it's too heavy",
+     "da": "T23"
+    },
+    "[!grosso]if it falls it'll make a noise you can hear a long way off"
+   ],
+   "apri": [
+    "you don't see anything that opens"
+   ],
+   "sali": [
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ],
+   "siediti": [
+    {
+     "testo": "you don't feel safe sitting down right now: if something comes, you want to be on your feet",
+     "a": "T19"
+    },
+    {
+     "testo": "you can't sit without gravity: you'd float away",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "if you sit down now you'll never get back up, and you two have to keep moving",
+     "da": "T23"
+    }
+   ],
+   "sdraiati": [
+    "sleeping is the last thing on your mind tonight"
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "nasconditi": [
+    "they'd see you there from every side"
+   ],
+   "tocca": [
+    "all you'd do is leave fingerprints"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "guarda_dentro": [
+    "you can't see from outside what's in it"
+   ],
+   "usa": [
+    "you don't get what you'd do with it"
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ],
+   "pulisci": [
+    {
+     "testo": "cleaning isn't your job: you wait tables",
+     "a": "T10"
+    },
+    {
+     "testo": "cleaning right now, after everything that's happened, no way",
+     "da": "T11"
+    }
+   ]
+  },
+  "sedile": {
+   "siediti": [
+    {
+     "testo": "you don't feel safe sitting down right now: if something comes, you want to be on your feet",
+     "a": "T19"
+    },
+    {
+     "testo": "you can't sit without gravity: you'd float away",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "if you sit down now you'll never get back up, and you two have to keep moving",
+     "da": "T23"
+    }
+   ],
+   "sali": [
+    "[girevole]it spins: that's how you break your neck",
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ],
+   "sdraiati": [
+    "sleeping is the last thing on your mind tonight"
+   ],
+   "sposta": [
+    {
+     "testo": "dragging stuff around makes noise, and it carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "here, once a thing gets going it doesn't stop, and it could run right into you",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "dragging stuff around makes noise, and it carries a long way",
+     "da": "T23"
+    }
+   ],
+   "prendi": [
+    {
+     "testo": "it's bulky, and you want one hand free for the gun",
+     "a": "T10"
+    },
+    {
+     "testo": "it's bulky, and the machine gun takes both hands",
+     "da": "T11"
+    }
+   ],
+   "lancia": [
+    {
+     "testo": "it'd make a noise you could hear all the way down the hallway",
+     "a": "T19"
+    },
+    {
+     "testo": "a thing you throw doesn't fall here: it bounces all over the place, and then it comes back",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it'd make a noise you could hear a long way off",
+     "da": "T23"
+    }
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "nasconditi": [
+    "they'd see you there from every side"
+   ],
+   "tocca": [
+    "all you'd do is leave fingerprints"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "usa": [
+    {
+     "testo": "you don't feel safe sitting down right now: if something comes, you want to be on your feet",
+     "a": "T19"
+    },
+    {
+     "testo": "you can't sit without gravity: you'd float away",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "if you sit down now you'll never get back up, and you two have to keep moving",
+     "da": "T23"
+    }
+   ]
+  },
+  "letto": {
+   "sdraiati": [
+    "sleeping is the last thing on your mind tonight"
+   ],
+   "siediti": [
+    {
+     "testo": "you don't feel safe sitting down right now: if something comes, you want to be on your feet",
+     "a": "T19"
+    },
+    {
+     "testo": "you can't sit without gravity: you'd float away",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "if you sit down now you'll never get back up, and you two have to keep moving",
+     "da": "T23"
+    }
+   ],
+   "sali": [
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ],
+   "sposta": [
+    {
+     "testo": "[grosso]you can't do it alone: it's too heavy",
+     "a": "T19"
+    },
+    {
+     "testo": "[grosso]nothing weighs anything here, but once something that big gets going, who's going to stop it",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "[grosso]you can't do it alone: it's too heavy",
+     "da": "T23"
+    },
+    "[!grosso]it isn't yours, and you don't feel like messing with it"
+   ],
+   "nasconditi": [
+    "from under there you couldn't see anything coming"
+   ],
+   "guarda_dietro": [
+    "it's dark under there, and you're scared of the dark"
+   ],
+   "prendi": [
+    "it isn't yours",
+    {
+     "testo": "you want one hand free for the gun",
+     "a": "T10"
+    },
+    {
+     "testo": "the machine gun takes both hands",
+     "da": "T11"
+    }
+   ],
+   "tocca": [
+    "it isn't yours, and you don't feel like messing with it"
+   ],
+   "usa": [
+    "sleeping is the last thing on your mind tonight"
+   ],
+   "rompi": [
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ]
+  },
+  "operatorio": {
+   "*": [
+    {
+     "testo": "you don't want anything to do with operating tables, and you don't feel like explaining why",
+     "a": "T21"
+    },
+    {
+     "testo": "you don't want anything to do with operating tables, and the operator knows why",
+     "da": "T22"
+    }
+   ]
+  },
+  "contenitore": {
+   "apri": [
+    "from outside you don't see how it opens",
+    "you can't see from outside what's in it"
+   ],
+   "chiudi": [
+    "it's fine the way it is"
+   ],
+   "guarda_dentro": [
+    "you can't see from outside what's in it",
+    "you don't feel like sticking your hands in there blind"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "sposta": [
+    {
+     "testo": "[grosso]you can't do it alone: it's too heavy",
+     "a": "T19"
+    },
+    {
+     "testo": "[grosso]nothing weighs anything here, but once something that big gets going, who's going to stop it",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "[grosso]you can't do it alone: it's too heavy",
+     "da": "T23"
+    },
+    "[!grosso]it isn't yours, and you don't know what's in it"
+   ],
+   "prendi": [
+    "it isn't yours",
+    {
+     "testo": "you want one hand free for the gun",
+     "a": "T10"
+    },
+    {
+     "testo": "the machine gun takes both hands",
+     "da": "T11"
+    }
+   ],
+   "nasconditi": [
+    "you don't feel like shutting yourself in a place with no other way out: you've already been in a cell tonight"
+   ],
+   "entra": [
+    "you don't feel like shutting yourself in a place with no other way out: you've already been in a cell tonight"
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "sali": [
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ],
+   "siediti": [
+    {
+     "testo": "you don't feel safe sitting down right now: if something comes, you want to be on your feet",
+     "a": "T19"
+    },
+    {
+     "testo": "you can't sit without gravity: you'd float away",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "if you sit down now you'll never get back up, and you two have to keep moving",
+     "da": "T23"
+    }
+   ],
+   "tocca": [
+    "it isn't yours, and you don't know what's in it"
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ],
+   "lancia": [
+    {
+     "testo": "it'd make a noise you could hear all the way down the hallway",
+     "a": "T19"
+    },
+    {
+     "testo": "a thing you throw doesn't fall here: it bounces all over the place, and then it comes back",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it'd make a noise you could hear a long way off",
+     "da": "T23"
+    }
+   ]
+  },
+  "condotto": {
+   "apri": [
+    "you don't see how it would come off without tools"
+   ],
+   "entra": [
+    "a cat could fit through there, not a person",
+    {
+     "testo": "you've had enough of ducts",
+     "da": "T13"
+    }
+   ],
+   "guarda_dentro": [
+    "it's dark in there, you can't see a thing"
+   ],
+   "guarda_dietro": [
+    "it's dark in there, you can't see a thing"
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "tocca": [
+    "you don't know what runs through it, and you're not putting your hands on it"
+   ],
+   "prendi": [
+    "it's fixed firmly in place"
+   ],
+   "sposta": [
+    "it's fixed firmly in place"
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ],
+   "nasconditi": [
+    "a cat could fit through there, not a person"
+   ]
+  },
+  "fissa": {
+   "prendi": [
+    "it's part of the wall"
+   ],
+   "sposta": [
+    "it's part of the wall"
+   ],
+   "tira": [
+    "[rosso]you don't know what it's there for, and pulling a random red thing doesn't sound like a great idea",
+    "[!rosso]it's fixed firmly in place"
+   ],
+   "premi": [
+    "[rosso]you don't know what it's there for, and touching a random red thing doesn't sound like a great idea",
+    "[!rosso]it's fixed firmly in place"
+   ],
+   "tocca": [
+    "[rosso]you don't know what it's there for, and touching a random red thing doesn't sound like a great idea",
+    "[!rosso]you want your hands free"
+   ],
+   "usa": [
+    "[rosso]you don't know what it's there for",
+    "[!rosso]this really isn't the time"
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ]
+  },
+  "pavimento": {
+   "apri": [
+    "it's all one piece"
+   ],
+   "rompi": [
+    "you don't have anything to do it with",
+    "you're the one who'd get hurt"
+   ],
+   "sdraiati": [
+    "sleeping is the last thing on your mind tonight"
+   ],
+   "siediti": [
+    {
+     "testo": "you don't feel safe sitting down right now: if something comes, you want to be on your feet",
+     "a": "T19"
+    },
+    {
+     "testo": "you can't sit without gravity: you'd float away",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "if you sit down now you'll never get back up, and you two have to keep moving",
+     "da": "T23"
+    }
+   ],
+   "tocca": [
+    "who knows who's been walking on it"
+   ],
+   "guarda_dietro": [
+    "it's all one piece"
+   ],
+   "pulisci": [
+    {
+     "testo": "cleaning isn't your job: you wait tables",
+     "a": "T10"
+    },
+    {
+     "testo": "cleaning right now, after everything that's happened, no way",
+     "da": "T11"
+    }
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ],
+   "sposta": [
+    "it's all one piece"
+   ]
+  },
+  "parete": {
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "spingi": [
+    "it's a wall, not a door"
+   ],
+   "apri": [
+    "it's a wall, not a door"
+   ],
+   "sposta": [
+    "it's a wall, not a door"
+   ],
+   "entra": [
+    "it's a really tight space, and it's dark"
+   ],
+   "nasconditi": [
+    "from there you couldn't see anything coming"
+   ],
+   "tocca": [
+    "you want your hands free"
+   ],
+   "bussa": [
+    "you'd rather not let anyone know you're here"
+   ],
+   "prendi": [
+    "it's a wall, not something you can carry off"
+   ],
+   "usa": [
+    "it's a wall, not a door"
+   ],
+   "guarda_dietro": [
+    "you can't see from here what's on the other side"
+   ],
+   "sali": [
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ]
+  },
+  "soffitto": {
+   "*": [
+    {
+     "testo": "it's too high up: you couldn't reach it even if you jumped",
+     "a": "T19"
+    },
+    {
+     "testo": "it's way up there, and you don't trust yourself to float up to it",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it's too high up: you couldn't reach it even if you jumped",
+     "da": "T23"
+    }
+   ]
+  },
+  "scala": {
+   "sali": [
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ],
+   "sposta": [
+    {
+     "testo": "you can't do it alone: it's too heavy",
+     "a": "T19"
+    },
+    {
+     "testo": "nothing weighs anything here, but once something that big gets going, who's going to stop it",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you can't do it alone: it's too heavy",
+     "da": "T23"
+    }
+   ],
+   "entra": [
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ],
+   "siediti": [
+    {
+     "testo": "you don't feel safe sitting down right now: if something comes, you want to be on your feet",
+     "a": "T19"
+    },
+    {
+     "testo": "you can't sit without gravity: you'd float away",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "if you sit down now you'll never get back up, and you two have to keep moving",
+     "da": "T23"
+    }
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "nasconditi": [
+    "they'd see you there from every side"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "tocca": [
+    "you're scared of heights: the less you go near it, the better"
+   ],
+   "usa": [
+    {
+     "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+     "a": "T10"
+    },
+    {
+     "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+     "da": "T11",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're scared of heights, and you already know how that would end",
+     "da": "T23"
+    }
+   ]
+  },
+  "carta": {
+   "leggi": [
+    "you can't read the writing from where you are"
+   ],
+   "prendi": [
+    "it isn't yours",
+    {
+     "testo": "you want one hand free for the gun",
+     "a": "T10"
+    },
+    {
+     "testo": "the machine gun takes both hands",
+     "da": "T11"
+    }
+   ],
+   "sposta": [
+    "it isn't yours, and you don't feel like messing with it"
+   ],
+   "tocca": [
+    "it isn't yours, and you don't feel like messing with it"
+   ],
+   "apri": [
+    "it isn't yours, and you don't feel like messing with it"
+   ],
+   "rompi": [
+    "whoever wrote it might have cared about it"
+   ],
+   "guarda_dietro": [
+    "you can't see the back from where you are"
+   ],
+   "lancia": [
+    "it isn't yours, and littering isn't like you"
+   ]
+  },
+  "scritta": {
+   "leggi": [
+    "you can't read it from where you are"
+   ],
+   "prendi": [
+    "it isn't yours, and it's fine where it is"
+   ],
+   "sposta": [
+    "it's fine where it is"
+   ],
+   "tocca": [
+    "touching the writing won't help you read it any better"
+   ],
+   "rompi": [
+    "whoever wrote it might have cared about it"
+   ],
+   "guarda_dietro": [
+    "you can't see the back from where you are"
+   ]
+  },
+  "decorazione": {
+   "prendi": [
+    "it isn't yours",
+    {
+     "testo": "you want one hand free for the gun",
+     "a": "T10"
+    },
+    {
+     "testo": "the machine gun takes both hands",
+     "da": "T11"
+    }
+   ],
+   "sposta": [
+    "if you drop it it'll make a noise you can hear a long way off"
+   ],
+   "rompi": [
+    "ruining something beautiful isn't like you",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "tocca": [
+    "if you drop it it'll make a noise you can hear a long way off"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "guarda_dentro": [
+    "you can't see from outside what's in it",
+    "you don't feel like sticking your hands in there blind"
+   ],
+   "pulisci": [
+    {
+     "testo": "cleaning isn't your job: you wait tables",
+     "a": "T10"
+    },
+    {
+     "testo": "cleaning right now, after everything that's happened, no way",
+     "da": "T11"
+    }
+   ],
+   "lancia": [
+    {
+     "testo": "it'd make a noise you could hear all the way down the hallway",
+     "a": "T19"
+    },
+    {
+     "testo": "a thing you throw doesn't fall here: it bounces all over the place, and then it comes back",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it'd make a noise you could hear a long way off",
+     "da": "T23"
+    }
+   ],
+   "spara": [
+    {
+     "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "shooting where there's no gravity is dangerous",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+     "da": "T23"
+    }
+   ],
+   "accendi": [
+    "you don't see a switch anywhere"
+   ],
+   "apri": [
+    "you don't see anything that opens"
+   ]
+  },
+  "stoviglia": {
+   "bevi": [
+    "[alcol]no alcohol right now: you need a clear head",
+    "you're not drinking something left there by who knows who"
+   ],
+   "prendi": [
+    "[rotto]you'd cut yourself",
+    {
+     "testo": "it isn't yours, and you're done carrying trays for tonight",
+     "a": "T10"
+    },
+    {
+     "testo": "it isn't yours",
+     "da": "T11"
+    }
+   ],
+   "sposta": [
+    {
+     "testo": "it isn't yours, and you're done carrying trays for tonight",
+     "a": "T10"
+    },
+    {
+     "testo": "if you drop it it'll make a noise you can hear a long way off",
+     "da": "T11"
+    }
+   ],
+   "lancia": [
+    {
+     "testo": "it'd make a noise you could hear all the way down the hallway",
+     "a": "T19"
+    },
+    {
+     "testo": "a thing you throw doesn't fall here: it bounces all over the place, and then it comes back",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it'd make a noise you could hear a long way off",
+     "da": "T23"
+    }
+   ],
+   "rompi": [
+    {
+     "testo": "it'd make a noise you could hear all the way down the hallway",
+     "a": "T19"
+    },
+    {
+     "testo": "a thing you throw doesn't fall here: it bounces all over the place, and then it comes back",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it'd make a noise you could hear a long way off",
+     "da": "T23"
+    }
+   ],
+   "usa": [
+    "somebody else drank or ate out of it"
+   ],
+   "tocca": [
+    "somebody else drank or ate out of it"
+   ],
+   "guarda_dentro": [
+    "you can't see the bottom from where you are"
+   ],
+   "pulisci": [
+    {
+     "testo": "clearing tables tonight, no way",
+     "a": "T10"
+    },
+    {
+     "testo": "cleaning right now, after everything that's happened, no way",
+     "da": "T11"
+    }
+   ]
+  },
+  "cibo": {
+   "mangia": [
+    "you don't eat stuff when you don't know whose it is, not even when you're hungry"
+   ],
+   "bevi": [
+    "[alcol]no alcohol right now: you need a clear head",
+    "[!alcol]you're not drinking something left there by who knows who"
+   ],
+   "prendi": [
+    "it isn't yours, and you don't know how long it's been sitting there"
+   ],
+   "tocca": [
+    "you don't know how long it's been sitting there"
+   ],
+   "apri": [
+    "it isn't yours, and you don't know how long it's been sitting there"
+   ],
+   "usa": [
+    "you don't know how long it's been sitting there"
+   ],
+   "lancia": [
+    "you don't throw food away"
+   ],
+   "rompi": [
+    "you don't throw food away"
+   ],
+   "sposta": [
+    "it isn't yours, and you don't know how long it's been sitting there"
+   ],
+   "guarda_dentro": [
+    "you don't know how long it's been sitting there, and you're not sticking your nose in it"
+   ]
+  },
+  "liquido": {
+   "bevi": [
+    "you're not drinking something when you don't know what it is"
+   ],
+   "tocca": [
+    "you don't know what it is, and you're not putting your hands in it"
+   ],
+   "pulisci": [
+    {
+     "testo": "cleaning isn't your job: you wait tables",
+     "a": "T10"
+    },
+    {
+     "testo": "cleaning right now, after everything that's happened, no way",
+     "da": "T11"
+    }
+   ],
+   "entra": [
+    "you don't know what it is, and you're not stepping in it"
+   ],
+   "*": [
+    "you don't know what it is, and you'd rather keep away from it"
+   ]
+  },
+  "macchia": {
+   "tocca": [
+    "you don't know who or what it came from, and you're not putting your hands on it"
+   ],
+   "pulisci": [
+    "you don't know what happened there, and cleaning it up doesn't feel right"
+   ],
+   "*": [
+    "you don't know what happened there, and you'd rather not get close"
+   ]
+  },
+  "corpo": {
+   "sposta": [
+    "you don't have it in you: that's a person, and they deserve respect"
+   ],
+   "guarda_dentro": [
+    "you don't have it in you to search a person in that state"
+   ],
+   "prendi": [
+    "taking something from a person in that state feels wrong"
+   ],
+   "spara": [
+    "that's a person: it's a horrible thing to even say"
+   ],
+   "*": [
+    "you can't bring yourself to touch it: that's a person, not a thing"
+   ]
+  },
+  "persona": {
+   "spara": [
+    "that's a person: it's a horrible thing to even say"
+   ],
+   "prendi": [
+    "it's theirs, not yours"
+   ],
+   "guarda_dentro": [
+    "you don't like going through somebody's pockets"
+   ],
+   "*": [
+    "that's a person, not a thing"
+   ]
+  },
+  "animale": {
+   "spara": [
+    "you're saving your bullets for whatever comes at you"
+   ],
+   "*": [
+    {
+     "testo": "you've seen enough creatures for one night",
+     "a": "T19"
+    },
+    {
+     "testo": "you don't want to touch it: you don't know what they did to it",
+     "da": "T20"
+    }
+   ]
+  },
+  "maceria": {
+   "sposta": [
+    {
+     "testo": "you can't do it alone, and more of it could come down",
+     "a": "T19"
+    },
+    {
+     "testo": "nothing weighs anything here, but once something that big gets going, who's going to stop it",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you can't do it alone, and more of it could come down",
+     "da": "T23"
+    }
+   ],
+   "sali": [
+    {
+     "testo": "it won't hold: you'd wreck an ankle",
+     "a": "T19"
+    },
+    {
+     "testo": "there's no up or down here: you don't climb, you float",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it won't hold: you'd wreck an ankle",
+     "da": "T23"
+    }
+   ],
+   "prendi": [
+    "you'd cut your hands"
+   ],
+   "tocca": [
+    "you'd cut your hands"
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ],
+   "guarda_dentro": [
+    "you can't see from outside what's in it",
+    "you don't feel like sticking your hands in there blind"
+   ],
+   "pulisci": [
+    "cleaning right now, after everything that's happened, no way"
+   ],
+   "entra": [
+    "it won't hold, and you'd end up under it"
+   ],
+   "nasconditi": [
+    "it won't hold, and you'd end up under it"
+   ]
+  },
+  "pericolo": {
+   "*": [
+    "you'd get seriously hurt"
+   ]
+  },
+  "sanitario": {
+   "usa": [
+    {
+     "testo": "this really isn't the time, especially with the operator watching on the cameras",
+     "a": "T20"
+    },
+    {
+     "testo": "this really isn't the time",
+     "da": "T21"
+    }
+   ],
+   "apri": [
+    "running water covers up sounds, and you want to hear if something's coming"
+   ],
+   "accendi": [
+    "running water covers up sounds, and you want to hear if something's coming"
+   ],
+   "bevi": [
+    "you're not drinking from that"
+   ],
+   "pulisci": [
+    "you'll worry about washing up later"
+   ],
+   "entra": [
+    "you don't feel like shutting yourself in a place with no other way out: you've already been in a cell tonight"
+   ],
+   "nasconditi": [
+    "you don't feel like shutting yourself in a place with no other way out: you've already been in a cell tonight"
+   ],
+   "siediti": [
+    "this really isn't the time"
+   ],
+   "rompi": [
+    "you're the one who'd get hurt",
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "tocca": [
+    "this really isn't the time"
+   ],
+   "guarda_dentro": [
+    "you'd really rather not"
+   ],
+   "sposta": [
+    {
+     "testo": "you can't do it alone: it's too heavy",
+     "a": "T19"
+    },
+    {
+     "testo": "nothing weighs anything here, but once something that big gets going, who's going to stop it",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "you can't do it alone: it's too heavy",
+     "da": "T23"
+    }
+   ],
+   "guarda_dietro": [
+    "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+   ]
+  },
+  "comando": {
+   "usa": [
+    "[telefono]you don't know who'd answer, and you'd rather not be heard",
+    "[!telefono]you don't know a thing about machines, and running them is the operator's job"
+   ],
+   "premi": [
+    "pressing random things you know nothing about doesn't sound like a great idea"
+   ],
+   "prendi": [
+    "[telefono]you don't know who'd answer, and you'd rather not be heard",
+    "[!telefono]it's fixed firmly in place"
+   ],
+   "tira": [
+    "[!telefono]you don't know what it's there for, and trying it at random doesn't sound like a great idea",
+    "[telefono]it isn't yours"
+   ],
+   "tocca": [
+    "pressing random things you know nothing about doesn't sound like a great idea"
+   ],
+   "accendi": [
+    "you don't know what it's there for, and trying it at random doesn't sound like a great idea"
+   ],
+   "spegni": [
+    "you could end up in the dark, and you're scared of the dark"
+   ],
+   "rompi": [
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "sposta": [
+    "you don't know what it's there for, and trying it at random doesn't sound like a great idea"
+   ]
+  },
+  "medicina": {
+   "prendi": [
+    "you don't know anything about medicine",
+    "you hate needles and syringes"
+   ],
+   "usa": [
+    "you don't know anything about medicine",
+    "you hate needles and syringes"
+   ],
+   "bevi": [
+    "you don't know anything about medicine, and you're not swallowing some at random"
+   ],
+   "mangia": [
+    "you don't know anything about medicine, and you're not swallowing some at random"
+   ],
+   "*": [
+    "you don't know anything about medicine, and you'd rather not touch it"
+   ]
+  },
+  "panorama": {
+   "*": [
+    "it's outside, on the other side of the glass"
+   ]
+  },
+  "piccola": {
+   "prendi": [
+    "it isn't yours",
+    {
+     "testo": "you want one hand free for the gun",
+     "a": "T10"
+    },
+    {
+     "testo": "the machine gun takes both hands",
+     "da": "T11"
+    }
+   ],
+   "usa": [
+    "it isn't yours, and you don't feel like messing with it"
+   ],
+   "tocca": [
+    "it isn't yours, and you don't feel like messing with it"
+   ],
+   "apri": [
+    "it isn't yours, and you don't feel like messing with it"
+   ],
+   "sposta": [
+    "it isn't yours, and you don't feel like messing with it"
+   ],
+   "rompi": [
+    "it isn't yours, and whoever lost it might have cared about it"
+   ],
+   "lancia": [
+    {
+     "testo": "it'd make a noise you could hear all the way down the hallway",
+     "a": "T19"
+    },
+    {
+     "testo": "a thing you throw doesn't fall here: it bounces all over the place, and then it comes back",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it'd make a noise you could hear a long way off",
+     "da": "T23"
+    }
+   ],
+   "indossa": [
+    "it isn't yours"
+   ],
+   "accendi": [
+    "it isn't yours, and you don't feel like messing with it"
+   ]
+  },
+  "indumento": {
+   "indossa": [
+    "[camice]you don't wear lab coats, not even if you had nothing else",
+    "[!camice]it's somebody else's, and this isn't the night to play dress-up"
+   ],
+   "prendi": [
+    "[camice]you don't like lab coats, and you're not touching it",
+    "[!camice]it's somebody else's, and whoever wore it might not be coming back"
+   ],
+   "guarda_dentro": [
+    "you don't like going through other people's pockets"
+   ],
+   "*": [
+    "it's somebody else's, and you don't feel like messing with it"
+   ]
+  },
+  "attrezzo": {
+   "prendi": [
+    {
+     "testo": "that's for somebody who knows how to use it, and you want one hand free for the gun",
+     "a": "T10"
+    },
+    {
+     "testo": "that's for somebody who knows how to use it, and the machine gun takes both hands",
+     "da": "T11"
+    }
+   ],
+   "usa": [
+    "that's for somebody who knows how to use it, and it's noisy"
+   ],
+   "sposta": [
+    {
+     "testo": "dragging stuff around makes noise, and it carries a long way",
+     "a": "T19"
+    },
+    {
+     "testo": "here, once a thing gets going it doesn't stop, and it could run right into you",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "dragging stuff around makes noise, and it carries a long way",
+     "da": "T23"
+    }
+   ],
+   "lancia": [
+    {
+     "testo": "it'd make a noise you could hear all the way down the hallway",
+     "a": "T19"
+    },
+    {
+     "testo": "a thing you throw doesn't fall here: it bounces all over the place, and then it comes back",
+     "da": "T20",
+     "a": "T22"
+    },
+    {
+     "testo": "it'd make a noise you could hear a long way off",
+     "da": "T23"
+    }
+   ],
+   "tocca": [
+    "that's for somebody who knows how to use it, and you'd hurt yourself"
+   ],
+   "rompi": [
+    {
+     "testo": "you don't want to make noise with those things around",
+     "a": "T12"
+    },
+    {
+     "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+     "da": "T13",
+     "a": "T21"
+    },
+    {
+     "testo": "this is no time to stop and smash things up: the station is falling",
+     "da": "T22"
+    }
+   ],
+   "indossa": [
+    "you don't know who was wearing it before you"
+   ],
+   "apri": [
+    "you don't see how it would open without tools"
+   ]
+  },
+  "arma": {
+   "prendi": [
+    {
+     "testo": "you already have the gun, and you don't know how to use another weapon",
+     "a": "T10"
+    },
+    {
+     "testo": "you already have the machine gun, and you don't know how to use another weapon",
+     "da": "T11"
+    }
+   ],
+   "usa": [
+    {
+     "testo": "you already have the gun, and you don't know how to use another weapon",
+     "a": "T10"
+    },
+    {
+     "testo": "you already have the machine gun, and you don't know how to use another weapon",
+     "da": "T11"
+    }
+   ],
+   "spara": [
+    {
+     "testo": "you already have the gun, and you don't know how to use another weapon",
+     "a": "T10"
+    },
+    {
+     "testo": "you already have the machine gun, and you don't know how to use another weapon",
+     "da": "T11"
+    }
+   ],
+   "*": [
+    "you'd hurt yourself with a weapon you don't know"
+   ]
+  },
+  "cella": {
+   "apri": [
+    {
+     "testo": "the operator controls the cells from the panels",
+     "a": "T10"
+    },
+    {
+     "testo": "you don't want to know what it's like up close",
+     "da": "T11"
+    }
+   ],
+   "chiudi": [
+    {
+     "testo": "you've already spent more than an hour in there",
+     "a": "T10"
+    },
+    {
+     "testo": "you don't like cages, not even from the outside",
+     "da": "T11"
+    }
+   ],
+   "entra": [
+    {
+     "testo": "you've already spent more than an hour in there",
+     "a": "T10"
+    },
+    {
+     "testo": "you don't like cages, not even from the outside",
+     "da": "T11"
+    }
+   ],
+   "*": [
+    "you have no desire to be anywhere near a cage"
+   ]
+  }
+ },
+ "generali": {
+  "mia": "it's your own stuff, wrecked like that, and you can't bring yourself to go through it right now",
+  "alto": [
+   {
+    "testo": "it's too high up: you couldn't reach it even if you jumped",
+    "a": "T19"
+   },
+   {
+    "testo": "it's way up there, and you don't trust yourself to float up to it",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "it's too high up: you couldn't reach it even if you jumped",
+    "da": "T23"
+   }
+  ],
+  "grande": [
+   {
+    "testo": "you can't do it alone: it's too heavy",
+    "a": "T19"
+   },
+   {
+    "testo": "nothing weighs anything here, but once something that big gets going, who's going to stop it",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "you can't do it alone: it's too heavy",
+    "da": "T23"
+   }
+  ],
+  "avvicinati": "you can already see it fine from where you are",
+  "*": "you don't see how you'd do it",
+  "apri": "you don't see how it opens",
+  "chiudi": "you don't see how it closes",
+  "accendi": "you don't see how it turns on",
+  "spegni": "you don't see how it turns off",
+  "bussa": "you'd rather not let anyone know you're here",
+  "rompi": [
+   "you're the one who'd get hurt",
+   {
+    "testo": "you don't want to make noise with those things around",
+    "a": "T12"
+   },
+   {
+    "testo": "you don't want to make noise: that monster bullets can't stop is out there too",
+    "da": "T13",
+    "a": "T21"
+   },
+   {
+    "testo": "this is no time to stop and smash things up: the station is falling",
+    "da": "T22"
+   }
+  ],
+  "spara": [
+   {
+    "testo": "you're saving your bullets for whatever wants to eat you, and the noise carries a long way",
+    "a": "T19"
+   },
+   {
+    "testo": "shooting where there's no gravity is dangerous",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "you're saving the bullets you have left for whoever wants to stop the two of you",
+    "da": "T23"
+   }
+  ],
+  "sali": [
+   {
+    "testo": "you're scared of heights, and in these new shoes it's the perfect way to break an ankle",
+    "a": "T10"
+   },
+   {
+    "testo": "you're scared of heights, and with that armored suit on, if you fall, everybody will hear you",
+    "da": "T11",
+    "a": "T19"
+   },
+   {
+    "testo": "there's no up or down here: you don't climb, you float",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "you're scared of heights, and you already know how that would end",
+    "da": "T23"
+   }
+  ],
+  "siediti": [
+   {
+    "testo": "you don't feel safe sitting down right now: if something comes, you want to be on your feet",
+    "a": "T19"
+   },
+   {
+    "testo": "you can't sit without gravity: you'd float away",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "if you sit down now you'll never get back up, and you two have to keep moving",
+    "da": "T23"
+   }
+  ],
+  "sdraiati": "sleeping is the last thing on your mind tonight",
+  "nasconditi": "from there you couldn't see anything coming anymore",
+  "entra": "you don't see any way through",
+  "guarda_dentro": [
+   "you can't see from outside what's in it",
+   "you don't feel like sticking your hands in there blind"
+  ],
+  "guarda_dietro": [
+   "you can't see from where you are what's there, and you don't feel like sticking your head in blind"
+  ],
+  "sposta": [
+   {
+    "testo": "dragging stuff around makes noise, and it carries a long way",
+    "a": "T19"
+   },
+   {
+    "testo": "here, once a thing gets going it doesn't stop, and it could run right into you",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "dragging stuff around makes noise, and it carries a long way",
+    "da": "T23"
+   }
+  ],
+  "spingi": [
+   {
+    "testo": "dragging stuff around makes noise, and it carries a long way",
+    "a": "T19"
+   },
+   {
+    "testo": "here, once a thing gets going it doesn't stop, and it could run right into you",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "dragging stuff around makes noise, and it carries a long way",
+    "da": "T23"
+   }
+  ],
+  "tira": [
+   {
+    "testo": "dragging stuff around makes noise, and it carries a long way",
+    "a": "T19"
+   },
+   {
+    "testo": "here, once a thing gets going it doesn't stop, and it could run right into you",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "dragging stuff around makes noise, and it carries a long way",
+    "da": "T23"
+   }
+  ],
+  "premi": "pressing random things you know nothing about doesn't sound like a great idea",
+  "usa": "you don't get what you'd do with it",
+  "leggi": "you can't read it from where you are",
+  "prendi": [
+   "it isn't yours",
+   {
+    "testo": "you want one hand free for the gun",
+    "a": "T10"
+   },
+   {
+    "testo": "the machine gun takes both hands",
+    "da": "T11"
+   }
+  ],
+  "lancia": [
+   {
+    "testo": "it'd make a noise you could hear all the way down the hallway",
+    "a": "T19"
+   },
+   {
+    "testo": "a thing you throw doesn't fall here: it bounces all over the place, and then it comes back",
+    "da": "T20",
+    "a": "T22"
+   },
+   {
+    "testo": "it'd make a noise you could hear a long way off",
+    "da": "T23"
+   }
+  ],
+  "bevi": "it's not something you'd put in your mouth",
+  "mangia": "it's not something you'd put in your mouth",
+  "tocca": "you don't feel like touching random things tonight",
+  "pulisci": "cleaning right now, after everything that's happened, no way",
+  "indossa": "it's not something you'd put on"
+ },
+ "assenti": {
+  "telecamera": "that's exactly how the operator is watching you, so it must be somewhere, but you can't see it from where you are",
+  "interruttore": "the station controls the lights, and you don't see any switches from where you are",
+  "videocamera": "that's exactly how the operator is watching you, so it must be somewhere, but you can't see it from where you are",
+  "corpo": "you don't see one from where you are, and that's fine by you"
+ },
+ "azioni": {
+  "indossa": "\\bput(?:ting)? on\\b(?! (?:\\w+ ){0,2}?(?:lights?|lamps?|tv|table|desk|bed|floor|shelf|chair)\\b)|\\bput (?:it|them|that|this|those|these) on\\b(?! (?:the|a|your|that|this|top)\\b)|\\bwear(?:ing)?\\b|\\btry (?:it|them|that|this|on) (?:on|the|that|those)\\b|\\bget (?:dressed|changed)\\b",
+  "apri": "\\bopen (?:the|a|an|it|this|that|those|these|them|one|your|my|his|her|all|another|any|every|both|some|each|number)\\b|^open\\b|\\bopen up\\b|\\b(?:can|could|would|will|do not|please|try to|want to|have to|need to|able to|and|just|then|you|we|i|to|not|rio|ok) open\\b|\\bopening\\b(?! (?:in|on|at)\\b)|\\b(?:force|pry|slide|push|pull) (?:\\w+ ){1,3}open\\b|\\bpry\\b|\\bunlock(?:ing)?\\b",
+  "chiudi": "(?<!how )(?<!too )(?<!very )(?<!so )(?<!is )(?<!are )(?<!get )(?<!come )(?<!go )(?<!stay )(?<!really )(?<!that )\\bclose\\b(?! (?:to|by|enough|call|up)\\b)|\\bclosing\\b|\\bshut(?:ting)? (?!up\\b|off\\b|down\\b)\\w+",
+  "accendi": "\\baccend\\w*",
+  "spegni": "\\bspegn\\w*|\\bspeng\\w*",
+  "bussa": "\\bbuss\\w*",
+  "rompi": "\\bromp\\w*|\\bspacc\\w*|\\bsfond\\w*|\\bfrantum\\w*|\\bdistrugg\\w*|\\babbatt\\w*|\\bcalci\\w*|\\bcalcio\\b",
+  "spara": "\\bshoot(?:ing)?\\b(?! stars?\\b)|\\bfir(?:e|ing) (?:at|on)\\b|\\bopen fire\\b|\\bblast (?:it|them|that|the)\\b",
+  "sali": "\\bclimb(?:ing)?\\b(?! (?:in|into|through|inside)\\b)|\\b(?:get|step|stand|hop|jump)(?:ing)? (?:up )?on(?:to)?\\b(?! (?:with|your|my)\\b)|\\bgo up (?:the|those|there)\\b|\\bgo upstairs\\b",
+  "siediti": "\\bsied\\w*|\\bseder\\w*|\\baccomod\\w*",
+  "sdraiati": "\\b(?:lie|lay|lying|laying) (?:down|on)\\b|\\bsleep(?:ing)?\\b|\\b(?:take|have) a nap\\b|\\bget in(?:to)? bed\\b",
+  "nasconditi": "\\bnascond\\w*",
+  "entra": "\\b(?:get|go|climb|squeeze|step|walk|slip|fit)(?:ing|ting)? (?:back )?(?:in|into|inside|through)\\b|\\benter(?:ing)?\\b|\\bcrawl(?:ing)?\\b",
+  "guarda_dentro": "\\b(?:look|check|peek|search|reach|dig|feel)(?:ing)? (?:around )?(?:in|into|inside|through)\\b(?! (?:front|(?:the |that |this )?(?:mirror|room|area)|here|there|my|this)\\b)|\\bsearch(?:ing)? (?:the|it|him|her|his|that|this|them)\\b(?! (?:\\w+ )?(?:room|area|place|floor)\\b)|\\brummag\\w*|\\bgo(?:ing)? through (?:the|his|her|their) (?:\\w+ )?(?:pockets?|drawers?|bags?|papers?|stuff)\\b",
+  "guarda_dietro": "\\b(?:look|check|peek|search)(?:ing)? (?:\\w+ ){0,2}?(?:behind|under|underneath|beneath)\\b(?! you\\b)",
+  "sposta": "\\bmov(?:e|ing) (?:the|a|an|it|this|that|those|these|them|one|your|my|his|her|all|another|any|every|both|some|each|number)\\b|\\bshift\\b|\\bdrag(?:ging)?\\b|\\blift(?:ing)? (?:up )?(?:the|a|an|it|this|that|those|these|them|one|your|my|his|her|all|another|any|every|both|some|each|number)\\b|\\braise (?:the|a|an|it|this|that|those|these|them|one|your|my|his|her|all|another|any|every|both|some|each|number)\\b|\\bslide (?:the|a|an|it|this|that|those|these|them|one|your|my|his|her|all|another|any|every|both|some|each|number)\\b",
+  "spingi": "\\bsping\\w*",
+  "tira": "\\bpull(?:ing)?\\b|\\byank\\b|\\btug(?:ging)?\\b",
+  "premi": "(?<!the )\\bpress(?:ing)?\\b|\\b(?:push|hit)(?:ting|ing)? (?:\\w+ ){0,3}?(?:buttons?|switch(?:es)?|keys?)\\b",
+  "usa": "(?<!no )(?<!any )(?<!the )\\bus(?:e|ing)\\b|\\b(?:make|get) (?:it|that|this|them) (?:to )?work(?:ing)?\\b|\\bplug (?:it |that |yourself )?in(?:to)?\\b",
+  "leggi": "\\bread(?:ing|s)?\\b",
+  "prendi": "\\btak(?:e|ing)\\b(?! (?:(?:a|another|one) (?:\\w+ )?(?:look|seat|break|nap|peek|second|sec|minute|moment|walk|guess|breath|rest|shower|bath|step|left|right|picture|glance|sip)|care|it easy|it slow|cover|your time|over|long|too long)\\b)|\\bgrab(?:bing)?\\b|\\bpick(?:ing)? (?:\\w+ ){0,4}?up\\b|\\bcollect (?:the|a|an|it|this|that|those|these|them|one|your|my|his|her|all|another|any|every|both|some|each|number)\\b|\\bfetch\\b|\\b(?:can|could|would|will) you get it\\b|(?<!i )(?<!you )\\bget (?:the|that|those|these|this|it|them|one|some|a|an|me|your)\\b(?! (?:\\w+ )?(?:look|feeling|chance|sense|grip|bit|little|way|job|hell|idea|point|hang|rest|sleep|peek|glance|out|work|working|together)\\b)|\\bbring (?:me |us |along )?(?:it|the|that|this|those|them|a|some)\\b|\\bremov(?:e|ing)\\b",
+  "lancia": "\\bthrow(?:ing)?\\b(?! up\\b)|\\btoss(?:ing)?\\b|\\bhurl\\b|\\bchuck\\b",
+  "bevi": "(?<!a )(?<!the )(?<!some )(?<!any )\\bdrink(?:ing)?\\b|\\btaste\\b|\\bsip\\b",
+  "mangia": "\\beat(?:ing|s)?\\b|\\b(?:have|take) a bite\\b",
+  "tocca": "\\btocc\\w*",
+  "pulisci": "\\bclean(?:ing)?\\b(?= (?:up|the|a|an|it|this|that|those|these|them|one|your|my|his|her|all|another|any|every|both|some|each|number)\\b)|\\bcleaning\\b|\\bwash(?:ing)?\\b(?! (?:room|rooms|stands?)\\b)|\\bwip(?:e|ing)\\b|\\bmop\\b|\\bdust (?:the|it|off)\\b|\\bwater (?:the|that|those|this|it|them)\\b",
+  "avvicinati": "\\b(?:go|walk|run|head|move|step|come|dash|get)(?: (?:right|just|straight|back|over|up|on|a bit|a little))* (?:toward|towards|near|by|next to|close to|closer to|closer|in front of|beside|there|close)\\b|\\b(?:go|walk|run|head|move|step|come|dash|get back|get over)(?: (?:right|straight|back|over|up|on))* to\\b(?! (?:sleep|hell|work|be|do|see|find|get|make|think)\\b)|\\bapproach(?:ing)?\\b",
+  "guarda": "(?<!you )(?<!it )(?<!they )(?<!that )\\blook(?:ing)?\\b(?! (?:like|good|great|nice|out(?! (?:the|that|of|a)\\b)|forward|after|scared|tired|cute|pretty|familiar|weird|strange)\\b)|\\b(?:can|could|would|will|do) you look\\b(?! (?:like|good|great|nice|so)\\b)|\\bcheck(?:ing)?\\b|\\bexamin(?:e|ing)\\b|\\binspect(?:ing)?\\b|\\bobserve\\b|\\bdescribe\\b|\\b(?:take|have|get) (?:a|another) (?:\\w+ )?(?:look|peek|glance)\\b|\\bglance\\b|\\bpeek\\b|\\bstudy (?:the|it|that)\\b|\\bwatch (?:the|it|that)\\b"
+ }
+}

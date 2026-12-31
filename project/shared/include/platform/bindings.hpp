@@ -6,7 +6,7 @@
 #include <vector>
 
 namespace lifeline {
-enum class InputAction {up,down,left,right,confirm,back,pause,speak,map,items,keywords,count};
+enum class InputAction {up,down,left,right,confirm,back,pause,speak,map,items,keywords,names,count}; // names: only where the names can be shown; last, saved only when changed.
 constexpr unsigned input_action_count=unsigned(InputAction::count);
 enum class BindingKind {none,key,pad_button,pad_axis,joystick_button,joystick_axis,joystick_hat};
 struct InputBinding {
@@ -28,6 +28,8 @@ std::string action_hint(InputAction);
 void observe_prompt_input(const SDL_Event&,SDL_JoystickID selected);
 std::string input_prompt(InputAction);
 std::string navigation_prompt();
+// Key and stick names shown to the player follow the interface language.
+void italian_input_names(bool enabled);
 bool is_button_press(const SDL_Event&,SDL_JoystickID selected);
 bool valid_binding(const InputBinding&,unsigned column);
 std::optional<InputBinding> capture_binding(const SDL_Event&,unsigned column,SDL_JoystickID selected);

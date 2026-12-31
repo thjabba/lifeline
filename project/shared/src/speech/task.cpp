@@ -1,4 +1,5 @@
 #include "speech/task.hpp"
+#include "speech/italian_backend.hpp"
 #include <atomic>
 #include <chrono>
 #include <cmath>
@@ -27,11 +28,12 @@ bool matches_tutorial_word(const SpeechResult& r,unsigned exercise){
 unsigned original_pronunciation_grade(int score){return score<4000?0:score<6000?1:score<8000?2:score<9500?3:4;}
 
 struct SpeechTask::Impl {
-    enum class Operation {begin,audio,finish,cancel};
+    enum class Operation {warm,begin,audio,finish,cancel};
     struct Message {Operation operation;std::uint64_t utterance=0;std::vector<std::int16_t> audio;std::shared_ptr<const SpeechContextSnapshot> context;};
     SpeechBackendConfiguration configuration;
     std::shared_ptr<const SpeechContextSnapshot> context;
-    std::unique_ptr<SpeechBackend> backend;
+    std::unique_ptr<SpeechBackend> original,italian;
+    SpeechBackend* backend=nullptr;
     std::jthread worker;
     mutable std::mutex mutex;
     std::condition_variable_any changed;
@@ -45,14 +47,15 @@ struct SpeechTask::Impl {
 
     Impl(SpeechVocabulary vocabulary,SpeechMode mode,std::shared_ptr<const SpeechRecognizer> engine,
          std::optional<CommandGrammar> grammar,SpeechBackendConfiguration selected,std::uint64_t generation,
-         std::uint64_t session,std::string name):configuration(std::move(selected)){
-        context=std::make_shared<SpeechContextSnapshot>(SpeechContextSnapshot{generation,session,std::move(name),mode,std::move(vocabulary),std::move(grammar),std::move(engine)});
+         std::uint64_t session,std::string name,std::shared_ptr<const ItalianSpeechFiles> files):configuration(std::move(selected)){
+        context=std::make_shared<SpeechContextSnapshot>(SpeechContextSnapshot{generation,session,std::move(name),mode,std::move(vocabulary),std::move(grammar),std::move(engine),{},std::move(files)});
+        if(context->italian)messages.push_back({Operation::warm,0,{},context});
         worker=std::jthread([this](std::stop_token stop){run(stop);});
     }
     ~Impl(){worker.request_stop();changed.notify_all();if(worker.joinable())worker.join();}
     void run(std::stop_token stop){
         try{
-            backend=make_original_speech_backend();backend->prepare(configuration);
+            original=make_original_speech_backend();original->prepare(configuration);backend=original.get();
             ready_value=true;changed.notify_all();
             while(!stop.stop_requested()){
                 Message message;
@@ -63,7 +66,12 @@ struct SpeechTask::Impl {
                     message=std::move(messages.front());messages.pop_front();queued_samples-=message.audio.size();
                 }
                 try{
+                    if((message.operation==Operation::warm||message.operation==Operation::begin)&&message.context){
+                        if(message.context->italian&&!italian){italian=make_italian_speech_backend();italian->prepare(configuration);}
+                        backend=message.context->italian?italian.get():original.get();
+                    }
                     switch(message.operation){
+                    case Operation::warm: backend->warm(*message.context);break;
                     case Operation::begin: backend->begin(message.utterance,message.context);break;
                     case Operation::audio: backend->accept_audio(message.audio);break;
                     case Operation::finish:
@@ -76,6 +84,8 @@ struct SpeechTask::Impl {
                     case Operation::cancel: backend->cancel(message.utterance);if(valid_utterance.load()==message.utterance)busy_value=false;changed.notify_all();break;
                     }
                 }catch(const std::exception& e){
+                    // A failed preparation is reported again by the next utterance.
+                    if(message.operation==Operation::warm)continue;
                     std::shared_ptr<const SpeechContextSnapshot> failed_context=message.context;
                     if(!failed_context){std::scoped_lock lock(mutex);failed_context=context;}
                     SpeechResult failed;failed.utterance_id=message.utterance?message.utterance:active_utterance;
@@ -89,22 +99,24 @@ struct SpeechTask::Impl {
     }
     bool enqueue(Message message){
         std::scoped_lock lock(mutex);
-        if(queued_samples+message.audio.size()>160000)return false;
+        if(queued_samples+message.audio.size()>(context&&context->free_speech?400000u:160000u))return false;
         queued_samples+=message.audio.size();messages.push_back(std::move(message));changed.notify_all();return true;
     }
 };
 
 SpeechTask::SpeechTask(SpeechVocabulary vocabulary,SpeechMode mode,std::shared_ptr<const SpeechRecognizer> engine,
     std::optional<CommandGrammar> grammar,SpeechBackendConfiguration configuration,std::uint64_t generation,
-    std::uint64_t session,std::string context_name)
-    :impl_(std::make_unique<Impl>(std::move(vocabulary),mode,std::move(engine),std::move(grammar),std::move(configuration),generation,session,std::move(context_name))){}
+    std::uint64_t session,std::string context_name,std::shared_ptr<const ItalianSpeechFiles> italian)
+    :impl_(std::make_unique<Impl>(std::move(vocabulary),mode,std::move(engine),std::move(grammar),std::move(configuration),generation,session,std::move(context_name),std::move(italian))){}
 SpeechTask::~SpeechTask(){cancel();}
 bool SpeechTask::busy()const{return impl_->busy_value;}
 bool SpeechTask::ready()const{return impl_->ready_value;}
 void SpeechTask::configure_context(SpeechVocabulary vocabulary,SpeechMode mode,std::shared_ptr<const SpeechRecognizer> engine,
-    std::optional<CommandGrammar> grammar,std::uint64_t generation,std::uint64_t session,std::string context_name){
-    cancel();auto context=std::make_shared<SpeechContextSnapshot>(SpeechContextSnapshot{generation,session,std::move(context_name),mode,std::move(vocabulary),std::move(grammar),std::move(engine)});
-    std::scoped_lock lock(impl_->mutex);impl_->context=std::move(context);impl_->result.reset();
+    std::optional<CommandGrammar> grammar,std::uint64_t generation,std::uint64_t session,std::string context_name,std::shared_ptr<const ItalianSpeechFiles> italian){
+    cancel();auto context=std::make_shared<SpeechContextSnapshot>(SpeechContextSnapshot{generation,session,std::move(context_name),mode,std::move(vocabulary),std::move(grammar),std::move(engine),{},std::move(italian)});
+    std::scoped_lock lock(impl_->mutex);
+    if(context->italian){impl_->messages.push_back({Impl::Operation::warm,0,{},context});impl_->changed.notify_all();}
+    impl_->context=std::move(context);impl_->result.reset();
 }
 void SpeechTask::configure_target_scope(SpeechTargetScope scope){
     std::scoped_lock lock(impl_->mutex);
@@ -114,6 +126,13 @@ void SpeechTask::configure_target_scope(SpeechTargetScope scope){
     // scope to the next begin without cancelling audio or erasing a result.
     auto next=std::make_shared<SpeechContextSnapshot>(*impl_->context);
     next->target_scope=std::move(scope);impl_->context=std::move(next);
+}
+void SpeechTask::configure_free_speech(bool value,bool riddle){
+    std::scoped_lock lock(impl_->mutex);
+    if(impl_->context->free_speech==value&&impl_->context->riddle==riddle)return;
+    auto next=std::make_shared<SpeechContextSnapshot>(*impl_->context);
+    next->free_speech=value;next->riddle=riddle;impl_->context=std::move(next);
+    if(value&&impl_->context->italian){impl_->messages.push_back({Impl::Operation::warm,0,{},impl_->context});impl_->changed.notify_all();}
 }
 std::uint64_t SpeechTask::begin(){
     if(!ready()||busy())return 0;

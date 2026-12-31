@@ -1,0 +1,1732 @@
+# scena_013.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'Security Room'
+===
+=
+>>>
+<<< 
+'tavolo'
+===
+=
+>>>
+<<< 
+'scrivanie'
+===
+=
+>>>
+<<< 
+'armadietti'
+===
+=
+>>>
+<<< 
+'distributori'
+===
+=
+>>>
+<<< 
+'ai_013'
+===
+=
+>>>
+<<< 
+'os_604'
+===
+=
+>>>
+<<< 
+'os_607'
+===
+=
+>>>
+<<< 
+'os_608'
+===
+=
+>>>
+<<< 
+'os_611'
+===
+=
+>>>
+<<< 
+'cella_1'
+===
+=
+>>>
+<<< 
+'cella_2'
+===
+=
+>>>
+<<< 
+'cella_3'
+===
+=
+>>>
+<<< 
+'in piedi in mezzo alla stanza, vicino alla vetrata delle celle'
+===
+=
+>>>
+<<< 
+'davanti al tavolo delle guardie'
+===
+=
+>>>
+<<< 
+'davanti alle scrivanie con i computer'
+===
+=
+>>>
+<<< 
+'davanti agli armadietti'
+===
+=
+>>>
+<<< 
+'davanti ai distributori di bevande'
+===
+=
+>>>
+<<< 
+'dentro la cella 1, la prima'
+===
+=
+>>>
+<<< 
+'dentro la cella 2, quella di mezzo, dove ti avevano chiusa'
+===
+=
+>>>
+<<< 
+'dentro la cella 3, l\'ultima'
+===
+=
+>>>
+<<< 
+'vending machines'
+===
+=
+>>>
+<<< 
+'holding cell one'
+===
+=
+>>>
+<<< 
+'holding cell two'
+===
+=
+>>>
+<<< 
+'holding cell three'
+===
+=
+>>>
+<<< 
+'save point'
+===
+=
+>>>
+<<< 
+'corridor'
+===
+=
+>>>
+<<< 
+'go outside'
+===
+=
+>>>
+<<< 
+'salva'
+===
+=
+>>>
+<<< 
+'uscita'
+===
+=
+>>>
+<<< 
+'walk'
+===
+=
+>>>
+<<< 
+"let's walk"
+===
+=
+>>>
+<<< 
+'run'
+===
+=
+>>>
+<<< 
+'dash'
+===
+=
+>>>
+<<< 
+'go back'
+===
+=
+>>>
+<<< 
+'look at'
+===
+=
+>>>
+<<< 
+'search'
+===
+=
+>>>
+<<< 
+'move'
+===
+=
+>>>
+<<< 
+'look around'
+===
+=
+>>>
+<<< 
+'sit down'
+===
+=
+>>>
+<<< 
+'get up'
+===
+=
+>>>
+<<< 
+'wake up'
+===
+=
+>>>
+<<< 
+'hurry up'
+===
+=
+>>>
+<<< 
+'slow down'
+===
+=
+>>>
+<<< 
+'read the magazine'
+===
+=
+>>>
+<<< 
+'paper'
+===
+=
+>>>
+<<< 
+'green book'
+===
+=
+>>>
+<<< 
+'blue paper'
+===
+=
+>>>
+<<< 
+'white paper'
+===
+=
+>>>
+<<< 
+'read the notebook'
+===
+=
+>>>
+<<< 
+'take the notebook'
+===
+=
+>>>
+<<< 
+'turn on the pc'
+===
+=
+>>>
+<<< 
+'break the pc'
+===
+=
+>>>
+<<< 
+"read the guard's note"
+===
+=
+>>>
+<<< 
+"take the guard's note"
+===
+=
+>>>
+<<< 
+"flip the guard's note"
+===
+=
+>>>
+<<< 
+'look at the other side'
+===
+=
+>>>
+<<< 
+'push the button'
+===
+=
+>>>
+<<< 
+'press the button'
+===
+=
+>>>
+<<< 
+'buy a drink'
+===
+=
+>>>
+<<< 
+'buy'
+===
+=
+>>>
+<<< 
+'drink'
+===
+=
+>>>
+<<< 
+'hole'
+===
+=
+>>>
+<<< 
+'read + report'
+===
+=
+>>>
+<<< 
+'look through + report'
+===
+=
+>>>
+<<< 
+'check + right pc'
+===
+=
+>>>
+<<< 
+'check + left pc'
+===
+=
+>>>
+<<< 
+'check + change return'
+===
+=
+>>>
+<<< 
+'check + soda'
+===
+=
+>>>
+<<< 
+'check + coffee'
+===
+=
+>>>
+<<< 
+'check + keyboard'
+===
+=
+>>>
+<<< 
+'move + magazine'
+===
+=
+>>>
+<<< 
+'open + left locker.'
+===
+=
+>>>
+<<< 
+'move + chair'
+===
+=
+>>>
+<<< 
+'x_rapporto_letto'
+===
+=
+>>>
+<<< 
+'x_pc_destra'
+===
+=
+>>>
+<<< 
+'x_pc_sinistra'
+===
+=
+>>>
+<<< 
+'x_resto'
+===
+=
+>>>
+<<< 
+'x_bibite'
+===
+=
+>>>
+<<< 
+'x_caffe'
+===
+=
+>>>
+<<< 
+'x_tastiera'
+===
+=
+>>>
+<<< 
+'x_sotto_rivista'
+===
+=
+>>>
+<<< 
+'x_provato_1'
+===
+=
+>>>
+<<< 
+'x_sotto_sedie'
+===
+=
+>>>
+<<< 
+r"\btavol(?:o|i|ino)\b"
+===
+=
+>>>
+<<< 
+'Il tavolo delle guardie'
+===
+=
+>>>
+<<< 
+'al centro della stanza, sotto la lampada grande: bianco, a otto lati. Sopra ci sono solo carta e bicchieri: riviste, un giornale elettronico, dei fogli, tre bicchieri. A occhio, niente che ti serva davvero.'
+===
+=
+>>>
+<<< 
+'In mezzo al piano escono due piccoli schermi spenti con due tastierini: non sai a che cosa servano.'
+===
+=
+>>>
+<<< 
+'rivista'
+===
+=
+>>>
+<<< 
+r"\brivist\w*|\bmagazin\w*"
+===
+=
+>>>
+<<< 
+'Le riviste, sul tavolo'
+===
+=
+>>>
+<<< 
+'tre, una sull\'altra. Quella sopra ha la copertina verde: è una rivista di spettacolo famosa, ogni tanto la leggi.'
+===
+=
+>>>
+<<< 
+'L\'hai già letta: questo mese parla dei chip da collezione.'
+===
+=
+>>>
+<<< 
+'Hai già guardato anche sotto: niente.'
+===
+=
+>>>
+<<< 
+'Di che cosa parli questo mese non lo sai: non l\'hai ancora aperta.'
+===
+=
+>>>
+<<< 
+'la rivista'
+===
+=
+>>>
+<<< 
+'Sotto non ci hai ancora guardato.'
+===
+=
+>>>
+<<< 
+'sotto le riviste'
+===
+=
+>>>
+<<< 
+'giornale'
+===
+=
+>>>
+<<< 
+'Il giornale elettronico, sul tavolo'
+===
+=
+>>>
+<<< 
+'un foglio azzurro acceso, in fondo a sinistra: è il giornale di oggi.'
+===
+=
+>>>
+<<< 
+'L\'hai già letto: la festa di stasera era la grande notizia. Domani sarà di nuovo in prima pagina, ma per altro.'
+===
+=
+>>>
+<<< 
+'x_giornale_2'
+===
+=
+>>>
+<<< 
+'Dice anche che la popolarità del premier Takayama è in forte calo.'
+===
+=
+>>>
+<<< 
+'Non l\'hai ancora letto: che cosa dice non lo sai.'
+===
+=
+>>>
+<<< 
+'il giornale'
+===
+=
+>>>
+<<< 
+'rapporto'
+===
+=
+>>>
+<<< 
+r"\brapport[oi]\b|\bfogli\b|\bfogl[ie]tti\b|\bdocument\w*|\bverbal\w*|\bcart[ae] bianch\w*"
+===
+=
+>>>
+<<< 
+'I fogli, sul tavolo'
+===
+=
+>>>
+<<< 
+'tre fogli bianchi con righe rosse, a sinistra: un rapporto delle guardie di sicurezza.'
+===
+=
+>>>
+<<< 
+'L\'hai già letto: raccomanda alle guardie di comportarsi bene, perché alla festa ci sono dei VIP. Trattate come alle elementari, secondo te.'
+===
+=
+>>>
+<<< 
+'i fogli del rapporto'
+===
+=
+>>>
+<<< 
+'bicchiere'
+===
+=
+>>>
+<<< 
+r"\bbicchier\w*"
+===
+=
+>>>
+<<< 
+'I bicchieri, sul tavolo'
+===
+=
+>>>
+<<< 
+'tre, di carta, bianchi e blu: vengono dal distributore. Di chi fossero non lo sai.'
+===
+=
+>>>
+<<< 
+'Quello in fondo a destra è vuoto; negli altri due c\'è un fondo scuro, forse caffè.'
+===
+=
+>>>
+<<< 
+'sedie'
+===
+=
+>>>
+<<< 
+r"\bsedi[ea]\w*|\bpoltron\w*|\bsgabell\w*"
+===
+=
+>>>
+<<< 
+'Le sedie'
+===
+=
+>>>
+<<< 
+'quattro poltroncine girevoli bianche e blu intorno al tavolo, e tre sedie girevoli alle scrivanie, una per postazione. Normali, si spostano; spostarle non serve a niente.'
+===
+=
+>>>
+<<< 
+'Sotto quelle del tavolo hai già guardato: niente.'
+===
+=
+>>>
+<<< 
+r"\bscrivani\w*|\bpostazion\w*|\bcassett[oi]\b"
+===
+=
+>>>
+<<< 
+'Le scrivanie (non sono il tavolo)'
+===
+=
+>>>
+<<< 
+'contro la parete: tre postazioni in fila con il bordo giallo, ognuna con il suo computer e la sua sedia. Su quella di mezzo c\'è un quaderno verde. Cassetti non ce ne sono.'
+===
+=
+>>>
+<<< 
+'computer'
+===
+=
+>>>
+<<< 
+r"\bcomputer\b|\bpc\b|\bpici\b|\bschermi?\b|\bterminal\w*|\btastier\w*|\btast[oi]\b"
+===
+=
+>>>
+<<< 
+'I computer, sulle scrivanie'
+===
+=
+>>>
+<<< 
+'tre, uno al centro, uno a destra, uno a sinistra. Schermi spenti, nessuna lucina: hanno l\'aria di essere rotti. I tasti sono incassati nel piano, non si staccano. Tu di computer non capisci niente, e quelle macchine può comandarle solo un operatore.'
+===
+=
+>>>
+<<< 
+'Quello al centro l\'hai già guardato: è rotto.'
+===
+=
+>>>
+<<< 
+'Quello a destra l\'hai già guardato: sembra rotto.'
+===
+=
+>>>
+<<< 
+'Quello a sinistra l\'hai già guardato: completamente distrutto.'
+===
+=
+>>>
+<<< 
+'quaderno'
+===
+=
+>>>
+<<< 
+'Il quaderno, sulla scrivania di mezzo'
+===
+=
+>>>
+<<< 
+'verde, con l\'etichetta gialla: il quaderno di una guardia, una specie di diario.'
+===
+=
+>>>
+<<< 
+'L\'hai già letto: di quale guardia sia non c\'è scritto, e non lo sai; non è firmato. Scrive due volte di te. Alle 12 "conosciuta una ragazza carina di nome Rio", alle 15 "incontrata in corridoio quella bellezza di Rio". Ti ha messa a disagio e un po\' ti ha fatto ridere.'
+===
+=
+>>>
+<<< 
+'Non l\'hai ancora letto: che cosa ci sia scritto non lo sai.'
+===
+=
+>>>
+<<< 
+'il quaderno'
+===
+=
+>>>
+<<< 
+'Gli armadietti'
+===
+=
+>>>
+<<< 
+'quattro, grigi, a muro, accanto alla porta del corridoio. Luce rossa vuol dire chiuso a chiave, luce verde aperto; le serrature le comanda solo l\'operatore dal suo pannello. Contando da sinistra: '
+               'il SECONDO, luce verde, te l\'ha sbloccato l\'operatore all\'inizio: lì hai preso la pistola, adesso è vuoto. Il QUARTO, l\'ultimo, vicino alle scrivanie, luce verde, l\'hai già aperto tu appena uscita dalla cella: vuoto. Il PRIMO ha un foglio attaccato.'
+===
+=
+>>>
+<<< 
+'Sul terzo c\'è un piccolo adesivo colorato.'
+===
+=
+>>>
+<<< 
+'Il TERZO, luce verde, l\'hai già controllato: niente di utile.'
+===
+=
+>>>
+<<< 
+'Il PRIMO te l\'ha sbloccato l\'operatore, luce verde: dentro c\'era un chip e l\'hai preso; ora è vuoto.'
+===
+=
+>>>
+<<< 
+'Il TERZO ha la luce verde, è aperto, ma non ci hai ancora guardato dentro.'
+===
+=
+>>>
+<<< 
+'dentro il terzo armadietto'
+===
+=
+>>>
+<<< 
+'appunto'
+===
+=
+>>>
+<<< 
+r"\bappunt[oi]\b|\bbigliett\w*|\bfoglio\b|\bnota\b|\bfogliett\w*"
+===
+=
+>>>
+<<< 
+'Il foglio attaccato al primo armadietto'
+===
+=
+>>>
+<<< 
+'un appunto di una guardia, scritto a mano.'
+===
+=
+>>>
+<<< 
+'La calligrafia è pessima.'
+===
+=
+>>>
+<<< 
+'Hai già provato a leggerlo: è scritto troppo male, non si capisce niente. L\'operatore può provare ad analizzarlo dal suo monitor.'
+===
+=
+>>>
+<<< 
+'L\'hai già girato: dietro è bianco, non c\'è scritto niente.'
+===
+=
+>>>
+<<< 
+'Non hai ancora provato a leggerlo: che cosa dice non lo sai.'
+===
+=
+>>>
+<<< 
+'il foglio sul primo armadietto'
+===
+=
+>>>
+<<< 
+r"\bdistributor\w*|\bmacchinett\w*|\bmacchin[ae]\b|\bbibit\w*|\bsucch?[oi]\w*|\bcaffe\b|\blattin\w*|\bbevand\w*|\bmonet[ae]\w*"
+===
+=
+>>>
+<<< 
+'I distributori'
+===
+=
+>>>
+<<< 
+'sulla parete opposta alle scrivanie: due macchine della JSL, accese. Quella a sinistra ha un pannello con le foglie verdi, quella a destra uno con i chicchi di caffè. Succhi e caffè, tutto sintetico. Lì accanto, una specie di cestino. Tu non hai un soldo, quindi non puoi comprare niente.'
+===
+=
+>>>
+<<< 
+'Hai già guardato le bibite: è TUTTO ESAURITO, resta solo il succo di prugna.'
+===
+=
+>>>
+<<< 
+'Hai già premuto un pulsante: senza soldi non esce niente.'
+===
+=
+>>>
+<<< 
+'Hai già guardato sotto le macchine: solo polvere.'
+===
+=
+>>>
+<<< 
+'Hai già guardato lo sportellino del resto: niente.'
+===
+=
+>>>
+<<< 
+'Che cosa sia rimasto e che cosa sia esaurito non l\'hai guardato.'
+===
+=
+>>>
+<<< 
+'che bibite siano rimaste'
+===
+=
+>>>
+<<< 
+'sotto i distributori'
+===
+=
+>>>
+<<< 
+'sportelli'
+===
+=
+>>>
+<<< 
+r"\bsportell\w*|\bresto\b"
+===
+=
+>>>
+<<< 
+'Gli sportelli dei distributori'
+===
+=
+>>>
+<<< 
+'in basso, quattro, due per macchina: è da lì che esce la roba.'
+===
+=
+>>>
+<<< 
+'Il primo da sinistra l\'hai già aperto: vuoto.'
+===
+=
+>>>
+<<< 
+'Il secondo da sinistra l\'hai già aperto: vuoto.'
+===
+=
+>>>
+<<< 
+'Il secondo da destra l\'hai già aperto: c\'era un pezzo di carta con scritto "prova microfono", l\'hai preso.'
+===
+=
+>>>
+<<< 
+'L\'ultimo a destra l\'hai già aperto: vuoto.'
+===
+=
+>>>
+<<< 
+'Dentro non ci hai ancora guardato.'
+===
+=
+>>>
+<<< 
+'negli sportelli dei distributori'
+===
+=
+>>>
+<<< 
+'celle'
+===
+=
+>>>
+<<< 
+r"\bcell?[ae]\b|\bprigion\w*|\bgabbi\w*|\bvetrat\w*"
+===
+=
+>>>
+<<< 
+'Le celle'
+===
+=
+>>>
+<<< 
+'tre, piccole, in fila dietro la vetrata con le tendine; la porta per andarci è aperta. Dentro: pavimento a doghe e una panca di metallo forato. Niente letto, coperte, lavandino o bagno. La tua era la 2, quella di mezzo: ci sei rimasta chiusa più di un\'ora e l\'hai controllata in ogni angolo, è vuota.'
+===
+=
+>>>
+<<< 
+'Nella 1 sei già entrata: per terra c\'era una capsula curativa e l\'hai presa. Altro non c\'era.'
+===
+=
+>>>
+<<< 
+'Nella 3 sei già entrata: vuota.'
+===
+=
+>>>
+<<< 
+'Nella 1 non sei ancora entrata: che cosa ci sia non lo sai.'
+===
+=
+>>>
+<<< 
+'dentro la cella 1'
+===
+=
+>>>
+<<< 
+'Nella 3 non sei ancora entrata: che cosa ci sia non lo sai.'
+===
+=
+>>>
+<<< 
+'dentro la cella 3'
+===
+=
+>>>
+<<< 
+'salvataggio'
+===
+=
+>>>
+<<< 
+r"\bsalvataggi\w*|\bcolonnin\w*|\banell\w*|\bsave ?point\b"
+===
+=
+>>>
+<<< 
+'Il punto di salvataggio'
+===
+=
+>>>
+<<< 
+'nell\'angolo vicino ai distributori: una colonnina con un anello di luce blu e uno schermo azzurro acceso.'
+===
+=
+>>>
+<<< 
+'porta'
+===
+=
+>>>
+<<< 
+r"\bport[ae]\b|\buscit[ae]\b|\bcorridoi\w*|\bfinestr\w*"
+===
+=
+>>>
+<<< 
+'La porta del corridoio'
+===
+=
+>>>
+<<< 
+'di metallo, chiusa ma non a chiave, luce verde. È l\'unica uscita: dà sul corridoio della sezione ospiti. Che cosa ci sia fuori adesso non lo sai. Finestre non ne vedi.'
+===
+=
+>>>
+<<< 
+'resto'
+===
+=
+>>>
+<<< 
+'Il resto'
+===
+=
+>>>
+<<< 
+'la lampada grande sta sopra il tavolo, tutto il resto è in penombra. Pareti e pavimento grigi, bocchette dell\'aria sul soffitto, sulla parete dei distributori un riquadro con un piccolo display bianco che non sai che cosa sia. Nella stanza ci sei solo tu: nessun altro, né vivo né morto.'
+===
+=
+>>>
+<<< 
+'vai al tavolo'
+===
+'go to the table'
+>>>
+<<< 
+'vai alle scrivanie'
+===
+'go to the desks'
+>>>
+<<< 
+'vai agli armadietti'
+===
+'go to the lockers'
+>>>
+<<< 
+'vai ai distributori'
+===
+'go to the vending machines'
+>>>
+<<< 
+'controlla la cella 1'
+===
+'check cell one'
+>>>
+<<< 
+'controlla la cella 2'
+===
+'check cell two'
+>>>
+<<< 
+'controlla la cella 3'
+===
+'check cell three'
+>>>
+<<< 
+'vai al punto di salvataggio'
+===
+'go to the save point'
+>>>
+<<< 
+'esci nel corridoio'
+===
+'go out to the hallway'
+>>>
+<<< 
+'curati con la capsula'
+===
+'heal with the capsule'
+>>>
+<<< 
+'vai in mezzo alla stanza'
+===
+'go to the middle of the room'
+>>>
+<<< 
+'guarda la rivista'
+===
+'look at the magazine'
+>>>
+<<< 
+'leggi la rivista'
+===
+'read the magazine'
+>>>
+<<< 
+'prendi la rivista'
+===
+'take the magazine'
+>>>
+<<< 
+'guarda sotto la rivista'
+===
+'look under the magazine'
+>>>
+<<< 
+'guarda il giornale'
+===
+'look at the newspaper'
+>>>
+<<< 
+'leggi il giornale'
+===
+'read the newspaper'
+>>>
+<<< 
+'prendi il giornale'
+===
+'take the newspaper'
+>>>
+<<< 
+'guarda i fogli del rapporto'
+===
+'look at the pages of the report'
+>>>
+<<< 
+'leggi il rapporto'
+===
+'read the report'
+>>>
+<<< 
+'prendi il rapporto'
+===
+'take the report'
+>>>
+<<< 
+'guarda il bicchiere'
+===
+'look at the paper cup'
+>>>
+<<< 
+'bevi dal bicchiere'
+===
+'drink from the paper cup'
+>>>
+<<< 
+'prendi il bicchiere'
+===
+'take the paper cup'
+>>>
+<<< 
+'guarda sotto le sedie del tavolo'
+===
+'look under the chairs at the table'
+>>>
+<<< 
+'siediti al tavolo'
+===
+'sit down at the table'
+>>>
+<<< 
+'spara a una sedia'
+===
+'shoot a chair'
+>>>
+<<< 
+'guarda il computer al centro'
+===
+'look at the computer in the middle'
+>>>
+<<< 
+'guarda il computer a destra'
+===
+'look at the computer on the right'
+>>>
+<<< 
+'guarda il computer a sinistra'
+===
+'look at the computer on the left'
+>>>
+<<< 
+'accendi il computer'
+===
+'turn on the computer'
+>>>
+<<< 
+'guarda la tastiera'
+===
+'look at the keyboard'
+>>>
+<<< 
+'guarda il quaderno'
+===
+'look at the notebook'
+>>>
+<<< 
+'leggi il quaderno'
+===
+'read the notebook'
+>>>
+<<< 
+'prendi il quaderno'
+===
+'take the notebook'
+>>>
+<<< 
+'apri il primo armadietto da sinistra'
+===
+'open the first locker from the left'
+>>>
+<<< 
+'apri il secondo armadietto da sinistra'
+===
+'open the second locker from the left'
+>>>
+<<< 
+'apri il terzo armadietto da sinistra'
+===
+'open the third locker from the left'
+>>>
+<<< 
+'apri l\'ultimo armadietto a destra'
+===
+'open the last locker on the right'
+>>>
+<<< 
+'nasconditi in un armadietto'
+===
+'hide in a locker'
+>>>
+<<< 
+'spara all\'armadietto chiuso'
+===
+'shoot the locked locker'
+>>>
+<<< 
+'guarda l\'appunto della guardia'
+===
+"look at the guard's note"
+>>>
+<<< 
+'leggi l\'appunto della guardia'
+===
+"read the guard's note"
+>>>
+<<< 
+'gira l\'appunto della guardia'
+===
+"turn over the guard's note"
+>>>
+<<< 
+'prendi l\'appunto della guardia'
+===
+"take the guard's note"
+>>>
+<<< 
+'guarda le bibite'
+===
+'look at the soda'
+>>>
+<<< 
+'guarda il caffè'
+===
+'look at the coffee'
+>>>
+<<< 
+'compra da bere'
+===
+'buy a drink'
+>>>
+<<< 
+'premi un pulsante'
+===
+'press a button'
+>>>
+<<< 
+'guarda nel primo sportello da sinistra'
+===
+'look in the first dispenser from the left'
+>>>
+<<< 
+'guarda nel secondo sportello da sinistra'
+===
+'look in the second dispenser from the left'
+>>>
+<<< 
+'guarda nel terzo sportello da sinistra'
+===
+'look in the third dispenser from the left'
+>>>
+<<< 
+'guarda nell\'ultimo sportello a destra'
+===
+'look in the last dispenser on the right'
+>>>
+<<< 
+'guarda sotto i distributori'
+===
+'look under the vending machines'
+>>>
+<<< 
+'guarda lo sportellino del resto'
+===
+'look at the change return'
+>>>
+<<< 
+'spara al distributore'
+===
+'shoot the vending machine'
+>>>
+<<< 
+'Vending machines'
+===
+=
+>>>
+<<< 
+'holding cell One'
+===
+=
+>>>
+<<< 
+'holding cell Two'
+===
+=
+>>>
+<<< 
+'holding cell Three'
+===
+=
+>>>
+<<< 
+'Save point'
+===
+=
+>>>
+<<< 
+'Recover'
+===
+=
+>>>
+<<< 
+'Go back'
+===
+=
+>>>
+<<< 
+'Check + Magazine'
+===
+=
+>>>
+<<< 
+'Read the magazine'
+===
+=
+>>>
+<<< 
+'Take + Magazine'
+===
+=
+>>>
+<<< 
+'Move + Magazine'
+===
+=
+>>>
+<<< 
+'Check + Newspaper'
+===
+=
+>>>
+<<< 
+'Read + Newspaper'
+===
+=
+>>>
+<<< 
+'Take + Newspaper'
+===
+=
+>>>
+<<< 
+'Check + Report'
+===
+=
+>>>
+<<< 
+'Read + Report'
+===
+=
+>>>
+<<< 
+'Take + Report'
+===
+=
+>>>
+<<< 
+'Check + Paper cup'
+===
+=
+>>>
+<<< 
+'Use + Paper cup'
+===
+=
+>>>
+<<< 
+'Take + Paper cup'
+===
+=
+>>>
+<<< 
+'Move + Chair'
+===
+=
+>>>
+<<< 
+'Shoot + Chair'
+===
+=
+>>>
+<<< 
+'Check + center PC'
+===
+=
+>>>
+<<< 
+'Check + right PC'
+===
+=
+>>>
+<<< 
+'Check + left PC'
+===
+=
+>>>
+<<< 
+'Turn on the PC'
+===
+=
+>>>
+<<< 
+'Check + Keyboard'
+===
+=
+>>>
+<<< 
+'Check + Notebook'
+===
+=
+>>>
+<<< 
+'Read the notebook'
+===
+=
+>>>
+<<< 
+'Take the notebook'
+===
+=
+>>>
+<<< 
+'open + second locker from the left.'
+===
+=
+>>>
+<<< 
+'open + second locker from the right.'
+===
+=
+>>>
+<<< 
+'open + right locker'
+===
+=
+>>>
+<<< 
+'hide in + right locker'
+===
+=
+>>>
+<<< 
+'shoot + left locker.'
+===
+=
+>>>
+<<< 
+"Check + guard's note"
+===
+=
+>>>
+<<< 
+"Flip the guard's note"
+===
+=
+>>>
+<<< 
+'check + Coffee'
+===
+=
+>>>
+<<< 
+'Press the button'
+===
+=
+>>>
+<<< 
+'check + left dispenser.'
+===
+=
+>>>
+<<< 
+'check + second dispenser from the left.'
+===
+=
+>>>
+<<< 
+'check + second dispenser from the right.'
+===
+=
+>>>
+<<< 
+'check + right dispenser'
+===
+=
+>>>
+<<< 
+'check + Under the vending machine'
+===
+=
+>>>
+<<< 
+'check + Change return'
+===
+=
+>>>
+<<< 
+'shoot + left dispenser.'
+===
+=
+>>>
+<<< _verbo
+'guarda'
+===
+=
+>>>
+<<< _verbo
+' sotto '
+===
+=
+>>>
+<<< _verbo
+'sotto'
+===
+=
+>>>
+<<< _verbo
+'controlla'
+===
+=
+>>>
+<<< _verbo
+'torna'
+===
+=
+>>>
+<<< _verbo
+'esci'
+===
+=
+>>>
+<<< _verbo
+'vai'
+===
+=
+>>>
+<<< _cosa
+'rivista'
+===
+=
+>>>
+<<< _cosa
+'giornale'
+===
+=
+>>>
+<<< _cosa
+'rapporto'
+===
+=
+>>>
+<<< _cosa
+'bicchiere'
+===
+=
+>>>
+<<< _cosa
+'sedie'
+===
+=
+>>>
+<<< _cosa
+'siediti'
+===
+'sit down'
+>>>
+<<< _cosa
+'computer'
+===
+=
+>>>
+<<< _cosa
+'tastiera'
+===
+=
+>>>
+<<< _cosa
+'quaderno'
+===
+=
+>>>
+<<< _cosa
+'appunto'
+===
+=
+>>>
+<<< _cosa
+'sportelli'
+===
+=
+>>>
+<<< _cosa
+'armadietti'
+===
+=
+>>>
+<<< _cosa
+'distributori'
+===
+=
+>>>
+<<< _cosa
+'bibite'
+===
+=
+>>>
+<<< _cosa
+'caff'
+===
+=
+>>>
+<<< _cosa
+'compra'
+===
+=
+>>>
+<<< _cosa
+'pulsante'
+===
+=
+>>>
+<<< _cosa
+'tavolo'
+===
+=
+>>>
+<<< _cosa
+'scrivanie'
+===
+=
+>>>
+<<< _cosa
+'cella'
+===
+=
+>>>
+<<< _cosa
+'celle'
+===
+=
+>>>
+<<< _cosa
+'salvataggio'
+===
+=
+>>>
+<<< _cosa
+'corridoio'
+===
+=
+>>>
+<<< _cosa
+'porta'
+===
+=
+>>>
+<<< 
+r"scrivani\w*|postazion\w*|computer|pc"
+===
+=
+>>>
+<<< 
+r"armadiett\w*|armadi\b"
+===
+=
+>>>
+<<< 
+r"distributor\w*|macchinett\w*(?: del caffe| delle bibite)?|macchin[ae] del caffe|bending machine"
+===
+=
+>>>
+<<< 
+r"(?:cella (?:1|uno|numero uno)|prima cella)"
+===
+=
+>>>
+<<< 
+r"(?:cella (?:2|due|numero due)|seconda cella|tua cella|cella di mezzo|cella dov' eri\w*(?: chiusa)?)"
+===
+=
+>>>
+<<< 
+r"(?:cella (?:3|tre|numero tre)|terza cella|ultima cella)"
+===
+=
+>>>
+<<< 
+r"(?:punto di )?salvataggio|colonnina|save point"
+===
+=
+>>>
+<<< 
+'recover'
+===
+=
+>>>
+<<< 
+'use a heal capsule'
+===
+=
+>>>
+<<< 
+r"\bmia\b|\bdue\b|\bseconda\b|\bdi mezzo\b"
+===
+=
+>>>
+<<< 
+r"\bsecondo\b|\bquarto\b|\bultimo\b"
+===
+=
+>>>
+<<< 
+r"\bprimo\b|\bsecondo\b|\bultimo\b"
+===
+=
+>>>
+<<< 
+'sexy pose'
+===
+=
+>>>
+<<< 
+'camera check'
+===
+=
+>>>
+<<< 
+'catergory game'
+===
+=
+>>>
+<<< 
+'break time'
+===
+=
+>>>
+<<< 
+'zoom in'
+===
+=
+>>>
+<<< 
+'she sells'
+===
+=
+>>>

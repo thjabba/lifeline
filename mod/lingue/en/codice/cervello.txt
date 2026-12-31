@@ -1,0 +1,2092 @@
+# cervello.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'irritata'
+===
+=
+>>>
+<<< 
+'sorpresa'
+===
+=
+>>>
+<<< 
+'angosciata'
+===
+=
+>>>
+<<< 
+'cenno'
+===
+=
+>>>
+<<< 
+'mano_aperta'
+===
+=
+>>>
+<<< 
+'allarga_braccia'
+===
+=
+>>>
+<<< 
+'saluta'
+===
+=
+>>>
+<<< 
+'esasperata'
+===
+=
+>>>
+<<< 
+'braccia_conserte'
+===
+=
+>>>
+<<< 
+'guarda_in_basso'
+===
+=
+>>>
+<<< 
+'domanda'
+===
+=
+>>>
+<<< 
+'parere'
+===
+=
+>>>
+<<< 
+'ordine'
+===
+=
+>>>
+<<< 
+'conferma'
+===
+=
+>>>
+<<< 
+'racconta'
+===
+=
+>>>
+<<< 
+'cortesia'
+===
+=
+>>>
+<<< 
+'provoca'
+===
+=
+>>>
+<<< 
+'aspetta'
+===
+=
+>>>
+<<< 
+'non_chiaro'
+===
+=
+>>>
+<<< 
+'malessere'
+===
+=
+>>>
+<<< 
+'vedo'
+===
+=
+>>>
+<<< 
+'so'
+===
+=
+>>>
+<<< 
+'immagino'
+===
+=
+>>>
+<<< 
+'non_so'
+===
+=
+>>>
+<<< 
+'segreto'
+===
+=
+>>>
+<<< 
+'look around'
+===
+=
+>>>
+<<< 
+'hello'
+===
+=
+>>>
+<<< 
+'hi'
+===
+=
+>>>
+<<< 
+'hey rio'
+===
+=
+>>>
+<<< 
+'hey you'
+===
+=
+>>>
+<<< 
+"i'm sorry"
+===
+=
+>>>
+<<< 
+'thank you'
+===
+=
+>>>
+<<< 
+'listen'
+===
+=
+>>>
+<<< 
+"how's life"
+===
+=
+>>>
+<<< 
+"what are you doin'"
+===
+=
+>>>
+<<< 
+'what are you thinking about'
+===
+=
+>>>
+<<< 
+"what's your sign?"
+===
+=
+>>>
+<<< 
+'i love you'
+===
+=
+>>>
+<<< 
+'i hate you'
+===
+=
+>>>
+<<< 
+'fudge you'
+===
+=
+>>>
+<<< 
+'bark like a dog'
+===
+=
+>>>
+<<< 
+'this game sucks'
+===
+=
+>>>
+<<< 
+'i watch she spies'
+===
+=
+>>>
+<<< 
+'you are on she spies'
+===
+=
+>>>
+<<< 
+'kill yourself'
+===
+=
+>>>
+<<< 
+'suicide'
+===
+=
+>>>
+<<< 
+'hurry up'
+===
+=
+>>>
+<<< 
+'slow down'
+===
+=
+>>>
+<<< 
+'paper'
+===
+=
+>>>
+<<< 
+'white paper'
+===
+=
+>>>
+<<< 
+'blue paper'
+===
+=
+>>>
+<<< 
+'green book'
+===
+=
+>>>
+<<< 
+'hole'
+===
+=
+>>>
+<<< 
+'display'
+===
+=
+>>>
+<<< 
+'take it'
+===
+=
+>>>
+<<< 
+'read'
+===
+=
+>>>
+<<< 
+'look at'
+===
+=
+>>>
+<<< 
+'search'
+===
+=
+>>>
+<<< 
+'walk'
+===
+=
+>>>
+<<< 
+'run'
+===
+=
+>>>
+<<< 
+'dash'
+===
+=
+>>>
+<<< 
+'move'
+===
+=
+>>>
+<<< 
+'use'
+===
+=
+>>>
+<<< 
+'take'
+===
+=
+>>>
+<<< 
+'shoot'
+===
+=
+>>>
+<<< 
+'fire at'
+===
+=
+>>>
+<<< 
+'hide in'
+===
+=
+>>>
+<<< 
+'look in'
+===
+=
+>>>
+<<< 
+'buy'
+===
+=
+>>>
+<<< 
+"let's walk"
+===
+=
+>>>
+<<< 
+'where the can comes out'
+===
+=
+>>>
+<<< 
+'privato'
+===
+=
+>>>
+<<< 
+'soluzione'
+===
+=
+>>>
+<<< 
+r"\b(?:esc[aio]|uscir\w*|corridoio|fuori|porta|via (?:di|da) qui)\b|(?<!non )\busciamo\b"
+===
+r"\b(?:leav(?:e|es|ing)|exit(?:s|ing)?|hallway|corridor|outside|doors?|out of (?:here|there|this room)|(?:go|going|get|getting|head|heading|step|stepping|walk|come|move|run) out(?:side)?)\b"
+>>>
+<<< 
+r"\bho (?:\w+ ){0,2}sbloccat\w*|\bl' ho (?:\w+ )?(?:sbloccat|apert)\w*|\bsbloccat\w* (?:io|adesso|ora)\b|\b(?:e|diventat[ao]) (?:\w+ )?verde\b|\bvedi (?:la|una) (?:luce|lucina) verde\b"
+===
+r"\bi (?:\w+ ){0,2}?(?:unlocked|disengaged)\b|\bi (?:have |just |already |have just |have already )?opened (?:it|the \w+|that|them)\b|\b(?:it|that|the \w+(?: \w+)?) is (?:now |already |all )?(?:unlocked|open now)\b|\b(?:turned|went|is|gone) (?:now )?green\b|\b(?:you see|you should see|there is) (?:the|a) green (?:light|led|lamp)\b"
+>>>
+<<< 
+r"\b(?:esco|usciamo|uscire|(?:vado|andiamo|vada) (?:fuori|in corridoio|nel corridoio))\b[^.!?]*\?"
+===
+r"\b(?:(?:i|we|me to|me) (?:go|head|step|walk|get) (?:out|outside|into the hallway)|(?:i|we|me to) (?:leave|exit)|(?:head|step|go) out)\b[^.!?]*\?"
+>>>
+<<< 
+r"\b(?:parlami|raccontami|racconta|raccont\w+|descriv\w+|cosa vedi|cosa c' e (?:in|nella) (?:questa )?stanza|guardati (?:in|at)torno|guarda in giro|cosa e successo|che e successo|spiegami|chi sei|com' e (?:la|questa) stanza|dimmi (?:tutto|di te)|riassum\w+)\b"
+===
+r"\b(?:tell me (?:about|everything|more|what happened|a story|all)|describe\w*|what (?:do |can )?you (?:can )?see|what is (?:in|inside) (?:the|this|that|your) room|look around|what happened|explain|who are you|what is (?:the|this|that|your) room like|sum (?:it )?up|recap|fill me in|walk me through)\b"
+>>>
+<<< 
+'Entra subito con la risposta, senza preamboli.'
+===
+'Get straight to the answer, no preamble.'
+>>>
+<<< 
+'Puoi cominciare con un verso dei tuoi ("Uhm.", "Beh,", "Mah.", "Senti,").'
+===
+'You can start with one of your little noises ("Uhm.", "Well,", "Hmm.", "Look,").'
+>>>
+<<< 
+'Prima il fatto, poi quello che ne pensi tu.'
+===
+'First the fact, then what you think of it.'
+>>>
+<<< 
+'Stavolta ti basta una frase sola.'
+===
+'This time one sentence is enough.'
+>>>
+<<< 
+'Stavolta non dire niente: lascia "dico" vuoto.'
+===
+'This time don\'t say anything: leave "dico" empty.'
+>>>
+<<< 
+'In "dico" due o tre parole al massimo.'
+===
+'In "dico" two or three words at most.'
+>>>
+<<< 
+'In "dico" un brontolio o un sì detto a modo tuo.'
+===
+'In "dico" a grumble, or a yes said your own way.'
+>>>
+<<< 
+'In "dico" una battuta di cinque parole su quella cosa, non sul pericolo.'
+===
+'In "dico" a five-word quip about that thing, not about the danger.'
+>>>
+<<< 
+'ti incuriosisce'
+===
+'it makes you curious'
+>>>
+<<< 
+'ti scappa mezzo sorriso'
+===
+'half a smile slips out'
+>>>
+<<< 
+'lo prendi in giro con affetto'
+===
+'you tease them, with affection'
+>>>
+<<< 
+'ci stai, come fra persone che si conoscono da un po\''
+===
+'you play along, like people who\'ve known each other a while'
+>>>
+<<< 
+'un attimo più seria del solito'
+===
+'a notch more serious than usual'
+>>>
+<<< 
+'aperti'
+===
+=
+>>>
+<<< 
+'rimprovero'
+===
+=
+>>>
+<<< 
+'parola'
+===
+=
+>>>
+<<< 
+'copia'
+===
+=
+>>>
+<<< 
+'tono'
+===
+=
+>>>
+<<< 
+'ripete'
+===
+=
+>>>
+<<< 
+'brusca'
+===
+=
+>>>
+<<< 
+'genere'
+===
+=
+>>>
+<<< 
+r"(?:(?:senti|guarda|ascolta|aspetta|scusa|allora|ecco|beh|mah|boh|ah|oh|eh|uh|uffa|dai|ma|e|che|cosa|come|operatore) ?)+"
+===
+r"(?:(?:listen|look|wait|sorry|so|well|okay|ok|hey|huh|oh|ah|uh|um|uhm|hmm|ugh|geez|come|on|and|but|what|how|hello|operator|right|yeah|oh|my|god) ?)+"
+>>>
+<<< 
+r"^(\s*(?:(?:rio|ro|ok|allora|e|dai|no),?\s+)?)(?:vaia\s+(?=(destra|sinistra)\b)|(?:mai|ai|aì|bai|guai|fai|fare|hai|vaia)\s+(?=(?:vicino|verso|accanto|davanti) (?:al|allo|alla|ai|agli|alle|all['’])\W?\w)|(?:mai|ai|aì|bai|fai|fare|vaia)\s+(?=(?:al|allo|alla|ai|agli|alle|all['’])\W?(?!caso|volo|contrario|massimo|meno|mondo)\w))"
+===
+r"^(\s*(?:(?:rio|okay|ok|so|and|then|no|come on),?\s+)?)(?:(?:goal|gold|goat|ghost|glow|gogh)\s+(?=(left|right)\b)|(?:goal|gold|goat|ghost|glow|gogh|coat|bow|gogo)\s+(?=(?:over |back |up )?(?:to|toward|towards|near) (?:the|that|your)\W?(?!last|point|core|bone|people|moon)\w))"
+>>>
+<<< Scheda.__init__
+'scheda'
+===
+=
+>>>
+<<< Scheda.__init__
+'rio_%s.txt'
+===
+=
+>>>
+<<< Scheda.__init__
+'strati'
+===
+=
+>>>
+<<< Scheda.__init__
+'fatti'
+===
+=
+>>>
+<<< Scheda.__init__
+'argomenti_%s.txt'
+===
+=
+>>>
+<<< Scheda.__init__
+'testi'
+===
+=
+>>>
+<<< Scheda.__init__
+'battute_%s.tsv'
+===
+=
+>>>
+<<< Scheda.__init__
+'voci'
+===
+=
+>>>
+<<< Scheda.__init__
+'orecchio'
+===
+=
+>>>
+<<< Scheda.__init__
+'orecchio_%s.tsv'
+===
+=
+>>>
+<<< Scheda.__init__
+'riserva'
+===
+=
+>>>
+<<< Scheda.__init__
+'vesti'
+===
+=
+>>>
+<<< Scheda.__init__
+'se'
+===
+=
+>>>
+<<< Scheda.__init__
+'sai'
+===
+=
+>>>
+<<< Scheda.__init__
+'modi'
+===
+=
+>>>
+<<< Scheda.__init__
+'subito'
+===
+=
+>>>
+<<< Scheda.__init__
+'voce'
+===
+=
+>>>
+<<< Scheda.__init__
+'strato'
+===
+=
+>>>
+<<< Scheda.__init__
+'esempi'
+===
+=
+>>>
+<<< Scheda.__init__
+'esempi_%s.txt'
+===
+=
+>>>
+<<< Scheda.__init__
+r'(?m)^# LA STANZA \([^:\n]*:'
+===
+r'(?m)^# THE ROOM \([^:\n]*:'
+>>>
+<<< Scheda.__init__
+'# LA STANZA (%s:'
+===
+'# THE ROOM (%s:'
+>>>
+<<< Scheda.__init__
+'{ORDINI}'
+===
+=
+>>>
+<<< Scheda.__init__
+'{ESEMPI}'
+===
+=
+>>>
+<<< Scheda.__init__
+'{STANZA}'
+===
+=
+>>>
+<<< Scheda.__init__
+'percezione'
+===
+=
+>>>
+<<< Scheda.__init__
+'stanza'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'scheda'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'fatti_mondo.jsonl'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'conoscenza'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'fatti.jsonl'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'operatore'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'Nella scheda c\'è un fatto che a questa tappa non si può dire: '
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'fatti_di_rio.jsonl'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'FUTURO'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'APERTO'
+===
+=
+>>>
+<<< Scheda._controlla_fatti
+'Nella scheda c\'è una cosa che Rio a questa tappa non sa o non dice ancora: '
+===
+=
+>>>
+<<< Memoria
+'trova'
+===
+=
+>>>
+<<< Memoria
+'opera'
+===
+=
+>>>
+<<< Memoria
+'andar'
+===
+=
+>>>
+<<< Memoria
+'patto'
+===
+=
+>>>
+<<< Memoria
+'salva'
+===
+=
+>>>
+<<< Memoria
+'prend'
+===
+=
+>>>
+<<< Memoria
+'deve'
+===
+=
+>>>
+<<< Memoria
+'devo'
+===
+=
+>>>
+<<< Memoria
+'ragaz'
+===
+=
+>>>
+<<< Memoria
+'lui'
+===
+=
+>>>
+<<< Memoria
+'suo'
+===
+=
+>>>
+<<< Memoria
+'sua'
+===
+=
+>>>
+<<< Memoria
+'aiuta'
+===
+=
+>>>
+<<< Memoria
+'cerca'
+===
+=
+>>>
+<<< Memoria
+'quest'
+===
+=
+>>>
+<<< Memoria
+'chiam'
+===
+=
+>>>
+<<< Memoria
+'vuole'
+===
+=
+>>>
+<<< Memoria
+'poi'
+===
+=
+>>>
+<<< Memoria
+'prima'
+===
+=
+>>>
+<<< Memoria
+'torna'
+===
+=
+>>>
+<<< Memoria
+'nella'
+===
+=
+>>>
+<<< Memoria
+'avuto'
+===
+=
+>>>
+<<< Memoria
+'aveva'
+===
+=
+>>>
+<<< Memoria
+'nome'
+===
+=
+>>>
+<<< Memoria.aggiungi
+r"(?:mi chiamo|mio nome è|chiamarmi) ([A-Za-zÀ-ù]{3,})"
+===
+r"(?:\b[Mm]y name(?: is|'s|’s)|\b[Cc]all me|\b[Tt]he name(?: is|'s|’s)|^(?:(?:[Hh]i|[Hh]ello|[Hh]ey|[Rr]io)[,.!]? )*(?:I'm|I’m|I am)(?= [A-Z][a-zà-ÿ]+[.!]?$)) (?!Operator|Rio\b|Naomi|Italian|German|American|English|British|French|Spanish|Irish|Japanese|Chinese|Indian|Dutch|Russian|Polish|Mexican|Canadian|Catholic|Jewish|Back\b|Sorry|Here\b|Fine\b|Okay|OK\b)([A-Z][a-zà-ÿ]+)"
+>>>
+<<< Memoria.testo
+'Operatore: '
+===
+'Operator: '
+>>>
+<<< Memoria.testo
+'(Rio lo fa: %s.%s)'
+===
+'(Rio does it: %s.%s)'
+>>>
+<<< Memoria.testo
+' Dice: "%s"'
+===
+' She says: "%s"'
+>>>
+<<< Cervello.__init__
+'gemma31'
+===
+=
+>>>
+<<< Cervello._controlli
+'aperti'
+===
+=
+>>>
+<<< Cervello._richiesta
+'role'
+===
+=
+>>>
+<<< Cervello._richiesta
+'system'
+===
+=
+>>>
+<<< Cervello._richiesta
+'user'
+===
+=
+>>>
+<<< Cervello.scalda
+'role'
+===
+=
+>>>
+<<< Cervello.scalda
+'system'
+===
+=
+>>>
+<<< Cervello.scalda
+'user'
+===
+=
+>>>
+<<< Cervello._schema
+'type'
+===
+=
+>>>
+<<< Cervello._schema
+'string'
+===
+=
+>>>
+<<< Cervello._schema
+'ordine'
+===
+=
+>>>
+<<< Cervello._schema
+'conferma'
+===
+=
+>>>
+<<< Cervello._schema
+'items'
+===
+=
+>>>
+<<< Cervello._schema
+'array'
+===
+=
+>>>
+<<< Cervello._schema
+'integer'
+===
+=
+>>>
+<<< Cervello._schema
+'required'
+===
+=
+>>>
+<<< Cervello._schema
+'object'
+===
+=
+>>>
+<<< Cervello._orecchio
+'Vai '
+===
+'Go '
+>>>
+<<< Cervello._orecchio
+'forse'
+===
+=
+>>>
+<<< Cervello._orecchio
+'La radio gracchia: "%s" potrebbe essere "%s". Scegli il senso che torna.'
+===
+'The radio is crackling: "%s" could be "%s". Pick the meaning that makes sense.'
+>>>
+<<< Cervello._proposta
+r"\b(?:se vuoi|posso|potrei|vado|andiamo|vuoi che|ci (?:guardo|vado|do)|lo (?:apro|leggo|prendo|guardo)|la (?:apro|leggo|prendo|guardo)|controllo|do un' occhiata|dimmelo|basta che|usciamo|provo|devo (?:guardare|leggere|andare|aprire))\b"
+===
+r"\b(?:if you (?:want|like)|i (?:can|could)(?! not| use| have| swear| eat| sleep| hear| see| feel| only)|i will(?! not| never| be| remember| miss)|should (?:i|we)|shall (?:i|we)|(?:do )?you want (?:me|us) to|want me to|would you like me to|let me|i am going to|i (?:have|need) to (?:look|read|go|open|check)|say the word|just say|let us|i am on it)\b"
+>>>
+<<< Cervello._proposta
+r"\b(?:se vuoi|dimmelo|basta che|posso|potrei)\b"
+===
+r"\b(?:if you (?:want|like)|say the word|just say|i (?:can|could)(?! not| use| have| swear| eat| sleep| hear| see| feel| only))\b"
+>>>
+<<< Cervello._argomenti
+'ferito'
+===
+=
+>>>
+<<< Cervello._argomenti
+'ordine'
+===
+=
+>>>
+<<< Cervello._argomenti
+'conferma'
+===
+=
+>>>
+<<< Cervello._argomenti
+r"\b(?:ricord\w*|hai)\b"
+===
+r"\b(?:remember\w*|(?:are|were|did|do|have|had) you|you (?:are|were|have|had|did))\b"
+>>>
+<<< Cervello._argomenti
+r"\b(?:sei|ti sei|ti fa)\b"
+===
+r"\b(?:(?:are|were|did|do|have) you|you (?:are|were|have|got|look)|your)\b"
+>>>
+<<< Cervello._argomenti
+'libera'
+===
+=
+>>>
+<<< Cervello._argomenti
+'rumore'
+===
+=
+>>>
+<<< Cervello._argomenti
+'riservati'
+===
+=
+>>>
+<<< Cervello._argomenti
+'lui_famiglia'
+===
+=
+>>>
+<<< Cervello._argomenti
+'lui_giu'
+===
+=
+>>>
+<<< Cervello._argomenti
+'indovina'
+===
+=
+>>>
+<<< Cervello._argomenti
+'divagazione'
+===
+=
+>>>
+<<< Cervello._argomenti
+'parere'
+===
+=
+>>>
+<<< Cervello._argomenti
+'cosa_facciamo'
+===
+=
+>>>
+<<< Cervello._argomenti
+'gusti'
+===
+=
+>>>
+<<< Cervello._argomenti
+'ride'
+===
+=
+>>>
+<<< Cervello._argomenti
+r"\b(?:io|ho|sono|sto|mi|ti|faccio|lavoro|voglio|vorrei|amo|odio|non|hai|sei|c' era|c' e|no|boh|mah|bah|eh|gia|bene|ah|peccato|forte|davvero|capito|vabbe|uffa|dai|grande|wow|assurdo|rio|bello|brutto|che)\b"
+===
+r"\b(?:i|you|we|they|he|she|it|is|are|am|was|were|do|did|have|had|has|my|me|your|us|the|a|an|this|that|not|no|yes|yeah|yep|yup|nope|ok|okay|oh|ah|aw|wow|hey|hi|bye|well|good|bad|cool|nice|great|god|damn|right|sure|fine|true|really|sorry|too|so|why|what|who|how|when|where|and|but|or|if|of|in|on|to|come|go|got|get|see|all|one|now|rio|wait|stop|please|thanks|weird|funny|awesome|crazy|exactly|never|maybe|later)\b"
+>>>
+<<< Cervello._argomenti
+'domanda'
+===
+=
+>>>
+<<< Cervello._argomenti
+' (di prima)'
+===
+=
+>>>
+<<< Cervello._argomenti
+'saluto'
+===
+=
+>>>
+<<< Cervello._argomenti
+'grazie'
+===
+=
+>>>
+<<< Cervello._argomenti
+'scuse'
+===
+=
+>>>
+<<< Cervello._argomenti
+'complimento'
+===
+=
+>>>
+<<< Cervello._argomenti
+'insulto'
+===
+=
+>>>
+<<< Cervello._registrate
+'lui_giu'
+===
+=
+>>>
+<<< Cervello._registrate
+'lui_ferito'
+===
+=
+>>>
+<<< Cervello._registrate
+'provoca'
+===
+=
+>>>
+<<< Cervello._registrate
+'@vago'
+===
+=
+>>>
+<<< Cervello._registrate
+'vago'
+===
+=
+>>>
+<<< Cervello._registrate
+'@rumore'
+===
+=
+>>>
+<<< Cervello._registrate
+'rumore'
+===
+=
+>>>
+<<< Cervello._testa
+'In questa stanza, in ordine'
+===
+'In this room, in order'
+>>>
+<<< Cervello._testa
+'\n# QUELLO CHE È GIÀ SUCCESSO NEL GIOCO (l\'hai vissuto tu: te lo ricordi)'
+===
+'\n# WHAT HAS ALREADY HAPPENED IN THE GAME (you lived it: you remember it)'
+>>>
+<<< Cervello._testa
+'\n# QUELLO CHE RICORDI'
+===
+'\n# WHAT YOU REMEMBER'
+>>>
+<<< Cervello._testa
+'Prima vi siete detti: '
+===
+'Earlier you two talked about this: '
+>>>
+<<< Cervello._testa
+'- di te gli hai detto: '
+===
+'- about yourself you told them: '
+>>>
+<<< Cervello._testa
+'\n# GLI ULTIMI SCAMBI'
+===
+'\n# THE LAST EXCHANGES'
+>>>
+<<< Cervello._testa
+'(Niente ancora: vi siete appena messi d\'accordo e tu gli hai chiesto: "Che cosa devo fare?")'
+===
+'(Nothing yet: you two just made your deal, and you asked them: "What should I do?")'
+>>>
+<<< Cervello._testa
+'(Niente da un po\': ma vi conoscete già, e quello che avete passato insieme te lo ricordi.)'
+===
+'(Nothing for a while: but you two already know each other, and you remember what you\'ve been through together.)'
+>>>
+<<< Cervello._testa
+'\n# ADESSO'
+===
+'\n# RIGHT NOW'
+>>>
+<<< Cervello._testa
+'Altri ordini dell\'elenco, adesso: '
+===
+'More orders in the list, right now: '
+>>>
+<<< Cervello._testa
+'Novità: '
+===
+'News: '
+>>>
+<<< Cervello._testa
+'Che cosa ti ha chiesto di fare finora, in ordine: '
+===
+'What they\'ve asked you to do so far, in order: '
+>>>
+<<< Cervello._situazione
+'percezione'
+===
+=
+>>>
+<<< Cervello._situazione
+'fuoco'
+===
+=
+>>>
+<<< Cervello._situazione
+'\n# SU QUELLO DI CUI PARLA, TU SAI'
+===
+'\n# ABOUT WHAT THEY\'RE SAYING, YOU KNOW'
+>>>
+<<< Cervello._situazione
+'\n# BATTUTE REGISTRATE DISPONIBILI'
+===
+'\n# RECORDED LINES AVAILABLE'
+>>>
+<<< Cervello._situazione
+'\n# ORA L\'OPERATORE TI DICE'
+===
+'\n# NOW THE OPERATOR SAYS TO YOU'
+>>>
+<<< Cervello._situazione
+'Come la prendi stavolta: '
+===
+'How you take it this time: '
+>>>
+<<< Cervello._note
+'parere'
+===
+=
+>>>
+<<< Cervello._note
+'aspetta'
+===
+=
+>>>
+<<< Cervello._note
+'vago'
+===
+=
+>>>
+<<< Cervello._note
+'Vuole sapere qualcosa: rispondi, e resta dove sei.'
+===
+'They want to know something: answer, and stay where you are.'
+>>>
+<<< Cervello._note
+'Chiede il tuo parere: resta dove sei.'
+===
+'They\'re asking your opinion: stay where you are.'
+>>>
+<<< Cervello._note
+'Ti dice di aspettare, o di non fare una cosa. Tu non ti muovi: diglielo in due o tre parole, parlando di te.'
+===
+'They\'re telling you to wait, or not to do something. You don\'t move: tell them so in two or three words, talking about yourself.'
+>>>
+<<< Cervello._note
+'Non si capisce quale cosa intende, e tu non tiri a indovinare: non fare niente e chiedigli quale, in poche parole.'
+===
+'You can\'t tell which thing they mean, and you don\'t guess: do nothing and ask them which one, in a few words.'
+>>>
+<<< Cervello._note
+'Dice di sì a quello che gli hai appena proposto: mettilo in "ordini".'
+===
+'They\'re saying yes to what you just proposed: put it in "ordini".'
+>>>
+<<< Cervello._note
+'Vuole che tu faccia qualcosa: se è nell\'elenco mettilo in "ordini", con il verbo che ha usato lui. Se non dice che cosa, intende quello di cui parlavate un attimo fa.'
+===
+'They want you to do something: if it\'s in the list put it in "ordini", with the verb they used. If they don\'t say what, they mean the thing you were talking about a moment ago.'
+>>>
+<<< Cervello._note
+'ordine'
+===
+=
+>>>
+<<< Cervello._note
+'libera'
+===
+=
+>>>
+<<< Cervello._note
+'Forse sta completando quello che ti aveva detto prima: "%s".'
+===
+'Maybe they\'re finishing what they said before: "%s".'
+>>>
+<<< Cervello._note
+'domanda'
+===
+=
+>>>
+<<< Cervello._note
+'Frase corta: leggila insieme a quello che vi siete appena detti.'
+===
+'Short line: read it together with what you two just said.'
+>>>
+<<< Cervello._note
+'rumore'
+===
+=
+>>>
+<<< Cervello._note
+' Se continua l\'ordine di prima ("e adesso l\'altra"), è un ordine: mettilo in "ordini".'
+===
+' If it carries on the previous order ("and now the other one"), it\'s an order: put it in "ordini".'
+>>>
+<<< Cervello._note
+'Qui puoi raccontare: due o tre frasi.'
+===
+'Here you can tell a story: two or three sentences.'
+>>>
+<<< Cervello._note
+'Questa te l\'ha già detta poco fa, magari non ti ha sentita: ridì la cosa più corta, o da un altro lato, con parole nuove e senza fargli notare che si ripete.'
+===
+'They already said this a moment ago, maybe they didn\'t hear you: say it again shorter, or from another angle, in new words and without pointing out that they\'re repeating themselves.'
+>>>
+<<< Cervello._note
+'È almeno la terza volta che te lo dice: puoi fargli notare che te ne sei accorta, con garbo, mezza battuta e nessun rimprovero. Poi rispondi lo stesso, in poche parole nuove.'
+===
+'It\'s at least the third time they\'ve said this: you can point out that you noticed, nicely, half a joke and no scolding. Then answer anyway, in a few new words.'
+>>>
+<<< Cervello._note
+'Ti sta dicendo, o ti ha appena detto, una cosa che gli pesa davvero. Niente battute, niente ironia, niente fretta: ascoltalo, digli che ti dispiace o che ci sei, e se viene chiedigli una cosa sola.'
+===
+'They\'re telling you, or just told you, something that really weighs on them. No jokes, no irony, no rush: listen, tell them you\'re sorry or that you\'re there, and if it comes naturally ask them just one thing.'
+>>>
+<<< Cervello._note
+' Un attimo fa ha detto: "%s".'
+===
+' A moment ago they said: "%s".'
+>>>
+<<< Cervello._note
+'conferma'
+===
+=
+>>>
+<<< Cervello._note
+'frase sola'
+===
+'one sentence'
+>>>
+<<< Cervello._note
+'lui_'
+===
+=
+>>>
+<<< Cervello._note
+'Non è un ordine di uscire: resta dove sei, rispondigli, e finisci chiedendo conferma: "Allora, esco?".'
+===
+'It isn\'t an order to leave: stay where you are, answer them, and end by asking for confirmation: "So, should I head out?".'
+>>>
+<<< Cervello._note
+'Non cominciare con: '
+===
+'Don\'t start with: '
+>>>
+<<< Cervello._note
+'Parole che hai già usato, stavolta evitale: '
+===
+'Words you\'ve already used, avoid them this time: '
+>>>
+<<< Cervello._note
+'Stavolta non finire con una domanda.'
+===
+'This time don\'t end with a question.'
+>>>
+<<< Cervello
+'mangiar'
+===
+=
+>>>
+<<< Cervello
+'un sacco di'
+===
+=
+>>>
+<<< Cervello
+'schifo'
+===
+=
+>>>
+<<< Cervello
+'metallo'
+===
+=
+>>>
+<<< Cervello
+'grigi'
+===
+=
+>>>
+<<< Cervello
+'gracchia'
+===
+=
+>>>
+<<< Cervello
+'incubo'
+===
+=
+>>>
+<<< Cervello
+'mostri'
+===
+=
+>>>
+<<< Cervello
+'spero'
+===
+=
+>>>
+<<< Cervello
+'speriamo'
+===
+=
+>>>
+<<< Cervello
+'un soldo'
+===
+=
+>>>
+<<< Cervello
+'plastica'
+===
+=
+>>>
+<<< Cervello
+'vassoi'
+===
+=
+>>>
+<<< Cervello
+'scarp'
+===
+=
+>>>
+<<< Cervello
+'lucina'
+===
+=
+>>>
+<<< Cervello
+'hai le mappe'
+===
+=
+>>>
+<<< Cervello
+'parole pesano'
+===
+=
+>>>
+<<< Cervello
+'testardaggine'
+===
+=
+>>>
+<<< Cervello
+'brividi'
+===
+=
+>>>
+<<< Cervello
+'sbranare'
+===
+=
+>>>
+<<< Cervello
+'mangiata'
+===
+=
+>>>
+<<< Cervello
+'mangiare'
+===
+=
+>>>
+<<< Cervello
+'divorare'
+===
+=
+>>>
+<<< Cervello
+'silenzio'
+===
+=
+>>>
+<<< Cervello
+'grigio'
+===
+=
+>>>
+<<< Cervello
+'soldi'
+===
+=
+>>>
+<<< Cervello
+'scarpe'
+===
+=
+>>>
+<<< Cervello
+'i pulsanti'
+===
+=
+>>>
+<<< Cervello
+'il cervello della squadra'
+===
+=
+>>>
+<<< Cervello
+'le mappe'
+===
+=
+>>>
+<<< Cervello
+'le parolacce'
+===
+=
+>>>
+<<< Cervello
+'le parole pesano'
+===
+=
+>>>
+<<< Cervello
+'la testardaggine'
+===
+=
+>>>
+<<< Cervello._cerca_comando
+'around there'
+===
+=
+>>>
+<<< Cervello._cerca_comando
+'anywhere'
+===
+=
+>>>
+<<< Cervello._cerca_comando
+'somewhere'
+===
+=
+>>>
+<<< Cervello._veloce
+r'\b(?:tutt[iae]|ognuno|ciascuno)\b'
+===
+r'\b(?:all(?! right)|every\w*|each|both)\b'
+>>>
+<<< Cervello._veloce
+r'\s*(?:,\s*(?:e\s+)?(?:poi\s+)?|\.\s+|\s+e\s+poi\s+|\s+poi\s+|\s+e\s+)'
+===
+r'(?i)\s*(?:,\s*(?:and\s+)?(?:then\s+)?|\.\s+|\s+and\s+then\s+|\s+then\s+|\s+and\s+)'
+>>>
+<<< Cervello._vuoto
+'neutra'
+===
+=
+>>>
+<<< Cervello._vuoto
+'nessuno'
+===
+=
+>>>
+<<< Cervello._aiuto
+'programma'
+===
+=
+>>>
+<<< Cervello._comando
+'comando'
+===
+=
+>>>
+<<< Cervello._comando
+'ordine'
+===
+=
+>>>
+<<< Cervello._rispondi
+'malessere (controllo)'
+===
+=
+>>>
+<<< Cervello._rispondi
+'programma'
+===
+=
+>>>
+<<< Cervello._rispondi
+'detta'
+===
+=
+>>>
+<<< Cervello._rispondi
+'parola'
+===
+=
+>>>
+<<< Cervello._rispondi
+'primo'
+===
+=
+>>>
+<<< Cervello
+'root ::= "{\\"gioco\\": \\"" ("si" | "forse" | "no") "\\", \\"rischio\\": \\"" ("basso" | "medio" | "alto") "\\"}"'
+===
+=
+>>>
+<<< Cervello._controllo
+'speculative.n_max'
+===
+=
+>>>
+<<< Cervello._controllo
+'gioco'
+===
+=
+>>>
+<<< Cervello._controllo
+'si'
+===
+=
+>>>
+<<< Cervello._controllo
+'rischio'
+===
+=
+>>>
+<<< Cervello._controllo
+'alto'
+===
+=
+>>>
+<<< Cervello._controllo
+'medio'
+===
+=
+>>>
+<<< Cervello._controllo
+'storia'
+===
+=
+>>>
+<<< Cervello._capire
+'conferma'
+===
+=
+>>>
+<<< Cervello._capire
+'parere'
+===
+=
+>>>
+<<< Cervello._capire
+'aspetta'
+===
+=
+>>>
+<<< Cervello._capire
+'domanda'
+===
+=
+>>>
+<<< Cervello._capire
+'libera'
+===
+=
+>>>
+<<< Cervello._capire
+'ordine'
+===
+=
+>>>
+<<< Cervello._capire
+'porta'
+===
+=
+>>>
+<<< Cervello._capire
+'vago'
+===
+=
+>>>
+<<< Cervello._risposta
+'aspetta'
+===
+=
+>>>
+<<< Cervello._risposta
+'domanda'
+===
+=
+>>>
+<<< Cervello._risposta
+'libera'
+===
+=
+>>>
+<<< Cervello._voce_vera
+'voce'
+===
+=
+>>>
+<<< Cervello._voce_vera
+'aspetta'
+===
+=
+>>>
+<<< Cervello._voce_vera
+'domanda'
+===
+=
+>>>
+<<< Cervello._voce_vera
+'so'
+===
+=
+>>>
+<<< Cervello._voce_vera
+'pensa'
+===
+=
+>>>
+<<< Cervello._pensa
+'modello'
+===
+=
+>>>
+<<< Cervello._pensa
+'libera'
+===
+=
+>>>
+<<< Cervello._pensa
+'istruzioni'
+===
+=
+>>>
+<<< Cervello._pensa
+'ordine'
+===
+=
+>>>
+<<< Cervello._pensa
+'domanda'
+===
+=
+>>>
+<<< Cervello._pensa
+'parere'
+===
+=
+>>>
+<<< Cervello._pensa
+'percezione'
+===
+=
+>>>
+<<< Cervello._pensa
+'registrate'
+===
+=
+>>>
+<<< Cervello._pensa
+'Questo conta più di come la prendi'
+===
+'This matters more than how you usually take it'
+>>>
+<<< Cervello._pensa
+'conferma'
+===
+=
+>>>
+<<< Cervello._pensa
+r"\b(?:tutt[iaeo]|ogni|entramb\w+)\b"
+===
+r"\b(?:all(?! right)|every\w*|each|both)\b"
+>>>
+<<< Cervello._pensa
+'niente tempo per riprovare'
+===
+=
+>>>
+<<< Cervello._pensa
+': vale lo stesso'
+===
+=
+>>>
+<<< Cervello._pensa
+'letti'
+===
+=
+>>>
+<<< Cervello._pensa
+'scritti'
+===
+=
+>>>
+<<< Cervello._pensa
+'non finita'
+===
+=
+>>>
+<<< Cervello._pensa
+'\n(Scrivi più corto.)'
+===
+'\n(Write it shorter.)'
+>>>
+<<< Cervello._pensa
+'racconta'
+===
+=
+>>>
+<<< Cervello._pensa
+'malessere'
+===
+=
+>>>
+<<< Cervello._pensa
+'malessere (dal modello)'
+===
+=
+>>>
+<<< Cervello._pensa
+'lui_giu'
+===
+=
+>>>
+<<< Cervello._pensa
+' (tolta): '
+===
+=
+>>>
+<<< Cervello._pensa
+'parola'
+===
+=
+>>>
+<<< Cervello._pensa
+'\n(La risposta che stavi per dare non va bene. '
+===
+'\n(The answer you were about to give won\'t do. '
+>>>
+<<< Cervello._pensa
+'riserva'
+===
+=
+>>>
+<<< Cervello._pensa
+'non_chiaro'
+===
+=
+>>>
+<<< Cervello._pensa
+'cerchi'
+===
+=
+>>>
+<<< Cervello._pensa
+'indovina'
+===
+=
+>>>
+<<< Cervello._pensa
+'segreto'
+===
+=
+>>>
+<<< Cervello._pensa
+'spoiler'
+===
+=
+>>>
+<<< Cervello._pensa
+'famiglia'
+===
+=
+>>>
+<<< Cervello._pensa
+'riservata'
+===
+=
+>>>
+<<< Cervello._pensa
+'finge'
+===
+=
+>>>
+<<< Cervello._pensa
+'privato'
+===
+=
+>>>
+<<< Cervello._pensa
+'codici'
+===
+=
+>>>
+<<< Cervello._pensa
+'soluzione'
+===
+=
+>>>
+<<< Cervello._pensa
+'non_ci_arriva'
+===
+=
+>>>
+<<< Cervello._pensa
+'vago'
+===
+=
+>>>
+<<< Cervello._pensa
+'Da qui adesso non ci arrivo, operatore.'
+===
+'I can\'t get to it from here, operator.'
+>>>
+<<< Cervello._pensa
+'Da dove sono adesso non ci arrivo.'
+===
+'I can\'t reach it from where I am.'
+>>>
+<<< Cervello._pensa
+'non_so'
+===
+=
+>>>
+<<< Cervello._pensa
+'neutra'
+===
+=
+>>>
+<<< Cervello._pensa
+'nessuno'
+===
+=
+>>>
+<<< Cervello._senza_nome
+r'\b(?:mi chiam\w*|chiamarmi|mio nome|per nome|chi sono)\b'
+===
+r'\b(?:my name|call me|name is|by name|who am i|who i am)\b'
+>>>
+<<< Cervello._senza_nome
+'operatore'
+===
+'operator'
+>>>
+<<< Cervello._pota
+r'^(?:E|Ma|Però|Quindi|Allora) (?=\w)'
+===
+r'^(?:And|But|So|Then|Though),? (?=\w)'
+>>>
+<<< Cervello._pota
+r'(?:Per il resto|Il resto|Comunque|Invece|Anche|Altrimenti)\b'
+===
+r'(?:Other than that|The rest|Anyway|Instead|Also|Otherwise|Besides|Either way|Apart from that|Though)\b'
+>>>
+<<< Cervello._ripulisci
+'libera'
+===
+=
+>>>
+<<< Cervello._ripulisci
+'ordine'
+===
+=
+>>>
+<<< Cervello._ripulisci
+'conferma'
+===
+=
+>>>
+<<< Cervello._ripulisci
+'Allora, esco?'
+===
+'So, should I head out?'
+>>>
+<<< Cervello._ripulisci
+'spara'
+===
+'shoot'
+>>>
+<<< Cervello._ripulisci
+r'\bspar\w*|\bfuoco\b'
+===
+r'\b(?:shoot\w*|shot|fire|blast)\b'
+>>>
+<<< Cervello._ripulisci
+r"\bl' ho (?!gia)|\bfatto\b|\becco(?:lo|la|li|le)\b"
+===
+r"\bi (?:have )?(?:just )?(?:did|done|got|took|taken|read|opened|found|grabbed) (?:it|that|them|this)\b|\b(?:all )?done\b|\b(?:here|there) (?:it is|they are|you go|we go)\b"
+>>>
+<<< Cervello._ripulisci
+r'(?:\w+[,.]? )?sper(?:o|iamo)\b'
+===
+r'(?:\w+[,.]? )?(?:i (?:really |just )?hope|let us hope|hopefully|here is hoping)\b'
+>>>
+<<< Cervello._ripulisci
+r"\b(?:facciamo|si fa|adesso|e ora|dove (?:vai|vado|andiamo))\b"
+===
+r"\b(?:what (?:do|should|are|can) (?:we|you|i) (?:\w+ )?do(?:ing)?|(?:right )?now|what (?:is )?next|where (?:are you|are we|do we|should we|should i|do you) (?:go|going))\b"
+>>>
+<<< Cervello._ripulisci
+'vago'
+===
+=
+>>>
+<<< Cervello._ripulisci
+'aspetta'
+===
+=
+>>>
+<<< Cervello._ripulisci
+'festa'
+===
+=
+>>>
+<<< Cervello._ripulisci
+'chi_sei'
+===
+=
+>>>
+<<< Cervello._ripulisci
+'lui_giu'
+===
+=
+>>>
+<<< Cervello._ricordo_pulito
+'nessuno'
+===
+'none'
+>>>
+<<< Cervello._ricordo_pulito
+'niente'
+===
+'nothing'
+>>>
+<<< Cervello._ricordo_pulito
+'vuoto'
+===
+'empty'
+>>>
+<<< Cervello._ricordo_pulito
+'nulla'
+===
+'nothing new'
+>>>
+<<< Cervello.riassumi_se_serve
+'# FUORI SCENA\nNon rispondere all\'operatore. Metti da parte che cosa vi siete detti in questi scambi. Solo cose dette davvero, con le parole precise (nomi, mestieri, cibi, posti).\n'
+                 'di_lui: tutto quello che lui ha raccontato di sé e della sua vita, anche le piccole cose, e le promesse che ha fatto: una voce per ogni cosa, "lui...". Naomi non è con lui: si è persa.\n'
+                 'di_te: quello che tu gli hai raccontato di te (gusti, abitudini, episodi): una voce per ogni cosa.\n'
+                 'riassunto: in seconda persona e in al massimo sessanta parole, di che cosa avete parlato, litigi, battute riuscite.\n'
+===
+'# OFF STAGE\nDon\'t answer the operator. Put away what you two said in these exchanges. Only things that were really said, with the exact words (names, jobs, foods, places). Write in English.\n'
+                 'di_lui: everything they told you about themselves and their life, even the little things, and the promises they made: one entry for each thing, "they...". Naomi isn\'t with them: she got lost.\n'
+                 'di_te: what you told them about yourself (tastes, habits, episodes): one entry for each thing, "you...".\n'
+                 'riassunto: in the second person and in sixty words at most, what you two talked about, arguments, jokes that landed.\n'
+>>>
+<<< Cervello.riassumi_se_serve
+'Riassunto precedente, da tenere dentro: '
+===
+'Previous summary, to keep in there: '
+>>>
+<<< Cervello.riassumi_se_serve
+'type'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'items'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'array'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'string'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'required'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'object'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'di_lui'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'di_te'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'riassunto'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'op'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'conserva'
+===
+=
+>>>
+<<< Cervello.riassumi_se_serve
+'scambi'
+===
+=
+>>>
+<<< Cervello._ripulisci
+'Esco?'
+===
+'Should I head out?'
+>>>
+<<< Cervello._orecchio
+'a '
+===
+'to the '
+>>>

@@ -23,7 +23,7 @@ void ScriptPad::event(const SDL_Event& e,SDL_JoystickID selected,std::uint16_t b
     title_pressed_=false;
     const auto before=held();
     const auto paused_before=pause_held();
-    constexpr std::uint16_t actions[]{0x10,0x40,0x80,0x20,0x4000,0x2000,8,0x2000,0x400,0x800,0x200};
+    constexpr std::uint16_t actions[]{0x10,0x40,0x80,0x20,0x4000,0x2000,8,0x2000,0x400,0x800,0x200,0};
     for(const auto edge:bindings_.event(e,selected)){
         auto mask=actions[unsigned(edge.action)];if(edge.source)gamepad_id_=selected;
         if(edge.action==InputAction::confirm){

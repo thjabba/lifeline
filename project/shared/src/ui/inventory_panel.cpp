@@ -1,5 +1,6 @@
 #include "ui/inventory_panel.hpp"
 #include "ui/menu_text.hpp"
+#include "ui/italian_text.hpp"
 #include <algorithm>
 #include <cmath>
 
@@ -54,7 +55,7 @@ void InventoryPanel::populate(){
     if(entries_.size()<7)scroll_=0;
     if(!keywords_&&category_==1){
         for(unsigned i=0;i<3;++i){const auto* r=inventory_.record(0,std::array<int,3>{3,4,7}[i]);const bool owned=r&&r->fields[1]>=0&&flags_[unsigned(r->fields[1])];const auto prefix="text_0"+std::to_string(i+1);
-            panels_[1]->player.set_text(prefix+"_01",owned?localized(r->fields[0])->label:"",40,20,text_color,FlashTextAlignment::left,list_font);
+            panels_[1]->player.set_text(prefix+"_01",owned?italian_list_name(localized(r->fields[0])->label):"",40,20,text_color,FlashTextAlignment::left,list_font);
             const int quantity=owned?std::clamp(r->quantity(),0,99):0;
             auto count=owned?std::to_string(quantity):"";
             if(owned&&quantity<10)count="0"+count;
@@ -73,7 +74,7 @@ void InventoryPanel::populate(){
     }else{
         std::string list=entries_.size()<7?"@pv50\n":"";
         const unsigned count=std::min<unsigned>(8,unsigned(entries_.size()));
-        for(unsigned i=0;i<count;++i){int index=entries_.size()<7?int(i):(scroll_+int(i))%int(entries_.size());if(index<0)index+=int(entries_.size());list+=localized(entries_[unsigned(index)])->label+'\n';}
+        for(unsigned i=0;i<count;++i){int index=entries_.size()<7?int(i):(scroll_+int(i))%int(entries_.size());if(index<0)index+=int(entries_.size());list+=italian_list_name(localized(entries_[unsigned(index)])->label)+'\n';}
         panels_[1]->player.set_text("text_KW0",list,japanese?20.f:40.f,20,text_color,FlashTextAlignment::left,list_font);panels_[1]->player.text_property("text_KW0",3,1);
     }
     const int id=selected();const auto* selected_record=id<0?nullptr:localized(id);

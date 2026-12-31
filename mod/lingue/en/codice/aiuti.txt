@@ -1,0 +1,151 @@
+# aiuti.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+r"\baiut(?:ami|aci|ino)\b|\b(?:mi|ci) (?:aiuti|puoi aiutare|potresti aiutare|dai una mano|serve (?:un )?aiuto)\b|\b(?:puoi|potresti) aiutar(?:mi|ci)\b"
+                    r"|\b(?:dammi|dacci|vorrei|voglio|mi serve|ci serve|chiedo|puoi darmi|mi dai|ho bisogno di|avrei bisogno di|non hai|hai) (?:\w+ ){0,2}(?:aiuto|mano|indizi\w*|suggeriment\w*|consigli\w*|dritta|spunto|idea|idee)\b"
+                    r"|\b(?:un|qualche|altro|nessun) (?:altro |piccolo )?(?:indizio|suggerimento|aiutino|spunto)\b|\b(?:qualche|altre|hai) ide[ae]\b|\bsuggerisc\w*|\bsuggeriscimi\b"
+                    r"|\bnon so (?:proprio |piu |mica )?(?:(?:che )?(?:cosa|che) (?:devo |dobbiamo |altro |posso )?(?:fare|dire|cercare|provare|guardare|usare)|dove (?:devo |dobbiamo )?(?:andare|cercare|guardare)|come (?:fare|si fa|andare avanti|continuare|proseguire))\b"
+                    r"|\b(?:sono|siamo|resto|restiamo) (?:proprio |di nuovo |ancora )?bloccat[oiae]\b|\bnon (?:ci arrivo|mi viene in mente|so piu)\b|\bnon (?:capisco|ho capito) (?:che cosa|cosa|come|dove|che) (?:devo|dobbiamo|si deve|fare|andare)\b"
+                    r"|\b(?:che cosa|cosa|che) (?:devo|dobbiamo|posso|possiamo|si deve) (?:fare|cercare|trovare)\b(?! (?:per|con|se|quando) )|\bcome (?:si va|andiamo|vado|facciamo ad andare|si fa ad andare|si prosegue|proseguiamo)(?: avanti)?$|\bdove (?:devo|dobbiamo) (?:andare|cercare)\b"
+===
+=
+>>>
+<<< 
+r"^(?:e |ma )?(?:non (?:capisco|ci riesco|lo so)|allora|e allora|un aiuto|aiuto|indizio|suggerimento|(?:la )?soluzione)$"
+===
+=
+>>>
+<<< 
+r"\b(?:codic|combinazion|soluzion|risolv)\w*|\bpassword\b|\bparola d' ordine\b|\bcome (?:si|lo|la|li|le|ci|faccio|facciamo|posso|possiamo) \w+|\bcome (?:apr|speng|spegn|entr|arriv|sal|scend|pass|uccid|ammazz|batt|sconfigg|prend|accend|attravers|super|us|sblocc)(?:o|iamo)\b|\bdove (?:trovo|troviamo|cerco|cerchiamo)\b|\bnon (?:ci riesco|riesco|capisco)\b|\b(?:cosa|che) (?:devo|dobbiamo|posso) (?:fare|mettere|scrivere|digitare)\b|\bidee\b"
+===
+=
+>>>
+<<< 
+r"\bnon (?:mi |ci )?(?:aiut\w+|dar(?:mi|ci)|dirmi|suggerir\w*|serve|voglio|ho bisogno)\b|\b(?:ti|vi|lo|la|li) (?:aiuto|do una mano|serve|serve aiuto)\b|\bposso aiutarti\b|\b(?:chied\w+|cerc\w+|chiam\w+|aspett\w+|grid\w+) (?:un |l' )?(?:aiuto|indizio)\b|\b(?:ha|hanno|hai) bisogno di aiuto\b|\bhai (?:chiesto|avuto|dato)\b|\bgrazie (?:per|dell|del)\b"
+===
+=
+>>>
+<<< 
+'questa questo quella quello quelle quelli dove come cosa sono siamo abbiamo anche adesso allora dalla dalle della delle degli nella nelle prima dopo tutta tutto tutti tutte altra altro senza ancora sempre niente deve devo dobbiamo posso puoi stai qualcosa'
+===
+=
+>>>
+<<< dati
+'aiuti.json'
+===
+=
+>>>
+<<< _obiettivi
+'obiettivi.json'
+===
+=
+>>>
+<<< _della_stanza
+'gioco.json'
+===
+=
+>>>
+<<< _da_quando
+'flag'
+===
+=
+>>>
+<<< sbagli
+'scena'
+===
+=
+>>>
+<<< sbagli
+'ordine'
+===
+=
+>>>
+<<< sbagli
+'voce'
+===
+=
+>>>
+<<< chiede
+r"\bnon capisco\b|\bun aiuto\b"
+===
+r"\bi do not (?:get it|understand)\b|\b(?:some|a little|any) help\b"
+>>>
+<<< _quale
+'enigma:'
+===
+=
+>>>
+<<< _quale
+'tratto:'
+===
+=
+>>>
+<<< ascolta
+'sapete'
+===
+=
+>>>
+<<< registrata
+'aiuto'
+===
+=
+>>>
+<<< registrata
+'domanda'
+===
+=
+>>>
+<<< riga
+'È bloccato e ti ha chiesto aiuto'
+===
+'They are stuck and have asked you for help'
+>>>
+<<< riga
+'Ha già sbagliato più volte'
+===
+'They have already gotten it wrong several times'
+>>>
+<<< riga
+'%s. Dagli questo spunto, a parole tue ma senza cambiarne il senso, in una o due frasi: «%s» Non aggiungere altro: la soluzione non la sai, non provare a indovinarla e non chiedergli che aiuto vuole.'
+===
+'%s. Give them this hint, in your own words but without changing what it means, in one or two sentences: "%s" Add nothing else: you don\'t know the solution, don\'t try to guess it, and don\'t ask them what help they want.'
+>>>
+<<< in_dialogo
+'Siete nel mezzo di un momento della storia, e la domanda che gli hai fatto resta aperta.'
+===
+'You are in the middle of a moment of the story, and the question you asked them is still open.'
+>>>
+<<< in_dialogo
+'domanda'
+===
+=
+>>>
+<<< in_dialogo
+'Quello che manca non lo sai'
+===
+"You don't know the missing piece"
+>>>
+<<< dopo
+'programma'
+===
+=
+>>>
+<<< dopo
+'conferma'
+===
+=
+>>>
+<<< dopo
+r"\bche aiuto\b"
+===
+r"\bwhat (?:kind of |sort of )?help\b"
+>>>
+<<< dopo
+'domanda'
+===
+=
+>>>
+<<< dopo
+'aiuto (messo quello scritto): '
+===
+=
+>>>

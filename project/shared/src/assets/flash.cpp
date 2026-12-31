@@ -1,3 +1,4 @@
+#include "ui/italian_text.hpp"
 #include "assets/flash.hpp"
 #include "ui/input_prompts.hpp"
 #include "ui/menu_text.hpp"
@@ -152,6 +153,7 @@ FlashText text_record(const Record& r,const std::map<unsigned,FlashFont>& fonts)
 
 }
 FlashMovie::FlashMovie(std::span<const unsigned char> bytes,std::string label):name(std::move(label)) {
+    std::vector<std::pair<unsigned,const AssetImage*>> pictures;
     Record file{bytes};
     if (file.u32(0)!=0x63662020 || file.u32(4)!=0x10000) throw std::runtime_error("Unsupported CF movie header");
     width=file.u32(8);height=file.u32(12);rate=file.u32(16);const auto count=file.u32(20);
@@ -173,6 +175,7 @@ FlashMovie::FlashMovie(std::span<const unsigned char> bytes,std::string label):n
             break;
         case 1:
             if (!textures.emplace(id,decode_cf_texture_record(r.b,name)).second) throw std::runtime_error("Duplicate CF texture identifier");
+            if(const auto* picture=lifeline::italian_art(r.b.subspan(16)))pictures.emplace_back(id,picture);
             break;
         case 8: {
             r.check(0,96);const auto width=le16(r.b.data()+16),height=le16(r.b.data()+18);
@@ -302,6 +305,12 @@ FlashMovie::FlashMovie(std::span<const unsigned char> bytes,std::string label):n
         for(const auto& c:button.action.commands)
             if(const auto* a=std::get_if<FlashAction>(&c);a && a->kind==FlashAction::go_to_frame && a->frame>=frames.size())
                 throw std::runtime_error("CF button target outside root timeline");
+    }
+    add_italian_glyphs(*this);
+    for(const auto& [id,picture]:pictures){
+        const auto& original=textures.at(id);
+        if(original.width!=picture->width||original.height!=picture->height)continue;
+        const auto next=textures.rbegin()->first+1;textures.emplace(next,*picture);italian_art.emplace(id,next);
     }
 }
 void FlashPlayer::text_property(const std::string& name,int selector,std::int32_t value) {
@@ -448,6 +457,8 @@ std::vector<FlashDraw> FlashPlayer::compose() const {
             FlashDraw draw;draw.textured=fill.textured;draw.texture=fill.texture;
             if(draw.textured&&movie_->japanese_menu)
                 if(const auto art=movie_->japanese_menu_art.find(draw.texture);art!=movie_->japanese_menu_art.end())draw.texture=art->second;
+            if(draw.textured&&!movie_->italian_art.empty()&&italian_texts_enabled())
+                if(const auto art=movie_->italian_art.find(draw.texture);art!=movie_->italian_art.end())draw.texture=art->second;
             const auto c=fill.color,m=layer.multiply,a=layer.add;
             const math::Vector4 color{std::clamp(c.x*m.x+a.x,0.0f,1.0f),std::clamp(c.y*m.y+a.y,0.0f,1.0f),
                 std::clamp(c.z*m.z+a.z,0.0f,1.0f),std::clamp(c.w*m.w+a.w,0.0f,1.0f)};
@@ -484,14 +495,18 @@ std::vector<FlashDraw> FlashPlayer::compose() const {
             auto text_color=value->second.color;
             const bool instruction=text.variable=="text_tu0";
             const bool tutorial=instruction||text.variable=="text_w"||text.variable=="text_N02";
-            const bool japanese_tutorial=tutorial&&std::any_of(style.value.begin(),style.value.end(),[](unsigned char c){return c>=0x80;});
-            const auto prompted=instruction&&!japanese_tutorial?std::optional(input_prompt_text(text.variable,style.value)):std::nullopt;
-            const auto& original=prompted?*prompted:value->second.value;
+            const auto italian=!italian_texts_enabled()?std::string{}:tutorial?italian_typed_text(style.value):italian_text(style.value);
+            const auto& source=italian.empty()?style.value:italian;
+            const bool japanese_tutorial=tutorial&&italian.empty()&&std::any_of(style.value.begin(),style.value.end(),[](unsigned char c){return c>=0x80;});
+            const auto prompted=instruction&&!japanese_tutorial?std::optional(input_prompt_text(text.variable,source)):std::nullopt;
+            const auto& original=prompted?*prompted:source;
             const auto translated=movie_->japanese_menu&&movie_->japanese_menu_font&&!style.font?japanese_menu_content(original):std::string{};
             const auto authored=tutorial&&movie_->tutorial_message_fonts?movie_->tutorial_message_fonts->at(japanese_tutorial):text.font;
             const auto font_id=translated.empty()?style.font.value_or(authored):*movie_->japanese_menu_font;
             const auto& font=movie_->fonts.at(font_id);
             const auto& content=translated.empty()?original:translated;
+            // Italian names can be longer than the label they replace.
+            const bool fitted=!italian.empty()&&text.variable=="text_N02"&&content.find('\n')==std::string::npos;
             for(std::size_t position=0;position<content.size();) {
                 unsigned character=static_cast<unsigned char>(content[position++]);
                 // Original 15c580..15c5b4: Shift-JIS lead bytes form a
@@ -553,7 +568,12 @@ std::vector<FlashDraw> FlashPlayer::compose() const {
                     glyphs.push_back({font_id,index,x+style.horizontal_offset,y,draw_width,height,text_color,true});
                     x+=(style.flags&1)?font.advances.at(index)*draw_width+float(style.horizontal_spacing):draw_width;
                 }
-                if(x>text.bounds.x+text.bounds.z) {x=text.bounds.x;y+=height+(character==' '?0:style.line_spacing);}
+                if(!fitted&&x>text.bounds.x+text.bounds.z) {x=text.bounds.x;y+=height+(character==' '?0:style.line_spacing);}
+            }
+            constexpr float label_width=184;
+            if(fitted&&x-text.bounds.x>label_width){
+                const float squeeze=label_width/(x-text.bounds.x);
+                for(auto& glyph:glyphs){glyph.x=text.bounds.x+(glyph.x-text.bounds.x)*squeeze;glyph.width*=squeeze;}
             }
             if(value->second.alignment==FlashTextAlignment::center){
                 for(std::size_t first=0;first<glyphs.size();){

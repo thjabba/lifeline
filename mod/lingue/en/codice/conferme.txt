@@ -1,0 +1,1196 @@
+# conferme.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'leggi'
+===
+=
+>>>
+<<< 
+'prendi'
+===
+=
+>>>
+<<< 
+'guarda'
+===
+=
+>>>
+<<< 
+'sotto'
+===
+=
+>>>
+<<< 
+'apri'
+===
+=
+>>>
+<<< 
+'nasconditi'
+===
+=
+>>>
+<<< 
+'spara'
+===
+=
+>>>
+<<< 
+'accendi'
+===
+=
+>>>
+<<< 
+'bevi'
+===
+=
+>>>
+<<< 
+'gira'
+===
+=
+>>>
+<<< 
+'premi'
+===
+=
+>>>
+<<< 
+'compra'
+===
+=
+>>>
+<<< 
+'curati'
+===
+=
+>>>
+<<< 
+'cella'
+===
+=
+>>>
+<<< 
+'torna'
+===
+=
+>>>
+<<< 
+'salva'
+===
+=
+>>>
+<<< 
+r"\bl[ei]gg\w*|\blett\w*|\bsfogl\w*|\bscritt\w*|\b(?:cosa|che) (?:ci )?(?:dic\w*|raccont\w*)|\brig(?:a|he)\b"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} legga?'
+===
+=
+>>>
+<<< 
+'{p} leggo?'
+===
+=
+>>>
+<<< 
+'Allora {p} leggo?'
+===
+=
+>>>
+<<< 
+'Vuoi che legga {cosa}?'
+===
+=
+>>>
+<<< 
+'leggi leggilo leggila leggili leggile leggimelo leggimela leggimeli leggici'
+===
+=
+>>>
+<<< 
+r"\bprend\w*|\bport\w*|\bt(?:ie|e)n\w*|\bstacca\w*|\btogli\w*|\braccogl\w*|\bpigli\w*|\bafferr\w*|\bmett\w*|\bintasc\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} prenda?'
+===
+=
+>>>
+<<< 
+'{p} prendo?'
+===
+=
+>>>
+<<< 
+'Allora {p} prendo?'
+===
+=
+>>>
+<<< 
+'Vuoi che prenda {cosa}?'
+===
+=
+>>>
+<<< 
+'prendi prendilo prendila prendili prendile prenditelo prenditela tienilo tienila piglialo pigliala'
+===
+=
+>>>
+<<< 
+r"\bguard\w*|\bocchi\w*|\bved\w*|\bcontroll\w*|\besamin\w*|\bispezion\w*|\bosserv\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} guardi?'
+===
+=
+>>>
+<<< 
+'{p} guardo?'
+===
+=
+>>>
+<<< 
+'Vuoi che ci dia un\'occhiata?'
+===
+=
+>>>
+<<< 
+'Vuoi che guardi {cosa}?'
+===
+=
+>>>
+<<< 
+'guarda guardalo guardala guardali guardale guardaci controlla controllalo controllala dacci'
+===
+=
+>>>
+<<< 
+r"\bguard\w*|\bocchi\w*|\bved\w*|\bcontroll\w*|\bmano\b|\binfil\w*|\bfrug\w*|\bapr\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che ci guardi dentro?'
+===
+=
+>>>
+<<< 
+'Ci guardo dentro?'
+===
+=
+>>>
+<<< 
+'Allora ci guardo dentro?'
+===
+=
+>>>
+<<< 
+'guarda guardaci guardalo controlla controllalo aprilo apri'
+===
+=
+>>>
+<<< 
+r"\bsotto\b|\bspost\w*|\bsollev\w*|\balza\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che ci guardi sotto?'
+===
+=
+>>>
+<<< 
+'Ci guardo sotto?'
+===
+=
+>>>
+<<< 
+'Allora guardo sotto?'
+===
+=
+>>>
+<<< 
+'guarda guardaci spostala sposta alzala alza sollevala'
+===
+=
+>>>
+<<< 
+r"\bapr\w*|\bspalanc\w*|\bforz\w*|\bdentro\b|\binterno\b"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} apra?'
+===
+=
+>>>
+<<< 
+'{p} apro?'
+===
+=
+>>>
+<<< 
+'Allora {p} apro?'
+===
+=
+>>>
+<<< 
+'Vuoi che provi ad aprirl{o}?'
+===
+=
+>>>
+<<< 
+'apri aprilo aprila aprili aprile provaci'
+===
+=
+>>>
+<<< 
+r"\bnascond\w*|\binfil\w*|\bentra\w*|\bdentro\b|\brintan\w*|\bchiudi\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che ci entri?'
+===
+=
+>>>
+<<< 
+'Ci entro?'
+===
+=
+>>>
+<<< 
+'Allora ci entro?'
+===
+=
+>>>
+<<< 
+'nasconditi entra entraci infilati'
+===
+=
+>>>
+<<< 
+r"\bspar\w*|\bcolp\w*|\bpistol\w*|\bfuoco\b"
+===
+=
+>>>
+<<< 
+'Vuoi che spari?'
+===
+=
+>>>
+<<< 
+'Sparo?'
+===
+=
+>>>
+<<< 
+'Allora sparo?'
+===
+=
+>>>
+<<< 
+'spara sparagli sparaci sparale'
+===
+=
+>>>
+<<< 
+r"\baccend\w*|\bavvi\w*|\bfunzion\w*|\bpart(?:ire|e)\b"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} accenda?'
+===
+=
+>>>
+<<< 
+'Vuoi che provi ad accenderl{o}?'
+===
+=
+>>>
+<<< 
+'{p} accendo?'
+===
+=
+>>>
+<<< 
+'accendi accendilo accendila provaci'
+===
+=
+>>>
+<<< 
+r"\bbev\w*|\bber[el]\w*|\bsors\w*|\bassaggi\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che beva da lì?'
+===
+=
+>>>
+<<< 
+'Bevo?'
+===
+=
+>>>
+<<< 
+'Allora bevo?'
+===
+=
+>>>
+<<< 
+'bevi bevilo bevine assaggia'
+===
+=
+>>>
+<<< 
+r"\bgir[aio]\w*|\bvolt\w*|\bretro\b|\bdietro\b|\brovesc\w*|\bcapovolg\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} giri?'
+===
+=
+>>>
+<<< 
+'{p} giro?'
+===
+=
+>>>
+<<< 
+'Allora {p} giro?'
+===
+=
+>>>
+<<< 
+'gira giralo girala giratelo voltalo volta'
+===
+=
+>>>
+<<< 
+r"\bprem\w*|\bschiacc\w*|\bpuls\w*|\btast\w*|\bpig(?:ia|i)\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che {p} prema?'
+===
+=
+>>>
+<<< 
+'{p} premo?'
+===
+=
+>>>
+<<< 
+'Allora premo?'
+===
+=
+>>>
+<<< 
+'premi premilo schiaccia schiaccialo pigia pigialo'
+===
+=
+>>>
+<<< 
+r"\bcompr\w*|\bprocur\w*|\bbibit\w*|\bbere\b|\bcaffe\b|\blattin\w*|\bsucc\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che provi a comprarl{o}?'
+===
+=
+>>>
+<<< 
+'Ci provo?'
+===
+=
+>>>
+<<< 
+'Vuoi che ci provi?'
+===
+=
+>>>
+<<< 
+'compra compralo comprala prendila prendilo provaci'
+===
+=
+>>>
+<<< 
+r"\bcur\w*|\bcapsul\w*|\bmedic\w*|\brimett\w*|\bsesto\b"
+===
+=
+>>>
+<<< 
+'Vuoi che mi curi?'
+===
+=
+>>>
+<<< 
+'Mi curo?'
+===
+=
+>>>
+<<< 
+'Allora mi curo?'
+===
+=
+>>>
+<<< 
+'curati usala medicati'
+===
+=
+>>>
+<<< 
+r"\bcell\w*"
+===
+=
+>>>
+<<< 
+'Vuoi che ci vada?'
+===
+=
+>>>
+<<< 
+'entra entraci vacci guardaci controlla controllala'
+===
+=
+>>>
+<<< 
+r"\btorn\w*|\bindietro\b|\bcentro\b|\bmezzo\b"
+===
+=
+>>>
+<<< 
+'Vuoi che torni indietro?'
+===
+=
+>>>
+<<< 
+'Torno indietro?'
+===
+=
+>>>
+<<< 
+'torna vieni'
+===
+=
+>>>
+<<< 
+'Ci vado?'
+===
+=
+>>>
+<<< 
+'Allora ci vado?'
+===
+=
+>>>
+<<< 
+'vacci salva salviamo andiamo'
+===
+=
+>>>
+<<< 
+'Vuoi che lo faccia?'
+===
+'Want me to do it?'
+>>>
+<<< 
+'Lo faccio?'
+===
+'Do I do it?'
+>>>
+<<< 
+'Vuoi che lo faccia io, adesso?'
+===
+'You want me to do it, right now?'
+>>>
+<<< 
+'Quindi lo faccio?'
+===
+'So I do it?'
+>>>
+<<< 
+'Vuoi proprio che lo faccia?'
+===
+'You really want me to do it?'
+>>>
+<<< 
+'Che faccio, {d}?'
+===
+'What do I do, {d}?'
+>>>
+<<< 
+'Quindi {d}?'
+===
+'So, {d}?'
+>>>
+<<< 
+'{D}, dici?'
+===
+'{D}, you mean?'
+>>>
+<<< 
+'Dimmi tu: {d}?'
+===
+'You tell me: {d}?'
+>>>
+<<< 
+'La radio gracchia: va bene o no?'
+===
+"The radio's crackling: yes or no?"
+>>>
+<<< 
+'Non ti ho sentito bene. Va bene o no?'
+===
+"I didn't quite catch that. Yes or no?"
+>>>
+<<< 
+'Era un sì? Dimmi va bene, oppure no.'
+===
+'Was that a yes? Just say yes, or no.'
+>>>
+<<< 
+'Ti sento a pezzi. Dimmi va bene, oppure no.'
+===
+"You're breaking up. Give me a yes, or a no."
+>>>
+<<< 
+'La radio gracchia. Esco: va bene o no?'
+===
+"The radio's crackling. I'm heading out: yes or no?"
+>>>
+<<< 
+'Non ti ho sentito bene. Esco, va bene o no?'
+===
+"I didn't quite catch that. Do I head out, yes or no?"
+>>>
+<<< 
+'Era un sì? Se devo uscire dimmi va bene.'
+===
+'Was that a yes? If you want me out of here, just say yes.'
+>>>
+<<< 
+'Da che parte?'
+===
+'Which way?'
+>>>
+<<< 
+'Sì, ma da che parte?'
+===
+'Sure, but which way?'
+>>>
+<<< 
+'Da quale parte?'
+===
+'Which way out?'
+>>>
+<<< 
+'Quale?'
+===
+'Which one?'
+>>>
+<<< 
+'Sì, ma quale?'
+===
+'Sure, but which one?'
+>>>
+<<< 
+'Quale, di preciso?'
+===
+'Which one, exactly?'
+>>>
+<<< 
+'Va bene, lascio stare.'
+===
+"Okay, I'll leave it."
+>>>
+<<< 
+'Ok, come non detto.'
+===
+'Okay, never mind.'
+>>>
+<<< 
+'D\'accordo, non lo faccio.'
+===
+"All right, I won't."
+>>>
+<<< 
+'Va bene, niente.'
+===
+'Okay, forget it.'
+>>>
+<<< 
+"si sii siii certo certamente ok okay okey fallo fai vai procedi volentieri assolutamente esatto perfetto sissignora sissignore confermo"
+===
+=
+>>>
+<<< 
+r"\b(?:va bene|d' ?accordo|direi di si|di sicuro|si signora|come no|ti ho detto di si|dico di si)\b"
+===
+=
+>>>
+<<< 
+"e eh ah oh beh ma rio dai pure adesso ora subito forza su grazie per favore piacere tranquilla allora io lo la li le sicuro"
+===
+=
+>>>
+<<< 
+r"\bma (?:va|vai)\b(?! bene)|^(?:(?:e|eh|ma|allora|rio) )*(?:(?:lo|la|li|le|ci|ne|gli) |l' ?)\w+[ai]\b"
+===
+=
+>>>
+<<< 
+r"\b(?:si|certo|ok|okay|va bene)\b.*\bcome no\b"
+===
+=
+>>>
+<<< 
+"si sii siii ok okay okey @"
+===
+=
+>>>
+<<< 
+'ah si'
+===
+=
+>>>
+<<< 
+'oh si'
+===
+=
+>>>
+<<< 
+'sicuro'
+===
+=
+>>>
+<<< 
+'buona idea'
+===
+=
+>>>
+<<< 
+'ottima idea'
+===
+=
+>>>
+<<< 
+'bella idea'
+===
+=
+>>>
+<<< 
+'di certo'
+===
+=
+>>>
+<<< 
+r"(?:(?:eh|ma|ah|oh|rio|beh) )*(?:no+|nono|non|mo)(?: (?:no|grazie|rio|dai|aspetta|ancora|adesso|ora|lo|la|farlo|importa|serve|lascia|stare|perdere|sta|meglio|niente|per|fermati|ferma|resta|li))*|(?:meglio di no|lascia (?:stare|perdere)|niente|anzi no|(?:certo |direi )(?:che|di) no|(?:ma )?sei matta no|macche|fermati|ferma|aspetta)"
+===
+=
+>>>
+<<< 
+r"(?:(?:e |eh |ah |oh )?(?:c|s|ci|chi|se|sie|siia|ssi|zi|shi|sho|sci|sea|cy|si e|si a)(?: (?:e|si|c|vi|va|vai|be|bbye|bai|i|ci|a|o))*|sirici|si[a-z]{1,2}|o ?(?:key|kei|kay|k|day|dei|pay|chi|che)|oh? chei|occhei|okei|magari|(?:ma |eh |e |si )?dai|eh magari|ma si)"
+===
+=
+>>>
+<<< 
+r"(?:(?:si|sii|siii)(?: |$))+"
+===
+=
+>>>
+<<< 
+r"(?:(?:eh|ah|oh) )?(?:s|c|se|sh|sho|shi|sie|sii|siia|ssi|cy|si e|si a)(?: (?:va|vai|be|si))?"
+===
+=
+>>>
+<<< 
+'eh si'
+===
+=
+>>>
+<<< 
+'e si'
+===
+=
+>>>
+<<< 
+'esci'
+===
+=
+>>>
+<<< 
+'e sci'
+===
+=
+>>>
+<<< 
+'eh sci'
+===
+=
+>>>
+<<< 
+r"(?:(?:nel|in|al|sul|verso il|fino al|un) corridoio)"
+===
+=
+>>>
+<<< 
+r"(?:dalla stanza|da questa stanza|dalla camera|da questa camera|da qui|di qui|da qua|di qua)"
+===
+=
+>>>
+<<< 
+r"(?:(?:ok|okay|va bene|allora|dai|rio|su|forza|adesso|ora|senti|per favore|si) )*(?:(?:esci|essci|esce|usciamo)(?: fuori)? (?:%s|%s)|essci|(?:vai|va|andiamo|torna|torniamo|ritorna|vai va)(?: fuori)? %s)(?: (?:%s|e|attorno|torna|vai|va|rio|dai|su|adesso|ora|subito|per favore|forza))*"
+===
+=
+>>>
+<<< 
+"esci usciamo andiamo apri aprila"
+===
+=
+>>>
+<<< 
+"via in nel corridoio dalla dal da questa stanza porta di qui fuori"
+===
+=
+>>>
+<<< _verbo
+'cella'
+===
+=
+>>>
+<<< _verbo
+'vai in mezzo alla stanza'
+===
+=
+>>>
+<<< _verbo
+'torna'
+===
+=
+>>>
+<<< _verbo
+'salvataggio'
+===
+=
+>>>
+<<< _verbo
+'salva'
+===
+=
+>>>
+<<< _verbo
+'sportello'
+===
+=
+>>>
+<<< _verbo
+'dentro'
+===
+=
+>>>
+<<< domanda
+'leggi'
+===
+=
+>>>
+<<< domanda
+'rapporto'
+===
+=
+>>>
+<<< domanda
+r"\bfogli\b|\bdocumenti\b"
+===
+=
+>>>
+<<< domanda
+'compra'
+===
+=
+>>>
+<<< domanda
+r"\bcaffe\b|\bsucc\w*"
+===
+=
+>>>
+<<< domanda
+'apri'
+===
+=
+>>>
+<<< domanda
+'premi'
+===
+=
+>>>
+<<< domanda
+'li'
+===
+=
+>>>
+<<< domanda
+'la'
+===
+=
+>>>
+<<< domanda
+'lo'
+===
+=
+>>>
+<<< domanda
+'rivista'
+===
+=
+>>>
+<<< domanda
+'giornale'
+===
+=
+>>>
+<<< domanda
+'bicchiere'
+===
+=
+>>>
+<<< domanda
+'appunto'
+===
+=
+>>>
+<<< domanda
+'computer'
+===
+=
+>>>
+<<< domanda
+'la rivista'
+===
+=
+>>>
+<<< domanda
+'il giornale'
+===
+=
+>>>
+<<< domanda
+'quei fogli'
+===
+=
+>>>
+<<< domanda
+'il rapporto'
+===
+=
+>>>
+<<< domanda
+'quel bicchiere'
+===
+=
+>>>
+<<< domanda
+'il quaderno'
+===
+=
+>>>
+<<< domanda
+'quel foglio'
+===
+=
+>>>
+<<< domanda
+'l\'appunto'
+===
+=
+>>>
+<<< domanda
+'quel computer'
+===
+=
+>>>
+<<< domanda
+r"\b(gli|i|quei|quegli|dei|degli|ai|agli|le|quelle|delle|alle) (?:\w+ )?(?:%s)"
+===
+=
+>>>
+<<< domanda
+'le'
+===
+=
+>>>
+<<< domanda
+r"\b(?:il|lo|la|l|quel|quell[oa]?|al|all[oa]?|del|dell[oa]?|sul|sull[oa]?)\b[' ]*(?:\w+ )?(?:%s)"
+===
+=
+>>>
+<<< domanda
+'{cosa}'
+===
+=
+>>>
+<<< domanda
+'curati'
+===
+=
+>>>
+<<< domanda
+'Vuoi che la usi?'
+===
+=
+>>>
+<<< domanda
+'La uso?'
+===
+=
+>>>
+<<< domanda
+'Allora la uso?'
+===
+=
+>>>
+<<< domanda
+r"\bbibit\w*|\bcaffe\b|\blattin\w*|\bsucc\w*"
+===
+=
+>>>
+<<< domanda
+r'(?:Vuoi|Allora)\b'
+===
+=
+>>>
+<<< domanda
+'E adesso '
+===
+=
+>>>
+<<< domanda
+r'^(?:Allora|Quindi),? '
+===
+=
+>>>
+<<< domanda
+r'^E adesso '
+===
+=
+>>>
+<<< 
+r"\b(?:tu|te|ti|tuo|tua|tuoi|tue|sei|hai|eri|avevi|stai|vuoi|puoi|fai|vai|sai|dormi|mangi|bevi|leggi|pensi|credi|vivi|abiti|lavori|conosci|\w{3,}(?:avi|evi|ivi|erai|irai|eresti|iresti))\b"
+===
+=
+>>>
+<<< 
+r"\bdi chi\b"
+===
+=
+>>>
+<<< 
+'Di chi, non lo so.'
+===
+=
+>>>
+<<< 
+'Non saprei dirti di chi.'
+===
+=
+>>>
+<<< 
+r"\bdove\b"
+===
+=
+>>>
+<<< 
+'Dove, non lo so.'
+===
+=
+>>>
+<<< 
+'Non saprei dirti dove.'
+===
+=
+>>>
+<<< 
+r"\b(?:quando|che (?:ora|ore|giorno)|quant[oaie])\b"
+===
+=
+>>>
+<<< 
+'Di preciso non lo so.'
+===
+=
+>>>
+<<< 
+'Così di preciso non saprei.'
+===
+=
+>>>
+<<< 
+r"\bperche\b"
+===
+=
+>>>
+<<< 
+'Bella domanda. Non lo so.'
+===
+=
+>>>
+<<< 
+'Vorrei saperlo anch\'io.'
+===
+=
+>>>
+<<< 
+'Non lo so, davvero.'
+===
+=
+>>>
+<<< 
+'Su questo non so che dirti.'
+===
+=
+>>>
+<<< 
+'Mah. Non saprei.'
+===
+=
+>>>
+<<< 
+'Aspetta, fammi pensare.'
+===
+'Hang on, let me think.'
+>>>
+<<< 
+'Uhm, ci devo pensare.'
+===
+"Um, I'd have to think about that."
+>>>
+<<< 
+'Adesso così non mi viene. Dopo te lo dico.'
+===
+"It's not coming to me right now. I'll tell you later."
+>>>
+<<< 
+'Mah. Ci devo pensare.'
+===
+"Hm. I'd have to think about it."
+>>>
+<<< 
+'Non saprei, davvero.'
+===
+"I couldn't tell you, really."
+>>>
+<<< 
+'Mah. Tu che dici?'
+===
+'Hm. What do you think?'
+>>>
+<<< 
+'Che cosa c\'è scritto non lo so.'
+===
+"I don't know what's written there."
+>>>
+<<< 
+'Non so che cosa dice.'
+===
+"I don't know what it says."
+>>>
+<<< 
+'Boh, non so che cosa c\'è scritto.'
+===
+"Beats me, I don't know what it says."
+>>>
+<<< riserva
+'domanda'
+===
+=
+>>>
+<<< riserva
+'parere'
+===
+=
+>>>
+<<< riserva
+'Ti ascolto.'
+===
+"I'm listening."
+>>>
+<<< riserva
+'Sono qui.'
+===
+"I'm right here."
+>>>
+<<< riserva
+r"\bhai (?:gia |poi |mai )?(?:lett|sfogliat)\w*"
+===
+r"\b(?:have|did) you (?:\w+ )?(?:read|skim\w*|(?:look|flip)(?:ed|ped)? through)\b|\byou (?:have )?(?:already |just )?read\b"
+>>>
+<<< riserva
+'Sì, quello sì.'
+===
+'Yeah, that one I did.'
+>>>
+<<< riserva
+'Sì, già fatto.'
+===
+'Yeah, already did.'
+>>>
+<<< riserva
+'No, non ancora.'
+===
+'No, not yet.'
+>>>
+<<< riserva
+'Ancora no.'
+===
+'Not yet.'
+>>>
+<<< da_che_parte
+r'^vai '
+===
+=
+>>>
+<<< risposta
+'si'
+===
+=
+>>>
+<<< risposta
+'dubbio'
+===
+=
+>>>
+<<< risposta
+'chi'
+===
+=
+>>>
+<<< risposta
+'ci'
+===
+=
+>>>
+<<< risposta
+'se'
+===
+=
+>>>
+<<< risposta
+'che'
+===
+=
+>>>
+<<< 
+'Ok, allora no.'
+===
+'Okay, no then.'
+>>>

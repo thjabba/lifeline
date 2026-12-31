@@ -1,0 +1,787 @@
+# dialogo.py: stringhe da tradurre. Vedi strumenti/lingua.py
+<<< 
+'hello'
+===
+=
+>>>
+<<< 
+'hey you'
+===
+=
+>>>
+<<< 
+'hi'
+===
+=
+>>>
+<<< 
+'hey rio'
+===
+=
+>>>
+<<< 
+r"^(?:(?:eh|beh|ah|oh|uhm|ok|okay|allora|senti|ehi|rio|dai) )+"
+===
+r"^(?:(?:eh|well|ah|oh|uh|um|hm|ok|okay|all right|alright|so|listen|hey|rio|come on) )+"
+>>>
+<<< 
+r"(?: (?:rio|dai|grazie|per favore|per piacere))+$"
+===
+r"(?: (?:rio|please|thanks|thank you|come on|ok|okay))+$"
+>>>
+<<< 
+r"^(?:(?:si|esatto|certo|ok) )+"
+===
+r"^(?:(?:yes|yeah|yep|exactly|right|sure|of course|ok|okay) )+"
+>>>
+<<< 
+r"(?:perche|(?:a|di|da|per|con) (?:che|chi|cosa|te)|che(?! (?:schifo|seccatura|noia|barba|palle))|cosa|cos|come(?! (?:vuoi|ti pare|prima|l altra))|chi(?! lo sa)|qual|quale|quali|dove|quando|quanto|e (?:tu|te|a te|poi)|puoi|potresti|me lo|mi senti|hai|sei|stai(?! (?:calma|tranquilla|zitta|attenta|ferma|indietro|giu))|vuoi|tu|riesci)\b(?! ho\b)"
+===
+=
+>>>
+<<< 
+"""# FUORI SCENA: CHE COSA TI HA RISPOSTO?
+Non rispondere come Rio. Rio ha appena detto all'operatore: "%s"
+Queste sono le risposte che il gioco conosce:
+%s
+0. nessuna di queste
+
+L'OPERATORE DICE: "%s"
+
+Quale risposta vuol dire LA STESSA COSA di quello che ha detto lui? Conta il senso, non le parole: deve poterla mettere al posto della sua frase senza cambiare niente.
+Scrivi 0 se parla d'altro, se fa una domanda o una battuta che nell'elenco non c'è, se racconta qualcosa, se dice solo una parte o qualcosa in più che cambia il senso. Nel dubbio, 0.
+Scrivi solo la lettera, oppure 0."""
+===
+"""# OFF STAGE: WHAT DID THEY ANSWER?
+Do not answer as Rio. Rio has just said to the operator: "%s"
+These are the answers the game knows:
+%s
+0. none of these
+
+THE OPERATOR SAYS: "%s"
+
+Which answer means THE SAME THING as what they said? The meaning counts, not the words: you must be able to put it in place of their line without changing anything.
+Write 0 if they talk about something else, if they ask a question or make a joke that isn't in the list, if they tell a story, if they say only a part of it or something more that changes the meaning. When in doubt, 0.
+Write only the letter, or 0."""
+>>>
+<<< 
+'Quindi mi stai dicendo %s?'
+===
+"So you're telling me %s?"
+>>>
+<<< 
+'Fammi capire: mi stai dicendo %s?'
+===
+"Let me get this straight: you're telling me %s?"
+>>>
+<<< 
+'Aspetta, mi stai dicendo %s?'
+===
+"Wait, you're telling me %s?"
+>>>
+<<< 
+'Quindi mi stai chiedendo %s?'
+===
+"So you're asking me %s?"
+>>>
+<<< 
+'Fammi capire: mi stai chiedendo %s?'
+===
+"Let me get this straight: you're asking me %s?"
+>>>
+<<< 
+'Ok, ho capito male io. Dimmi tu.'
+===
+'Okay, my mistake. You tell me.'
+>>>
+<<< 
+'Va bene, non era quello. Allora?'
+===
+"All right, that wasn't it. So?"
+>>>
+<<< 
+'Come non detto. Allora, dimmi.'
+===
+'Never mind, then. So, tell me.'
+>>>
+<<< 
+'Allora dimmelo chiaro: sì o no?'
+===
+'Then give it to me straight: yes or no?'
+>>>
+<<< 
+'Così non capisco. Sì o no?'
+===
+"I can't make that out. Yes or no?"
+>>>
+<<< 
+'aspetta'
+===
+=
+>>>
+<<< 
+'corri'
+===
+=
+>>>
+<<< 
+'torna'
+===
+=
+>>>
+<<< 
+'ritorna'
+===
+=
+>>>
+<<< 
+'rientra'
+===
+=
+>>>
+<<< 
+'controlla'
+===
+=
+>>>
+<<< 
+'guarda'
+===
+=
+>>>
+<<< 
+'cerca'
+===
+=
+>>>
+<<< 
+'entra'
+===
+=
+>>>
+<<< 
+'esci'
+===
+=
+>>>
+<<< 
+'scappa'
+===
+=
+>>>
+<<< 
+'spara'
+===
+=
+>>>
+<<< 
+'combatti'
+===
+=
+>>>
+<<< 
+'apri'
+===
+=
+>>>
+<<< 
+'prendi'
+===
+=
+>>>
+<<< 
+'usa'
+===
+=
+>>>
+<<< 
+'fai'
+===
+=
+>>>
+<<< 
+'stai'
+===
+=
+>>>
+<<< 
+'resta'
+===
+=
+>>>
+<<< 
+'continua'
+===
+=
+>>>
+<<< 
+'lascia'
+===
+=
+>>>
+<<< 
+'uccidi'
+===
+=
+>>>
+<<< 
+'ferma'
+===
+=
+>>>
+<<< 
+'colpisci'
+===
+=
+>>>
+<<< 
+'attacca'
+===
+=
+>>>
+<<< 
+'calmati'
+===
+=
+>>>
+<<< 
+'nasconditi'
+===
+=
+>>>
+<<< 
+'alzati'
+===
+=
+>>>
+<<< 
+'fermati'
+===
+=
+>>>
+<<< 
+'fidati'
+===
+=
+>>>
+<<< 
+'sbrigati'
+===
+=
+>>>
+<<< 
+'allontanati'
+===
+=
+>>>
+<<< 
+'usalo'
+===
+=
+>>>
+<<< 
+'usala'
+===
+=
+>>>
+<<< 
+'aprilo'
+===
+=
+>>>
+<<< 
+'aprila'
+===
+=
+>>>
+<<< 
+'controllalo'
+===
+=
+>>>
+<<< 
+'controllala'
+===
+=
+>>>
+<<< 
+'dillo'
+===
+=
+>>>
+<<< 
+'fallo'
+===
+=
+>>>
+<<< 
+'aspettare'
+===
+=
+>>>
+<<< 
+'correre'
+===
+=
+>>>
+<<< 
+'tornare'
+===
+=
+>>>
+<<< 
+'ritornare'
+===
+=
+>>>
+<<< 
+'rientrare'
+===
+=
+>>>
+<<< 
+'andare'
+===
+=
+>>>
+<<< 
+'controllare'
+===
+=
+>>>
+<<< 
+'guardare'
+===
+=
+>>>
+<<< 
+'cercare'
+===
+=
+>>>
+<<< 
+'camminare'
+===
+=
+>>>
+<<< 
+'entrare'
+===
+=
+>>>
+<<< 
+'uscire'
+===
+=
+>>>
+<<< 
+'scappare'
+===
+=
+>>>
+<<< 
+'sparare'
+===
+=
+>>>
+<<< 
+'combattere'
+===
+=
+>>>
+<<< 
+'aprire'
+===
+=
+>>>
+<<< 
+'prendere'
+===
+=
+>>>
+<<< 
+'usare'
+===
+=
+>>>
+<<< 
+'fare'
+===
+=
+>>>
+<<< 
+'stare'
+===
+=
+>>>
+<<< 
+'restare'
+===
+=
+>>>
+<<< 
+'continuare'
+===
+=
+>>>
+<<< 
+'lasciare'
+===
+=
+>>>
+<<< 
+'uccidere'
+===
+=
+>>>
+<<< 
+'fermare'
+===
+=
+>>>
+<<< 
+'colpire'
+===
+=
+>>>
+<<< 
+'attaccare'
+===
+=
+>>>
+<<< 
+'calmarmi'
+===
+=
+>>>
+<<< 
+'nascondermi'
+===
+=
+>>>
+<<< 
+'alzarmi'
+===
+=
+>>>
+<<< 
+'fermarmi'
+===
+=
+>>>
+<<< 
+'fidarmi'
+===
+=
+>>>
+<<< 
+'sbrigarmi'
+===
+=
+>>>
+<<< 
+'allontanarmi'
+===
+=
+>>>
+<<< 
+'usarlo'
+===
+=
+>>>
+<<< 
+'usarla'
+===
+=
+>>>
+<<< 
+'aprirlo'
+===
+=
+>>>
+<<< 
+'aprirla'
+===
+=
+>>>
+<<< 
+'controllarlo'
+===
+=
+>>>
+<<< 
+'controllarla'
+===
+=
+>>>
+<<< 
+'dirlo'
+===
+=
+>>>
+<<< 
+'farlo'
+===
+=
+>>>
+<<< 
+r"\b(?:mi|ti|me|te|io|tu|mio|mia|miei|mie|tuo|tua|tuoi|tue|sono|sei|stai|ho|hai|vuoi|puoi)\b"
+===
+=
+>>>
+<<< 
+r"\bci sei quasi\b|\b(?:quasi|ci sei) (?:giust\w*|esatt\w*|vicin\w*)|\bfuoc(?:hino|herello)\b|\bacqua acqua\b|\bvicin\w* alla (?:risposta|soluzione|parola|verita)|\bci (?:sei|stai) (?:andando |andato |arrivando )?(?:vicin\w*|arrivando)\b"
+                   r"|\b(?:risposta|parola|quell[ao]|cosa) (?:giust|esatt|sbagliat|corrett)\w*|\bindovin\w*|\bsbagliat\w*|^(?:(?:si|ah|ok|ecco|bravo) )*(?:esatto|giusto|corretto|bravo)\b|\b(?:e|era) (?:giust|esatt|corrett)[oa]\b|\b(?:e|era) proprio (?:quell[oa]|lui|lei)\b|\bnon e (?:quell[oa]|quest[oa])\b|\bpotrebbe essere (?:quell[oa]|giust\w*)\b"
+===
+=
+>>>
+<<< 
+'altro'
+===
+=
+>>>
+<<< 
+'dopo'
+===
+=
+>>>
+<<< 
+'di nuovo'
+===
+=
+>>>
+<<< 
+'fatto'
+===
+=
+>>>
+<<< 
+'dico'
+===
+=
+>>>
+<<< 
+'passo'
+===
+=
+>>>
+<<< 
+'nome'
+===
+=
+>>>
+<<< 
+'ragazza'
+===
+=
+>>>
+<<< 
+'sotto'
+===
+=
+>>>
+<<< 
+'Non lo so, davvero. Pensaci tu.'
+===
+"I really don't know. This one's yours."
+>>>
+<<< 
+'Mah. Io non ci arrivo.'
+===
+"Hm. It's beyond me."
+>>>
+<<< 
+'Non chiederlo a me, operatore.'
+===
+"Don't ask me, operator."
+>>>
+<<< _segrete
+r"^(?:il|lo|la|l|i|gli|le|un|uno|una|dei|degli|delle|del|della|dell) "
+===
+=
+>>>
+<<< _ultima
+'voce'
+===
+=
+>>>
+<<< chiudi
+'programma'
+===
+=
+>>>
+<<< chiudi
+'enigma (tolto alla fine): '
+===
+=
+>>>
+<<< problemi
+'enigma'
+===
+=
+>>>
+<<< problemi
+'la risposta non la sai: non fare esempi, non suggerire niente, e non dire se quello che ha detto è giusto, sbagliato o vicino.'
+===
+"you don't know the answer: don't give examples, don't hint at anything, and don't say whether what they said is right, wrong or close."
+>>>
+<<< chiara
+r"\bsi\b"
+===
+r"\b(?:yes|yeah|yep|yup|sure)\b"
+>>>
+<<< chiara
+'si'
+===
+=
+>>>
+<<< quale
+'max_tokens'
+===
+=
+>>>
+<<< quale
+'grammar'
+===
+=
+>>>
+<<< quale
+'root ::= '
+===
+=
+>>>
+<<< quale
+'sua'
+===
+=
+>>>
+<<< capisci
+'vicino'
+===
+=
+>>>
+<<< capisci
+'domanda'
+===
+=
+>>>
+<<< capisci
+'parere'
+===
+=
+>>>
+<<< capisci
+'ordine'
+===
+=
+>>>
+<<< capisci
+'libera'
+===
+=
+>>>
+<<< capisci
+'si'
+===
+=
+>>>
+<<< capisci
+'confermato'
+===
+=
+>>>
+<<< capisci
+'lascia'
+===
+=
+>>>
+<<< capisci
+'dubbio'
+===
+=
+>>>
+<<< capisci
+'conosciuto'
+===
+=
+>>>
+<<< capisci
+'AC'
+===
+=
+>>>
+<<< _nota
+'Siete nel mezzo di un momento della storia'
+===
+'You two are in the middle of a moment of the story'
+>>>
+<<< _nota
+': gli hai appena detto "%s" e la cosa resta aperta'
+===
+': you just told them "%s" and it\'s still open'
+>>>
+<<< _nota
+'. Reagisci a quello che ha detto adesso, a parole tue, in una o due frasi corte. Non rispondere al posto suo, non decidere niente e non dire che cosa succede dopo.'
+===
+". React to what they just said, in your own words, in one or two short sentences. Don't answer for them, don't decide anything and don't say what happens next."
+>>>
+<<< _nota
+'Quello che manca non lo sai nemmeno tu: non fare esempi, non dare suggerimenti, non dire se quello che ha detto è giusto, sbagliato o vicino.'
+===
+"You don't know the missing piece either: don't give examples, don't give hints, don't say whether what they said is right, wrong or close."
+>>>
+<<< _manda
+'dialogo'
+===
+=
+>>>
+<<< _manda
+'ordine'
+===
+=
+>>>
+<<< _manda
+'dialogo '
+===
+=
+>>>
+<<< _dice
+'domanda'
+===
+=
+>>>
+<<< _dice
+'dialogo '
+===
+=
+>>>
+<<< _chiede
+'conferma'
+===
+=
+>>>
+<<< domande
+'si'
+===
+=
+>>>
+<<< domande
+'di sì'
+===
+=
+>>>
+<<< domande
+'di no'
+===
+=
+>>>
+<<< domande
+'di'
+===
+=
+>>>
+<<< 
+r"no+(?: (?:no+|grazie|rio))*$"
+===
+r"no+(?: (?:no+|thanks|thank you|rio|nope))*$"
+>>>

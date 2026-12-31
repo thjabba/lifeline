@@ -1,3 +1,5 @@
+#include "ui/italian_text.hpp"
+#include "app/rio_language.hpp"
 #include "app/frontend.hpp"
 #include "ui/world_overlay.hpp"
 #include "app/config.hpp"
@@ -93,6 +95,7 @@ void show_assets(const std::vector<AssetImage>& images, const std::string& captu
 #include "platform/menu_input.hpp"
 #include "ui/cinematic.hpp"
 #include "app/session_view.hpp"
+#include "app/rescue.hpp"
 #include "rendering/renderer.hpp"
 #include "speech/backend.hpp"
 #include "media/audio_output.hpp"
@@ -108,7 +111,7 @@ std::filesystem::path utf8_path(const std::string& text) {return std::filesystem
 using Texture=std::unique_ptr<SDL_Texture,decltype(&SDL_DestroyTexture)>;
 std::string game_window_title(){
     const auto rendering=renderer_backend()==RendererBackend::d3d12?"Hardware (D3D12)":renderer_backend()==RendererBackend::opengl?"Hardware (OpenGL)":"Software";
-    return std::string("LifeLine - ")+rendering+" - "+speech_backend_name(speech_backend_configuration().backend)+" Speech";
+    static_cast<void>(rendering);return "Lifeline - prova Rio";
 }
 struct FrameWindowTitle {
     std::string base,current;
@@ -124,6 +127,19 @@ struct FrameWindowTitle {
         check(SDL_SetWindowTitle(window,current.c_str()));
     }
 };
+}
+// The last game was cut short (the PC went off, the program was closed by
+// force). LIFELINE_RIPRENDI=si/no answers in the rehearsals, with no window.
+static bool ask_to_resume(SDL_Window* window){
+    if(const auto* answer=SDL_getenv("LIFELINE_RIPRENDI"))return std::string(answer)=="si";
+    const bool italian=app_config().text_language==TextLanguage::italian;
+    const SDL_MessageBoxButtonData buttons[]{
+        {SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT,0,italian?"No":"No"},
+        {SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT,1,italian?"S\xc3\xac":"Yes"}};
+    const SDL_MessageBoxData box{SDL_MESSAGEBOX_INFORMATION,window,"Lifeline",
+        italian?"L'ultima partita si \xc3\xa8 interrotta all'improvviso.\nRiprendo da dove si \xc3\xa8 interrotto?":"The last game was cut short.\nResume from where it stopped?",
+        int(std::size(buttons)),buttons,nullptr};
+    int chosen=0;return SDL_ShowMessageBox(&box,&chosen)&&chosen==1;
 }
 void show_movies(const std::vector<FlashMovie>& movies,const std::string& capture,unsigned frame,const FlashMovie* cursor_movie,const TitleNavigation* navigation,const OptionsAssets* option_assets,const SaveMenuAssets* save_assets,const BonusAssets* bonus_assets,const AssetDirectory* data) {
     if (movies.empty()) throw std::runtime_error("No native movies supplied");
@@ -150,6 +166,7 @@ void show_movies(const std::vector<FlashMovie>& movies,const std::string& captur
     std::unique_ptr<AudioPreview> audio_preview;
     bool audio_focused=true;
     if(data&&capture.empty())audio_preview=std::make_unique<AudioPreview>(*data);
+    if(data){find_english_rio(*data);load_italian_texts(*data);italian_texts(app_config().text_language==TextLanguage::italian);}
     const auto japanese_voices=data?japanese_voice_paths(*data).size():0;
     const bool japanese_commands=data&&JapaneseCommandCatalog::installed(*data);
     unsigned attract_fade=0;
@@ -210,11 +227,46 @@ void show_movies(const std::vector<FlashMovie>& movies,const std::string& captur
         title=std::make_unique<TitleController>(*player,*cursor_movie,*navigation);
         check(SDL_SetWindowTitle(window.get(),window_title.text()));
     };
-    select();bool running=true,paused=false;auto previous=SDL_GetTicksNS();Uint64 accumulator=0;
+    bool running=true,paused=false;auto previous=SDL_GetTicksNS();Uint64 accumulator=0;
     MenuInput input;
+    // The safety net (app/rescue.hpp): an error inside a game brings the player
+    // back to the last good room, or at worst to the title, with a few words.
+    RescueNotice notice;
+    const auto say=[&](const char* italian,const char* english){notice.say(app_config().text_language==TextLanguage::italian?italian:english);};
+    const auto enter_last_room=[&](bool after_error){
+        for(;;){
+            auto& net=Rescue::instance();SDL_SetRenderTarget(renderer.get(),nullptr);session.reset();
+            try{
+                auto game=net.resume(*data,false,after_error);if(!game)return false;
+                session=std::make_unique<SessionView>(*data,renderer.get(),std::move(game),false);session->movie_skip_hold(movie_skip);
+                input.reset();accumulator=0;previous=SDL_GetTicksNS();return true;
+            }catch(const std::exception& error){net.failed(error.what());after_error=true;} // Each room is tried twice: it ends.
+        }
+    };
+    const auto guarded=[&](auto&& work){
+        if(!data||!capture.empty()){work();return;}
+        try{work();}catch(const std::exception& error){
+            auto& net=Rescue::instance();if(!net.playing())throw;
+            net.failed(error.what());
+            if(enter_last_room(true))say("Il gioco ha avuto un problema: si riprende dall'ultima stanza","The game had a problem: back to the last room");
+            else{return_to_title();input.reset();accumulator=0;previous=SDL_GetTicksNS();say("Il gioco ha avuto un problema: carica l'ultimo salvataggio","The game had a problem: load your last save");}
+        }
+    };
+    select();
+    if(data&&capture.empty()&&option_assets){
+        auto& net=Rescue::instance();net.folder(user_config_path().parent_path());
+        if(net.interrupted()){
+            if(ask_to_resume(window.get())){
+                selected=unsigned(std::find_if(movies.begin(),movies.end(),[](const auto& movie){return movie.name=="tit_load.cf";})-movies.begin());
+                if(selected==movies.size())selected=0;select();
+                if(enter_last_room(false))say("Si riprende da dove si era interrotto","Back to where it was cut short");else select();
+            }else net.close();
+        }
+    }
     auto applied_display=app_config();
     set_audio_volumes(applied_display.audio);
     while (running) {
+        italian_texts(app_config().text_language==TextLanguage::italian);
         window_title.advance(window.get());
         SDL_Event event;
         input.fixed_navigation(bool(options));
@@ -227,7 +279,7 @@ void show_movies(const std::vector<FlashMovie>& movies,const std::string& captur
                 if(options->event(event,input.gamepad_id())){input.reset();continue;}
                 if(event.type==SDL_EVENT_MOUSE_MOTION||event.type==SDL_EVENT_MOUSE_BUTTON_DOWN){SDL_Event converted=event;check(SDL_ConvertEventToRenderCoordinates(renderer.get(),&converted));options->pointer(event.type==SDL_EVENT_MOUSE_MOTION?converted.motion.x:converted.button.x,event.type==SDL_EVENT_MOUSE_MOTION?converted.motion.y:converted.button.y,event.type==SDL_EVENT_MOUSE_BUTTON_DOWN&&event.button.button==SDL_BUTTON_LEFT);}
             }
-            if(session)session->event(event,input);
+            if(session)guarded([&]{session->event(event,input);});
             else {
                 input.event(event,SDL_GetTicks(),!options&&!saves&&!bonus&&!cinematic&&!attract_fade&&title&&title->phase()==TitleController::Phase::start&&player->frame()==3);
                 movie_skip->movie(cinematic?cinematic->playback_generation():0,bool(cinematic)&&audio_focused,SDL_GetTicks());
@@ -240,7 +292,7 @@ void show_movies(const std::vector<FlashMovie>& movies,const std::string& captur
         };
         for(const auto action:input.take(SDL_GetTicks())) {
             if(session) {
-                session->action(action);
+                guarded([&]{session->action(action);});
                 continue;
             }
             if(cinematic) {
@@ -275,7 +327,7 @@ void show_movies(const std::vector<FlashMovie>& movies,const std::string& captur
             if(action==MenuAction::restart) {selected=0;frame=0;select();accumulator=0;input.reset();}
         }
         if(session&&session->quit_requested()){std::cout<<"Quit Game confirmed; closing Lifeline\n";running=false;break;}
-        if(session && running) {const bool was_settings=session->settings_open();session->render();if(was_settings!=session->settings_open())input.reset();applied_display=app_config();if(session->options_requested()&&option_assets){if(!settings_path.empty()){settings=read_menu_settings(settings_path);persisted_settings=settings;}options_session=std::move(session);options=std::make_unique<OptionsController>(*option_assets,settings,app_config(),SDL_GetDisplayForWindow(window.get()),OptionsController::Layout::full_screen,japanese_voices,japanese_commands,data);check(SDL_SetRenderLogicalPresentation(renderer.get(),640,448,SDL_LOGICAL_PRESENTATION_LETTERBOX));input.reset();accumulator=0;previous=SDL_GetTicksNS();std::cout<<"Opened PC Options from title script\n";}else if(session->return_to_title()){session.reset();return_to_title();input.reset();}else{check(SDL_RenderPresent(renderer.get()));SDL_Delay(1);continue;}}
+        if(session && running) {const bool was_settings=session->settings_open();guarded([&]{session->render();});if(was_settings!=session->settings_open())input.reset();applied_display=app_config();if(session->options_requested()&&option_assets){if(!settings_path.empty()){settings=read_menu_settings(settings_path);persisted_settings=settings;}options_session=std::move(session);options=std::make_unique<OptionsController>(*option_assets,settings,app_config(),SDL_GetDisplayForWindow(window.get()),OptionsController::Layout::full_screen,japanese_voices,japanese_commands,data);check(SDL_SetRenderLogicalPresentation(renderer.get(),640,448,SDL_LOGICAL_PRESENTATION_LETTERBOX));input.reset();accumulator=0;previous=SDL_GetTicksNS();std::cout<<"Opened PC Options from title script\n";}else if(session->return_to_title()){Rescue::instance().close();session.reset();return_to_title();input.reset();}else{notice.render(renderer.get());check(SDL_RenderPresent(renderer.get()));SDL_Delay(1);continue;}}
         if(cinematic && running) {
             movie_skip->movie(cinematic->playback_generation(),audio_focused,SDL_GetTicks());
             const auto generation=cinematic->playback_generation();const bool requested=movie_skip->take_skip(SDL_GetTicks());
@@ -440,6 +492,7 @@ void show_movies(const std::vector<FlashMovie>& movies,const std::string& captur
         }
         check(SDL_RenderPresent(renderer.get()));++presents;SDL_Delay(1);
     }
+    Rescue::instance().close(); // Closed by the player: next time nothing to ask.
 }
 }
 

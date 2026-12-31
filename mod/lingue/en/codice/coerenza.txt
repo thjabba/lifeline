@@ -1,0 +1,296 @@
+# coerenza.py: stringhe da tradurre. Vedi strumenti/lingua.py. Le funzioni e gli elenchi che cambiano stanno in pezzi/coerenza.py: le loro voci qui hanno =
+<<< pulito
+'Mn'
+===
+=
+>>>
+<<< 
+r"\b(?:gli )?(?:hai|ha|ho) (?:detto|raccontato|confessato|ammesso) (?:che|di)\b"
+===
+=
+>>>
+<<< 
+r"\b(?:lei|rio) "
+===
+=
+>>>
+<<< 
+r"\b(?:hai|ha) (?=\w+ anni\b|un |una |il |due |tre |fratell|sorell)"
+===
+=
+>>>
+<<< 
+'ho '
+===
+=
+>>>
+<<< 
+r"\b(?:sei|e) (?=\w*(?:nat[ao]|cresciut|laureat|allergic|fidanzat|sposat|astemi|cattolic|cristian|italian|american|frances|ingles)|tutt)"
+===
+=
+>>>
+<<< 
+'sono '
+===
+=
+>>>
+<<< 
+r"\b(?:tuo|suo) "
+===
+=
+>>>
+<<< 
+'mio '
+===
+=
+>>>
+<<< 
+r"\b(?:tua|sua) "
+===
+=
+>>>
+<<< 
+'mia '
+===
+=
+>>>
+<<< 
+r"\bi (?:tuoi|suoi) "
+===
+=
+>>>
+<<< 
+'i miei '
+===
+=
+>>>
+<<< 
+r"\ble (?:tue|sue) "
+===
+=
+>>>
+<<< 
+'le mie '
+===
+=
+>>>
+<<< 
+r"\b(?:parli|parla) "
+===
+=
+>>>
+<<< 
+'parlo '
+===
+=
+>>>
+<<< 
+r"\b(?:vivi|vive) (?=a |ad |in )"
+===
+=
+>>>
+<<< 
+'vivo '
+===
+=
+>>>
+<<< 
+r"\b(?:abiti|abita) "
+===
+=
+>>>
+<<< 
+'abito '
+===
+=
+>>>
+<<< 
+r"\b(?:adori|adora) "
+===
+=
+>>>
+<<< 
+'adoro '
+===
+=
+>>>
+<<< 
+r"\bti piac"
+===
+=
+>>>
+<<< 
+'mi piac'
+===
+=
+>>>
+<<< 
+r"\b(?:facevi|faceva) (?=la |l')"
+===
+=
+>>>
+<<< 
+'facevo '
+===
+=
+>>>
+<<< 
+r"\b(?:lavoravi|lavorava) "
+===
+=
+>>>
+<<< 
+'lavoravo '
+===
+=
+>>>
+<<< 
+r"\b(?:pulisci|pulisce)\b"
+===
+=
+>>>
+<<< 
+'pulisco'
+===
+=
+>>>
+<<< 
+r"\bil caffe (?:lo )?(?:prendi|prende|bevi|beve) "
+===
+=
+>>>
+<<< 
+'il caffe lo prendo '
+===
+=
+>>>
+<<< 
+r"\b(?:prendi|prende|bevi|beve) il caffe "
+===
+=
+>>>
+<<< 
+r"\bnon (?:bevi|beve) "
+===
+=
+>>>
+<<< 
+'non bevo '
+===
+=
+>>>
+<<< 
+'non'
+===
+=
+>>>
+<<< 
+'ne'
+===
+=
+>>>
+<<< 
+'mai'
+===
+=
+>>>
+<<< 
+'mica'
+===
+=
+>>>
+<<< 
+'nessun'
+===
+=
+>>>
+<<< 
+'nessuno'
+===
+=
+>>>
+<<< 
+'nessuna'
+===
+=
+>>>
+<<< 
+'niente'
+===
+=
+>>>
+<<< 
+'nemmeno'
+===
+=
+>>>
+<<< 
+'neanche'
+===
+=
+>>>
+<<< 
+'neppure'
+===
+=
+>>>
+<<< 
+'magari'
+===
+=
+>>>
+<<< 
+'senza'
+===
+=
+>>>
+<<< Coerenza.__init__
+'APERTO'
+===
+=
+>>>
+<<< Coerenza.__init__
+'NON DETTO'
+===
+=
+>>>
+<<< Coerenza.__init__
+'CREDE'
+===
+=
+>>>
+<<< Coerenza._afferma
+'non'
+===
+'not'
+>>>
+<<< Coerenza._afferma
+'non '
+===
+'not '
+>>>
+<<< Coerenza._afferma
+'forse'
+===
+'maybe'
+>>>
+<<< Coerenza.problemi
+'contraddice'
+===
+=
+>>>
+<<< Coerenza.problemi
+'finge'
+===
+=
+>>>
+<<< Coerenza.problemi
+'spoiler'
+===
+=
+>>>
+<<< Coerenza.problemi
+'hai nominato una cosa di cui non sai o non vuoi dire niente ("%s"): lasciala fuori.'
+===
+'you mentioned something you know nothing about or don\'t want to talk about ("%s"): leave it out.'
+>>>

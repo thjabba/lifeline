@@ -1,0 +1,100 @@
+# Il dizionario delle cose, uno solo per tutto il gioco: serve a (1) riconoscere di che cosa parla la frase, (2) sapere di che genere e', (3) accorgersi che qui una cosa simile non c'e'.
+# chiave	genere	gn	parole (senza accenti, espressione regolare intera)
+# INGLESE: scritto a mano (stesse chiavi e generi di cervello/cose_comuni.tsv). In inglese il nome vero e' l'ultimo ("cell door" = porta): ci pensa percezione._teste.
+porta	porta	fs	doors?|doorways?|exits?|service hatch
+serranda	porta	fs	shutters?|roll ?up doors?|rolling (?:doors?|gates?)
+cancello	porta	ms	gates?|gratings?
+finestra	finestra	fs	windows?|portholes?|skylights?
+vetrata	vetro	fs	glass (?:walls?|partitions?|panels?|panes?|screens?)|window walls?|panes? of glass|partitions?|(?:the|that|this) glass(?= (?:in front|between|over there|wall))
+tenda	tenda	fs	curtains?|drapes?|(?:venetian )?blinds?|window shades?
+stendardo	tenda	ms	banners?|flags?|bunting
+specchio	specchio	ms	mirrors?
+luce	luce	fs	lamps?|(?:ceiling |wall |red |green |blue |white |little |small |floor |desk |table |reading |warning |emergency |christmas |string )?lights?|light ?bulbs?|spotlights?|neon|chandeliers?|lanterns?|lampposts?|lighting|(?:the |that |a )?light(?= (?:over|above|on|in) )
+candela	luce	fs	candles?|candelabras?|candlesticks?
+interruttore	comando	ms	(?:light |power )?switch(?:es)?
+pannello	pannello	ms	(?:control |access |wall |door |power |emergency |metal )?panels?|slabs?|flaps?|hatch covers?|metal (?:plates?|sheets?)
+schermino	schermo	ms	(?:little|small|tiny) (?:screens?|displays?|monitors?)|displays?|(?:card|badge|key ?card|id) readers?|key ?pads?|entry ?phones?|(?:little|small|tiny) (?:\w+ )?(?:screens?|displays?|monitors?)
+schermo	schermo	ms	(?:computer |tv |big |giant |wall )?(?:screens?|monitors?)|televisions?|tvs?|tv sets?|(?:personal |desktop )?computers?|pcs?|laptops?|terminals?
+telecamera	telecamera	fs	(?:security |surveillance |tv )?cameras?|cctv
+videocamera	piccola	fs	video ?cameras?|camcorders?|(?:photo|still) cameras?
+macchina	macchina	fs	(?:vending |coffee |drink |drinks |soda |washing |copy |x ray |xerox |ice )?machines?|dispensers?|coffee ?makers?|refrigerators?|fridges?|freezers?|appliances?|apparatus|machinery|consoles?|(?:electrical|power|fuse) (?:panels?|box|boxes|cabinets?)|generators?|stoves?|ovens?|microwaves?|dishwashers?|washers?|vacuum(?: cleaners?)?|(?:photo)?copiers?|printers?|projectors?|cargo lifts?|freight elevators?|(?:robot|robotic|mechanical) arms?|(?:cargo |car |supply |food )?lifts?(?! (?:it|the|that|this|them|up|a|your)\b)|(?:hand |hair )?dryers?
+gru	macchina	fs	cranes?|gantry|gantries|hoists?
+cilindro	macchina	ms	cylinders?
+colonnina	macchina	fs	save (?:points?|stations?)|savepoints?|kiosks?|totem|(?:control )?posts?(?! ?(?:it|its|office)\b)
+tavolo	mobile	ms	(?:coffee |side |end |dining |round |big |low |little |small |glass |console )?tables?|counters?|countertops?|workbench(?:es)?|console tables?|mantel(?:piece)?|table ?tops?
+scrivania	mobile	fs	(?:front |reception |writing )?desks?|workstations?
+scaffale	mobile	ms	(?:book ?|storage |metal |wall )?shel(?:f|ves|ving)(?: units?)?|bookcases?|(?:storage |metal )?racks?
+appendiabiti	mobile	ms	coat ?(?:racks?|stands?|hangers?|hooks?)|clothes racks?
+sedia	sedile	fs	(?:arm|desk |office |swivel |easy |folding |lounge |wheel)?chairs?|stools?|bar ?stools?|sofas?|couch(?:es)?|love ?seats?|recliners?|seats?
+panca	sedile	fs	bench(?:es)?|cots?|ottomans?|footstools?|bunks?|pou(?:f|ffe)s?
+letto	letto	ms	(?:hospital |double |twin |bunk )?beds?|mattress(?:es)?|pillows?|cushions?|blankets?|bedding|bed ?spreads?|bed ?sheets?|quilts?|stretchers?|gurneys?
+tavolo_operatorio	operatorio	ms	operating (?:tables?|beds?)|surgical tables?
+armadio	contenitore	ms	(?:filing |file |medicine |storage |wall )?cabinets?|lockers?|wardrobes?|closets?|cupboards?|armoires?|credenzas?|sideboards?|dressers?|chests? of drawers|bureaus?|night ?stands?|bedside tables?|vanit(?:y|ies)
+cassetto	contenitore	ms	(?:desk |top |bottom )?drawers?
+cestino	contenitore	ms	(?:trash|garbage|waste|rubbish) ?(?:cans?|bins?|baskets?|bags?)|wastebaskets?|bins?|trash|garbage|buckets?|pails?
+scatola	contenitore	fs	(?:cardboard |card |storage |white |brown |metal |wooden |gift )?box(?:es)?|cartons?|crates?|packages?|parcels?|suit ?cases?|brief ?cases?|bags?|purses?|handbags?|backpacks?|knapsacks?|luggage|trunks?|containers?|jars?|canisters?|sacks?|hampers?|(?:cigar|sample|carrying|camera) cases?|baskets?
+cassaforte	contenitore	fs	(?<=\bthe )safe(?! (?:way|side|place|spot|room|bet|thing|zone|one)\b)|(?<=\bthat )safe(?! (?:to|for|in|here)\b)|(?<=\bthis )safe(?! (?:to|for|in|here)\b)|(?<=\bwall )safe|(?<=\ba )safe$|safes|strong ?box(?:es)?|safe(?:ty)? deposit box(?:es)?
+vetrina	contenitore	fs	(?:display|glass|show|exhibit|trophy|specimen) ?cases?|showcases?|display (?:box|boxes|cabinets?|windows?)|cases?|vitrines?
+griglia	condotto	fs	(?:air |ventilation )?(?:vents?|ducts?|shafts?|grates?|grilles?)|ventilation|air intakes?|slits?|slots?|gr[ai]lls?|cracks?
+condizionatore	condotto	ms	air condition(?:er|ers|ing)|ac units?|(?:ceiling |electric )?fans?|ventilators?|gr[ae]y box(?:es)?
+tubo	condotto	ms	(?:water |metal )?pipes?|pipelines?|piping|plumbing|tubes?|tubing|hoses?
+cavo	pericolo	ms	cables?|wires?|cords?|wiring|power lines?
+barra	fissa	fs	(?:metal |red |iron |steel |grab |vertical )?bars?|crossbars?|handrails?|red things?|red fire extinguishers?
+canalina	pavimento	fs	(?:cable |floor )?(?:channels?|gutters?|grooves?|tracks?|rails?)|blue (?:stripe|line|strip)s?|conduits?
+pavimento	pavimento	ms	(?:floor )?tiles?|floors?|flooring|carpeting|floorboards?
+parete	parete	fs	walls?|brickwork
+soffitto	soffitto	ms	ceilings?
+rientranza	parete	fs	alcoves?|nook|recess(?:es)?|niches?|dark corners?|little corners?
+colonna	parete	fs	columns?|pillars?
+scala	scala	fs	stairs?|staircases?|stairways?|stairwells?|ladders?|railings?|banisters?|(?:the|those|these) steps|(?:two|three|few|some|stone|metal|little) steps
+ascensore	porta	ms	elevators?
+portello	porta	ms	(?:escape |cargo |air ?lock )?hatch(?:es)?|air ?locks?|bulkheads?
+cabina	contenitore	fs	(?:shower |bathroom |toilet |storage )?stalls?|booths?|(?:storage|broom|supply) (?:rooms?|closets?)|cabins?
+foglio	carta	ms	(?:pieces?|sheets?|scraps?|stacks?|piles?) of paper|paperwork|papers?|documents?|flyers?|leaflets?|pages?|sheets?|cards?(?! (?:readers?|keys?|game|games)\b)
+scritto	carta	ms	(?:message |business )?(?:notes?|memos?|letters?|tickets?|questionnaires?|invitations?|reports?|blueprints?|menus?|registry|registries|photos?|photographs?|brochures?|pamphlets?|invoices?|receipts?|x rays?|manuals?|catalog(?:ue)?s?|notices?)|message cards?
+cartellina	carta	fs	folders?|binders?|(?:case |paper )?files?(?! cabinets?\b)
+giornale	carta	ms	newspapers?|news ?sheets?|dail(?:y|ies) paper
+rivista	carta	fs	magazines?
+libro	carta	ms	(?:medical |red |green |blue |old |text)?books?(?! ?(?:shelf|shelves|cases?)\b)|volumes?|encyclopedias?|novels?
+quaderno	carta	ms	note ?books?|diar(?:y|ies)|journals?|planners?|note ?pads?|log ?books?
+cartello	scritta	ms	(?:exit |neon |warning |door )?signs?(?! (?:of|here)\b)|labels?|plaques?|name ?plates?|(?:bulletin|notice|news|message|white|black|chalk) ?boards?|scoreboards?|writing|lettering|(?:door|room|wall|cell) numbers?|numbers? on the (?:walls?|doors?|cells?)
+adesivo	scritta	ms	stickers?|decals?|post ?its?|sticky notes?|tags?
+calendario	scritta	ms	calendars?
+quadro	decorazione	ms	(?:framed )?(?:pictures?|paintings?|posters?|prints?|artworks?|frames?|portraits?)
+statua	decorazione	fs	statues?|sculptures?|busts?|suits? of armor|figurines?
+pietra	decorazione	fs	(?:moon )?(?:rocks?|stones?)|minerals?|crystals?|gems?
+pianta	decorazione	fs	(?:potted |house )?plants?|palms?|palm trees?|flower ?pots?|vases?|flowers?|christmas trees?|trees?|bouquets?|planters?
+tappeto	decorazione	ms	rugs?|carpets?|(?:door ?|floor )?mats?
+orologio	decorazione	ms	(?:wall |alarm |grandfather )?clocks?|wrist ?watch(?:es)?|pocket watch(?:es)?|(?<=\bthe )watch|(?<=\bthat )watch|(?<=\ba )watch
+bicchiere	stoviglia	ms	(?:paper |tea |tea|coffee |tea |plastic )?cups?|(?:wine |drinking |champagne |shot |water |empty )?glass(?:es)?(?! (?:walls?|partitions?|panels?|panes?|doors?|windows?|cases?|tables?|screens?|shel\w+|box\w*)\b)|goblets?|(?:tea |coffee )?mugs?|(?:wine |water |champagne |empty )?bottles?|(?:dinner |dirty |paper )?plates?|dish(?:es)?|cutlery|silverware|tableware|dinnerware|pots?|pans?|pitchers?|carafes?|trays?
+cibo	cibo	ms	food|sandwich(?:es)?|bread|loaf|loaves|fruits?|apples?|(?:birthday )?cakes?|pies?|cookies?|donuts?|doughnuts?|ham|cand(?:y|ies)|rations?|snacks?
+pasto	cibo	ms	dinner|lunch|meals?|cheese|sugar|tea ?bags?
+bevanda	cibo	fs	coffee|wine|champagne|beers?|juice|sodas?|soft drinks?|(?:soda |beer |pop )cans?|cans(?! (?:you|i|we)\b)|liquor|whiske?y|booze|beverages?|drinks
+acqua	liquido	fs	water|puddles?|liquids?|spills?
+macchia	macchia	fs	(?:blood ?)?stains?|(?:dark |burn |scorch )(?:spots?|patch(?:es)?)|smudges?|blood|burns|burn marks?|scorch marks?|scratch(?:es)?|(?:wet|damp|dark red|reddish) (?:spots?|patch(?:es)?)
+corpo	corpo	ms	(?:dead )?bod(?:y|ies)|corpses?|cadavers?|skeletons?|remains|dead (?:man|woman|men|women|guards?|person|people|guys?|bod(?:y|ies))|(?:man|woman|guy|person|people|guard)s? (?:lying )?on the (?:floor|ground)
+persona	persona	fs	wom[ae]n|m[ae]n|prime minister|first lady|secretar(?:y|ies)|bodyguards?|camera ?m[ae]n|researchers?|scientists?|allen
+maceria	maceria	fs	rubble|debris|wreckage|broken glass|shards?|scrap(?: metal)?|chunks? of (?:concrete|wall|ceiling)
+fuoco	pericolo	ms	(?:the |that |a )?fires?(?! (?:extinguishers?|hydrants?|department|hoses?|at|on|the|your|away)\b)|flames?|smoke|sparks?|blaze
+bomba	pericolo	fs	bombs?|explosives?|time bombs?
+lavandino	sanitario	ms	sinks?|(?:wash ?|hand )?basins?|wash ?stands?|faucets?|taps?
+bagno	sanitario	ms	toilets?(?! (?:paper|rolls?)\b)|toilet bowls?|urinals?|showers?|bath ?tubs?|tubs?|bidets?
+telefono	comando	ms	(?:cell ?|tele|mobile |smart ?|wall |pay ?|desk )?phones?|telephones?|receivers?|handsets?|intercoms?
+estintore	attrezzo	ms	fire extinguishers?|extinguishers?|fire (?:hoses?|hydrants?)|hydrants?
+attrezzo	attrezzo	ms	hammers?|screwdrivers?|tools?|toolbox(?:es)?|wrench(?:es)?|crowbars?|ax(?:e|es)?|brooms?|mops?|ropes?|helmets?|oxygen (?:masks?|tanks?|bottles?)|gas (?:masks?|tanks?)|(?:serving |food |tool |hand )?carts?|trolleys?|devices?|steel pipes?|gas cylinders?
+medicina	medicina	fs	medicines?|medications?|drugs?|pills?|syringes?|needles?|band ?aids?|bandages?|gauze|vials?|test tubes?|first aid kits?|pill bottles?|medicine bottles?
+flebo	medicina	fs	ivs?|iv (?:drips?|stands?|bags?|poles?)|drips?
+arma	arma	fs	rifles?|(?:shot|hand|machine )?guns?|pistols?|knives|knife|nightsticks?|batons?|tasers?|stun guns?|ammo|ammunition|bullets?|flame ?throwers?|grenades?|grenade launchers?
+chiave	piccola	fs	(?:door |shutter |room )?keys?(?! ?(?:pads?|boards?)\b)|(?:key|id|access|swipe) ?cards?|badges?|remotes?|remote controls?|magnetic cards?
+leva	comando	fs	levers?|knobs?|dials?|handles? to pull|key ?boards?
+roba	piccola	fs	towels?|handkerchiefs?|napkins?|tissues?|toilet paper|shampoo|soaps?|perfumes?|lipsticks?|sun ?glasses|eye ?glasses|reading glasses|cigars?|cigarettes?|(?:cigarette )?lighters?|ash cans?|wallets?|pendants?|necklaces?|jewel(?:s|ry)?
+disco	piccola	ms	(?:video |data )?dis[ck]s?|dvds?|(?:video ?)?tapes?|video ?cassettes?|cds?
+portacenere	piccola	ms	ash ?trays?
+manette	attrezzo	fs	hand ?cuffs?|shackles?
+giocattolo	decorazione	ms	toys?|stuffed (?:animals?|toys?)|dolls?|teddy(?: bears?)?|plush(?:es)?
+animale	animale	ms	cats?|dogs?|mouse|mice|rats?|insects?|bugs?|(?:cock)?roach(?:es)?|spiders?
+vestito	indumento	ms	dress(?:es)?|clothes|clothing|gowns?|bath ?robes?|robes?|lab coats?|shirts?|blouses?|jackets?|(?:over)?coats?|gloves?|wigs?|hats?|suits?(?! ?cases?\b)|costumes?|garments?
+trucco	piccola	ms	make ?up|cosmetics
+pianoforte	mobile	ms	(?:grand )?pianos?|(?:pool|billiards?) tables?|juke ?box(?:es)?
+panorama	panorama	ms	(?:the )?(?:view|stars|outer space|planets?|moon)|scenery|the earth(?= (?:out|from|outside|below|down)\b)
+cella	cella	fs	(?:holding |prison |jail )?cells?(?! ?phones?\b)|jails?|prisons?|cages?

@@ -1,5 +1,6 @@
 #include "media/pcm_stream.hpp"
 #include "media/audio_output.hpp"
+#include "media/on_air.hpp"
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <array>
@@ -15,8 +16,9 @@ struct PcmStream::Impl {
     bool repeat=false,silent=false,paused=false,ended=false;
     float gain=1;
     AudioStream stream;
+    OnAir on_air;
     Impl(const AssetDirectory& assets,const std::string& path,unsigned count,unsigned frequency,std::optional<std::uint64_t> limit,bool looping,float volume,bool quiet)
-        :rate(frequency),channels(count),repeat(looping),silent(quiet),gain(volume){
+        :rate(frequency),channels(count),repeat(looping),silent(quiet),gain(volume),on_air(std::filesystem::path(path).stem().string(),[this]{return heard();}){
         SDL_AudioSpec spec{};Uint8* data=nullptr;Uint32 size=0;
         if(!SDL_LoadWAV(assets.resolve(path).string().c_str(),&spec,&data,&size))throw std::runtime_error(SDL_GetError());
         std::unique_ptr<Uint8,decltype(&SDL_free)> owned(data,SDL_free);
@@ -29,6 +31,14 @@ struct PcmStream::Impl {
         if constexpr(std::endian::native==std::endian::little){
             if(!pcm.empty())std::memcpy(pcm.data(),data,pcm.size()*sizeof(pcm[0]));
         }else for(std::size_t i=0;i<pcm.size();++i)pcm[i]=std::int16_t(std::uint16_t(data[2*i])|(std::uint16_t(data[2*i+1])<<8));
+    }
+    // Seconds actually heard: what waits in the device queue is still to come.
+    std::optional<double> heard()const{
+        if(paused||!length)return {};
+        const int bytes=stream?SDL_GetAudioStreamQueued(stream.get()):0;const auto queued=std::uint64_t(std::max(bytes,0))/(2*sizeof(float));
+        if(ended&&!queued)return {};
+        const auto at=frame>=queued?frame-queued:repeat?frame+length-std::min(length,queued):0;
+        return double(at)/rate;
     }
     void render(std::span<float> out){
         if(out.size()%2)throw std::runtime_error("Stream output must be stereo");

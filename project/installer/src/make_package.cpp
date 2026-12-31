@@ -62,6 +62,8 @@ int wmain(int argc, wchar_t **argv) {
         files["program/windows/lifeline.exe"] = std::move(windows_game);
         files["program/shared/licenses/LICENSE-ffmpeg.txt"] = read_file(license);
         files["program/shared/licenses/third-party-notices.txt"] = read_file(notices);
+        // "none" builds a Windows-only package without the Steam Deck runtime.
+        if (std::wstring_view(argv[6]) != L"none") {
         const fs::path linux_root(argv[6]);
         const auto runtime=read_json(linux_root/L"runtime-manifest.json");
         const auto linux_game=read_file(linux_root/L"lifeline");
@@ -81,6 +83,7 @@ int wmain(int argc, wchar_t **argv) {
         for(const auto& entry:fs::recursive_directory_iterator(linux_root/L"licenses"))if(entry.is_regular_file()){
             const auto name=entry.path().lexically_relative(linux_root).generic_string();
             files["program/linux/"+name]=read_file(safe_path(linux_root,name));
+        }
         }
         Json report = {{"format", 1}, {"files", Json::array()}};
         for (const auto &[name, data] : files)
